@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MarketAI Maroc Pro 3.0 — Marketing IA & Suivi Commandes COD</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="app">
+    <aside class="sidebar">
+      <div>
+        <div class="brand">
+          <span class="logo">✦</span>
+          <div>
+            <h2>MarketAI 3.0</h2>
+            <small>Marketing &amp; CRM COD</small>
+          </div>
+        </div>
+
+        <nav>
+          <button type="button" class="nav-item active" data-tab="all">⌂ Full Campaign (All)</button>
+          <button type="button" class="nav-item" data-tab="crm">📦 Suivi Commandes (CRM)</button>
+          <button type="button" class="nav-item" data-tab="strategy">✦ Marketing Strategy</button>
+          <button type="button" class="nav-item" data-tab="ads">▣ Ads &amp; WhatsApp Closing</button>
+          <button type="button" class="nav-item" data-tab="video">▷ Reels &amp; TikTok Scripts</button>
+          <button type="button" class="nav-item" data-tab="social">◉ 30-Day Content Plan</button>
+          <button type="button" class="nav-item" data-tab="analytics">▤ COD Profit Calculator</button>
+        </nav>
+      </div>
+
+      <div class="sidebar-bottom">
+        <p>MarketAI Morocco Edition</p>
+        <small>Version 3.0 • Marketing + Suivi</small>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h1>Marketing &amp; Suivi E-Commerce Maroc</h1>
+          <p>Générez vos campagnes IA et suivez vos livraisons &amp; bénéfices COD.</p>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center">
+          <button type="button" class="pdf-btn" onclick="window.print()">📥 PDF</button>
+          <span class="status">● AI + CRM READY</span>
+        </div>
+      </header>
+
+      <!-- MODULE SUIVI COMMANDES & CLIENTS (CRM COD) -->
+      <section class="form-card" id="crmSection" style="display:none">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+          <h3>📦 Suivi des Commandes &amp; Livraisons COD</h3>
+          <button type="button" class="pdf-btn" style="background:#006233" onclick="exportOrdersCsv()">📊 Exporter Excel (CSV)</button>
+        </div>
+
+        <div class="kpi-grid" id="crmKpis"></div>
+
+        <form id="orderForm" style="margin-top:14px">
+          <div class="form-grid">
+            <div class="field">
+              <label>Nom du Client *</label>
+              <input id="ord-client" placeholder="Ex: Salma Bennani" required>
+            </div>
+            <div class="field">
+              <label>Téléphone / WhatsApp</label>
+              <input id="ord-phone" placeholder="Ex: 0661234567">
+            </div>
+            <div class="field">
+              <label>Ville de Livraison</label>
+              <select id="ord-city">
+                <option>Casablanca</option>
+                <option>Rabat</option>
+                <option>Marrakech</option>
+                <option>Tanger</option>
+                <option>Agadir</option>
+                <option>Fès</option>
+                <option>Autre ville</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Produit Commandé</label>
+              <input id="ord-prod" value="Tapis Berbère Moderne Luxe">
+            </div>
+            <div class="field">
+              <label>Prix Vente TTC (MAD)</label>
+              <input id="ord-price" type="number" value="499">
+            </div>
+            <div class="field">
+              <label>Statut Livraison</label>
+              <select id="ord-status">
+                <option value="pending">⏳ À confirmer</option>
+                <option value="confirmed">✅ Confirmé (Expédié)</option>
+                <option value="delivered" selected>🚚 Livré &amp; Encaissé</option>
+                <option value="returned">❌ Retour / Annulé</option>
+              </select>
+            </div>
+          </div>
+          <button type="submit" class="generate-btn" style="background:#006233">+ Ajouter la commande au suivi</button>
+        </form>
+
+        <div id="ordersList" style="margin-top:16px"></div>
+      </section>
+
+      <!-- MODULE GÉNÉRATEUR MARKETING IA -->
+      <section class="form-card" id="mktFormSection">
+        <h3>1. Product &amp; Offer Details</h3>
+
+        <form id="marketingForm">
+          <div class="form-grid">
+            <div class="field">
+              <label>Product name *</label>
+              <input id="product" placeholder="e.g. Tapis Berbère Moderne Luxe" value="Tapis Berbère Moderne Luxe" required>
+            </div>
+
+            <div class="field">
+              <label>Selling Price (MAD) *</label>
+              <input id="price" type="number" placeholder="e.g. 499" value="499">
+            </div>
+
+            <div class="field">
+              <label>Dimensions / Specs</label>
+              <input id="dimensions" placeholder="e.g. 200 x 300 cm - Antidérapant" value="200 x 300 cm - Antidérapant">
+            </div>
+
+            <div class="field">
+              <label>Target Market</label>
+              <select id="market">
+                <option value="All Morocco">All Morocco (Livraison 58 villes)</option>
+                <option value="Casablanca & Dar Bouazza">Casablanca &amp; Dar Bouazza</option>
+                <option value="Marrakech">Marrakech</option>
+                <option value="Rabat & Témara">Rabat &amp; Témara</option>
+                <option value="Tanger & Nord">Tanger &amp; Nord</option>
+                <option value="Agadir & Sud">Agadir &amp; Sud</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label>Platform</label>
+              <select id="platform">
+                <option value="Instagram + Facebook Ads">Instagram + Facebook Ads</option>
+                <option value="TikTok Ads & Organic">TikTok Ads &amp; Organic</option>
+                <option value="WhatsApp Business Catalog">WhatsApp Business Catalog</option>
+                <option value="All Platforms">All Platforms</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label>Campaign Language</label>
+              <select id="language">
+                <option value="Darija">Darija (الدارجة المغربية)</option>
+                <option value="French">Français</option>
+                <option value="Arabic">Arabe Standard (العربية)</option>
+                <option value="Darija + French">Darija + Français (Mixte)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label>Product Cost / Sourcing (MAD) — For Profit Calc</label>
+              <input id="cost" type="number" value="210">
+            </div>
+            <div class="field">
+              <label>Ad Cost per Order / CPA (MAD)</label>
+              <input id="cpa" type="number" value="65">
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Key Benefits &amp; Description</label>
+            <textarea id="description" placeholder="Describe colors, material, washability, guarantee...">Tissu velours doux haute densité, ne glisse pas, lavable en machine, livraison gratuite avec paiement à la livraison.</textarea>
+          </div>
+
+          <button type="submit" class="generate-btn" id="generateBtn">
+            ✦ Generate Complete Marketing &amp; Sales System
+          </button>
+        </form>
+      </section>
+
+      <section class="results" id="results">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+          <h2>Generated Campaign &amp; Sales Assets</h2>
+          <span id="activeFilterLabel" style="font-size:12px;color:#7c5cff;font-weight:700">Showing: Full Campaign</span>
+        </div>
+        <div id="output"></div>
+      </section>
+
+      <footer>
+        MarketAI 3.0 Pro · Marketing IA &amp; Suivi Commandes COD Maroc
+      </footer>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
