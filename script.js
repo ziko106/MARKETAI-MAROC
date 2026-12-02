@@ -33,7 +33,7 @@ for (var i = 0; i < navItems.length; i++) {
       crmSection.style.display = "none";
       mktFormSection.style.display = "block";
       resultsSection.style.display = "block";
-      filterLabel.textContent = "Showing: " + this.textContent.trim();
+      filterLabel.textContent = "Affichage : " + this.textContent.trim();
       runGenerator();
     }
   });
@@ -83,7 +83,6 @@ function renderOrders() {
   var listHtml = "";
   for (var j = 0; j < orders.length; j++) {
     var o = orders[j];
-    var badge = o.status === "delivered" ? "🚚 Livré" : o.status === "confirmed" ? "✅ Confirmé" : o.status === "pending" ? "⏳ À confirmer" : "❌ Retour";
     listHtml +=
       '<div class="order-row">' +
         '<div><strong>' + o.client + '</strong> (' + o.city + ' • ' + o.phone + ')<br><span style="color:#64748b">' + o.prod + ' — <strong>' + o.price + ' DH</strong></span></div>' +
@@ -122,7 +121,7 @@ function copyWaClient(idx) {
 }
 
 function exportOrdersCsv() {
-  var csv = "Client,Telephone,Ville,Produit,Prix_MAD,Statut\n";
+  var csv = "Client,Telephone,Ville,Produit,Prix_DH,Statut\n";
   for (var i = 0; i < orders.length; i++) {
     var o = orders[i];
     csv += '"' + o.client + '","' + o.phone + '","' + o.city + '","' + o.prod + '",' + o.price + ',"' + o.status + '"\n';
@@ -167,7 +166,7 @@ function runGenerator() {
   var copyFrench =
     "✨ Transformez votre intérieur avec " + data.product + " (" + data.dimensions + ") !\n" +
     "💎 " + data.description + "\n\n" +
-    "🏷️ Offre Limitée : " + data.price + " MAD seulement (au lieu de " + oldPrice + " MAD).\n" +
+    "🏷️ Offre Limitée : " + data.price + " DH seulement (au lieu de " + oldPrice + " DH).\n" +
     "🚚 Livraison GRATUITE partout (" + data.market + ") + Paiement à la livraison (COD).\n" +
     "👉 Commandez maintenant en 1 clic !";
 
@@ -179,18 +178,18 @@ function runGenerator() {
     "👇 اطلب الآن قبل نفاد الكمية!";
 
   var selectedAd = (data.language === "Darija") ? copyDarija :
-                   (data.language === "French") ? copyFrench :
-                   (data.language === "Arabic") ? copyArabic :
+                   (data.language === "Français") ? copyFrench :
+                   (data.language === "Arabe") ? copyArabic :
                    copyDarija + "\n\n────────────────────\n\n" + copyFrench;
 
   var allCards = [
     {
       cat: "strategy",
-      title: "✦ 1. Marketing Strategy & Irresistible Offers (" + data.market + ")",
+      title: "✦ 1. Stratégie Marketing & Offres Irrésistibles (" + data.market + ")",
       text:
         "• Produit : " + data.product + " (" + data.dimensions + ")\n" +
         "• Plateforme : " + data.platform + "\n" +
-        "• Audience cible : Femmes & hommes 25–54 ans, jeunes mariés, familles et décoration maison.\n\n" +
+        "• Audience cible : Femmes & hommes 25–54 ans, jeunes mariés, familles et amateurs de décoration.\n\n" +
         "🎁 3 OFFRES IRRÉSISTIBLES POUR MULTIPLIER LES VENTES :\n" +
         "1. Offre Choc : -" + Math.round(((oldPrice - data.price) / oldPrice) * 100) + "% immédiat (" + data.price + " DH au lieu de " + oldPrice + " DH) + Livraison Gratuite.\n" +
         "2. Pack Duo : 2 pièces achetées = -100 DH de réduction supplémentaire.\n" +
@@ -198,11 +197,13 @@ function runGenerator() {
     },
     {
       cat: "ads",
-      title: "▣ 2. High-Converting Ad Copy (" + data.language + ")",
+      title: "▣ 2. Texte Publicitaire Haute Conversion (" + data.language + ")",
       text: selectedAd
     },
     {
       cat: "ads",
-      title: "💬 3. WhatsApp Closing & COD Confirmation Scripts (Darija)",
+      title: "💬 3. Scripts WhatsApp Closing & Confirmation COD (الدارجة)",
       text:
         "📩 MESSAGE 1 — CONFIRMATION IMMÉDIATE (Éviter les retours COD) :\n" +
+        "\"السلام عليكم، شكراً على طلبكم من متجرنا! توصلنا بالطلب ديالكم: " + data.product + " (" + data.price + " درهم). التوصيل غيكون خلال 24/48 ساعة لـ " + data.market + ". واش نأكدو الإرسال دابا؟\"\n\n" +
+        "📩 MESSAGE 2 — RELANCE CLIENT INDÉCIS :\n" +
