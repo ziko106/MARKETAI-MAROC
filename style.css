@@ -8,7 +8,7 @@
 body {
   background: #f1f5f9;
   color: #0f172a;
-  line-height: 1.6;
+  line-height: 1.5;
 }
 
 .app {
@@ -17,10 +17,10 @@ body {
 }
 
 .side {
-  width: 255px;
+  width: 250px;
   background: #0f172a;
   color: #fff;
-  padding: 22px 14px;
+  padding: 20px 14px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -30,13 +30,13 @@ body {
   display: flex;
   align-items: center;
   gap: 10px;
-  margin-bottom: 24px;
+  margin-bottom: 22px;
 }
 
 .logo {
   background: #7c5cff;
-  width: 38px;
-  height: 38px;
+  width: 36px;
+  height: 36px;
   border-radius: 10px;
   display: grid;
   place-items: center;
@@ -49,9 +49,9 @@ body {
   background: transparent;
   border: none;
   color: #cbd5e1;
-  padding: 11px 12px;
+  padding: 10px 12px;
   text-align: start;
-  border-radius: 9px;
+  border-radius: 8px;
   cursor: pointer;
   font-size: 13px;
   font-weight: 600;
@@ -66,7 +66,7 @@ body {
 
 .main {
   flex: 1;
-  padding: 20px;
+  padding: 18px;
   max-width: 920px;
 }
 
@@ -76,7 +76,7 @@ body {
   align-items: center;
   flex-wrap: wrap;
   gap: 10px;
-  margin-bottom: 16px;
+  margin-bottom: 14px;
 }
 
 .lbtn {
@@ -99,7 +99,7 @@ body {
   background: #fff;
   border: 1px solid #e2e8f0;
   border-radius: 12px;
-  padding: 18px;
+  padding: 16px;
   margin-bottom: 14px;
 }
 
