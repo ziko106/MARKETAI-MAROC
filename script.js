@@ -1,240 +1,184 @@
-var currentTab = "all";
-var form = document.getElementById("marketingForm");
-var output = document.getElementById("output");
-var navItems = document.querySelectorAll(".nav-item");
-var filterLabel = document.getElementById("activeFilterLabel");
-var crmSection = document.getElementById("crmSection");
-var mktFormSection = document.getElementById("mktFormSection");
-var resultsSection = document.getElementById("results");
-
-var orders = JSON.parse(localStorage.getItem("marketai_orders") || "[]");
-if (orders.length === 0) {
-  orders = [
-    { id: 1, client: "Salma Bennani", phone: "0661234567", city: "Casablanca", prod: "Tapis Berbère Moderne Luxe", price: 499, status: "delivered" },
-    { id: 2, client: "Mehdi Alaoui", phone: "0662987654", city: "Marrakech", prod: "Couvre-lit Velours 3 Pièces", price: 399, status: "confirmed" }
+var uiLang = "fr";
+var tab = "all";
+var ords = JSON.parse(localStorage.getItem("mk3") || "[]");
+if (!ords.length) {
+  ords = [
+    { nom: "Salma Bennani", tel: "0661234567", vil: "Casablanca", prd: "Tapis Berbere Luxe", px: 499, st: "liv" },
+    { nom: "Mehdi Alaoui", tel: "0662987654", vil: "Marrakech", prd: "Couvre-lit Velours", px: 399, st: "conf" }
   ];
-  localStorage.setItem("marketai_orders", JSON.stringify(orders));
+  localStorage.setItem("mk3", JSON.stringify(ords));
 }
 
-for (var i = 0; i < navItems.length; i++) {
-  navItems[i].addEventListener("click", function () {
-    for (var j = 0; j < navItems.length; j++) {
-      navItems[j].classList.remove("active");
-    }
-    this.classList.add("active");
-    currentTab = this.getAttribute("data-tab") || "all";
+var T = {
+  fr: {
+    dir: "ltr", sub: "Marketing & Suivi COD",
+    all: "⌂ Campagne Complète", crm: "📦 Suivi Commandes (CRM)",
+    strat: "✦ Stratégie Marketing", ads: "▣ Publicités & WhatsApp",
+    vid: "▷ Scripts Reels & TikTok", plan: "◉ Plan Contenu 30 Jours",
+    calc: "▤ Calculateur Marge COD", mt: "Tableau de Bord Marketing & E-Commerce",
+    ms: "Générez vos campagnes IA et suivez vos livraisons COD.",
+    ct: "📦 Suivi des Commandes & Livraisons", csv: "📊 Exporter Excel (CSV)",
+    cn: "Nom du Client :", ctel: "Téléphone / WhatsApp :", cv: "Ville :",
+    cp: "Produit :", cpx: "Prix TTC (DH) :", cst: "Statut :",
+    add: "+ Ajouter la commande au suivi", ft: "1. Détails du Produit & de l'Offre",
+    pn: "Nom du produit :", ppx: "Prix de vente (DH) :", pdm: "Dimensions / Détails :",
+    pmk: "Marché Cible :", ppl: "Plateforme :", plg: "Langue de l'Annonce :",
+    pco: "Coût d'achat produit (DH) :", pcp: "Coût pub / commande CPA (DH) :",
+    pds: "Avantages clés :", gen: "✦ Générer le Plan Marketing & Vente Complet",
+    rt: "Résultats & Scripts Générés", cpb: "📋 Copier"
+  },
+  ar: {
+    dir: "rtl", sub: "التسويق ومتابعة الطلبات COD",
+    all: "⌂ الحملة التسويقية الكاملة", crm: "📦 متابعة الطلبات والزبناء",
+    strat: "✦ استراتيجية التسويق", ads: "▣ الإعلانات ورسائل واتساب",
+    vid: "▷ سيناريو فيديو ريلز وتيك توك", plan: "◉ خطة المحتوى 30 يوم",
+    calc: "▤ حاسبة الأرباح الصافية", mt: "لوحة التحكم للتسويق والتجارة الإلكترونية",
+    ms: "أنشئ حملاتك الإعلانية بالذكاء الاصطناعي وتابع مبيعاتك بالمغرب.",
+    ct: "📦 متابعة الطلبات والتوصيل", csv: "📊 تحميل ملف إكسل (CSV)",
+    cn: "اسم الزبون :", ctel: "رقم الهاتف / واتساب :", cv: "المدينة :",
+    cp: "المنتج :", cpx: "ثمن البيع (درهم) :", cst: "حالة الطلب :",
+    add: "+ إضافة الطلب إلى المتابعة", ft: "1. تفاصيل المنتج والعرض",
+    pn: "اسم المنتج :", ppx: "ثمن البيع (درهم) :", pdm: "المقاسات والمواصفات :",
+    pmk: "السوق المستهدف :", ppl: "منصة الإعلان :", plg: "لغة الإعلان :",
+    pco: "تكلفة شراء المنتج (درهم) :", pcp: "تكلفة الإعلان للطلب (درهم) :",
+    pds: "مميزات المنتج :", gen: "✦ إنشاء الخطة التسويقية الكاملة",
+    rt: "النتائج والنصوص الجاهزة", cpb: "📋 نسخ النص"
+  }
+};
 
-    if (currentTab === "crm") {
-      crmSection.style.display = "block";
-      mktFormSection.style.display = "none";
-      resultsSection.style.display = "none";
-      renderOrders();
-    } else {
-      crmSection.style.display = "none";
-      mktFormSection.style.display = "block";
-      resultsSection.style.display = "block";
-      filterLabel.textContent = "Affichage : " + this.textContent.trim();
-      runGenerator();
-    }
+function setLang(l) {
+  uiLang = l;
+  var t = T[l];
+  document.getElementById("htmlTag").setAttribute("dir", t.dir);
+  document.getElementById("btn-fr").className = (l === "fr") ? "lbtn active" : "lbtn";
+  document.getElementById("btn-ar").className = (l === "ar") ? "lbtn active" : "lbtn";
+  document.getElementById("p-lng").value = (l === "ar") ? "darija" : "fr";
+  document.getElementById("sub-brand").textContent = t.sub;
+  document.getElementById("n-all").textContent = t.all;
+  document.getElementById("n-crm").textContent = t.crm;
+  document.getElementById("n-strat").textContent = t.strat;
+  document.getElementById("n-ads").textContent = t.ads;
+  document.getElementById("n-vid").textContent = t.vid;
+  document.getElementById("n-plan").textContent = t.plan;
+  document.getElementById("n-calc").textContent = t.calc;
+  document.getElementById("main-title").textContent = t.mt;
+  document.getElementById("main-sub").textContent = t.ms;
+  document.getElementById("crm-title").textContent = t.ct;
+  document.getElementById("btn-csv").textContent = t.csv;
+  document.getElementById("l-cnom").textContent = t.cn;
+  document.getElementById("l-ctel").textContent = t.ctel;
+  document.getElementById("l-cvil").textContent = t.cv;
+  document.getElementById("l-cprd").textContent = t.cp;
+  document.getElementById("l-cpx").textContent = t.cpx;
+  document.getElementById("l-cst").textContent = t.cst;
+  document.getElementById("btn-add").textContent = t.add;
+  document.getElementById("form-title").textContent = t.ft;
+  document.getElementById("l-pnom").textContent = t.pn;
+  document.getElementById("l-ppx").textContent = t.ppx;
+  document.getElementById("l-pdim").textContent = t.pdm;
+  document.getElementById("l-pmkt").textContent = t.pmk;
+  document.getElementById("l-pplt").textContent = t.ppl;
+  document.getElementById("l-plng").textContent = t.plg;
+  document.getElementById("l-pcost").textContent = t.pco;
+  document.getElementById("l-pcpa").textContent = t.pcp;
+  document.getElementById("l-pdesc").textContent = t.pds;
+  document.getElementById("btn-gen").textContent = t.gen;
+  document.getElementById("res-title").textContent = t.rt;
+  if (tab === "crm") showOrds(); else run();
+}
+
+function setTab(b) {
+  var bs = document.querySelectorAll(".nb");
+  for (var i = 0; i < bs.length; i++) bs[i].classList.remove("active");
+  b.classList.add("active");
+  tab = b.getAttribute("data-t");
+  document.getElementById("box-crm").style.display = (tab === "crm") ? "block" : "none";
+  document.getElementById("box-form").style.display = (tab === "crm") ? "none" : "block";
+  document.getElementById("box-res").style.display = (tab === "crm") ? "none" : "block";
+  if (tab === "crm") showOrds(); else run();
+}
+
+function addOrd() {
+  var n = document.getElementById("c-nom").value.trim();
+  if (!n) return;
+  ords.unshift({
+    nom: n,
+    tel: document.getElementById("c-tel").value || "0600000000",
+    vil: document.getElementById("c-vil").value,
+    prd: document.getElementById("c-prd").value,
+    px: +document.getElementById("c-px").value || 0,
+    st: document.getElementById("c-st").value
   });
+  localStorage.setItem("mk3", JSON.stringify(ords));
+  document.getElementById("c-nom").value = "";
+  showOrds();
 }
 
-document.getElementById("orderForm").addEventListener("submit", function (e) {
-  e.preventDefault();
-  var newOrder = {
-    id: Date.now(),
-    client: document.getElementById("ord-client").value.trim(),
-    phone: document.getElementById("ord-phone").value.trim() || "0600000000",
-    city: document.getElementById("ord-city").value,
-    prod: document.getElementById("ord-prod").value.trim() || "Produit",
-    price: parseFloat(document.getElementById("ord-price").value) || 0,
-    status: document.getElementById("ord-status").value
-  };
-  orders.unshift(newOrder);
-  localStorage.setItem("marketai_orders", JSON.stringify(orders));
-  document.getElementById("ord-client").value = "";
-  document.getElementById("ord-phone").value = "";
-  renderOrders();
-});
-
-function renderOrders() {
-  var total = orders.length, delivered = 0, revenue = 0;
-  var costUnit = parseFloat(document.getElementById("cost").value) || 210;
-  var cpaUnit = parseFloat(document.getElementById("cpa").value) || 65;
-
-  for (var i = 0; i < orders.length; i++) {
-    if (orders[i].status === "delivered") {
-      delivered++;
-      revenue += orders[i].price;
-    }
+function showOrds() {
+  var tot = ords.length, liv = 0, ca = 0;
+  var co = +document.getElementById("p-cost").value || 210;
+  var cp = +document.getElementById("p-cpa").value || 65;
+  for (var i = 0; i < ords.length; i++) {
+    if (ords[i].st === "liv") { liv++; ca += ords[i].px; }
   }
-
-  var deliveryRate = total > 0 ? Math.round((delivered / total) * 100) : 0;
-  var netProfit = revenue - (delivered * (costUnit + 35)) - (total * cpaUnit);
-
-  document.getElementById("crmKpis").innerHTML =
-    '<div class="kpi-box"><span>Total Commandes</span><strong>' + total + '</strong></div>' +
-    '<div class="kpi-box"><span>Taux Livraison</span><strong style="color:#006233">' + deliveryRate + '%</strong></div>' +
-    '<div class="kpi-box"><span>CA Encaissé (COD)</span><strong>' + revenue + ' DH</strong></div>' +
-    '<div class="kpi-box"><span>Bénéfice Net Réel</span><strong style="color:' + (netProfit >= 0 ? '#006233' : '#C1272D') + '">' + netProfit + ' DH</strong></div>';
-
-  var listHtml = "";
-  for (var j = 0; j < orders.length; j++) {
-    var o = orders[j];
-    listHtml +=
-      '<div class="order-row">' +
-        '<div><strong>' + o.client + '</strong> (' + o.city + ' • ' + o.phone + ')<br><span style="color:#64748b">' + o.prod + ' — <strong>' + o.price + ' DH</strong></span></div>' +
-        '<div style="display:flex;gap:6px;align-items:center">' +
-          '<select onchange="updateOrderStatus(' + j + ', this.value)" style="padding:5px;border-radius:6px;font-size:12px">' +
-            '<option value="pending"' + (o.status === "pending" ? " selected" : "") + '>⏳ À confirmer</option>' +
-            '<option value="confirmed"' + (o.status === "confirmed" ? " selected" : "") + '>✅ Confirmé</option>' +
-            '<option value="delivered"' + (o.status === "delivered" ? " selected" : "") + '>🚚 Livré</option>' +
-            '<option value="returned"' + (o.status === "returned" ? " selected" : "") + '>❌ Retour</option>' +
-          '</select>' +
-          '<button type="button" class="mini-btn" style="background:#006233" onclick="copyWaClient(' + j + ')">💬 WhatsApp</button>' +
-          '<button type="button" class="mini-btn" style="background:#C1272D" onclick="deleteOrder(' + j + ')">🗑️</button>' +
-        '</div>' +
-      '</div>';
+  var ben = ca - (liv * (co + 35)) - (tot * cp);
+  var isAr = (uiLang === "ar");
+  document.getElementById("kpis").innerHTML =
+    '<div class="kpi"><small>' + (isAr ? "الطلبات" : "Commandes") + '</small><br><strong>' + tot + '</strong></div>' +
+    '<div class="kpi"><small>' + (isAr ? "تم التوصيل" : "Livrées") + '</small><br><strong style="color:#006233">' + liv + '</strong></div>' +
+    '<div class="kpi"><small>' + (isAr ? "المداخيل" : "Encaissé") + '</small><br><strong>' + ca + ' DH</strong></div>' +
+    '<div class="kpi"><small>' + (isAr ? "الربح الصافي" : "Bénéfice Net") + '</small><br><strong style="color:' + (ben >= 0 ? "#006233" : "#dc2626") + '">' + ben + ' DH</strong></div>';
+  var h = "";
+  for (var j = 0; j < ords.length; j++) {
+    var o = ords[j];
+    h += '<div class="out" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap">' +
+      '<span><strong>' + o.nom + '</strong> (' + o.vil + ' • ' + o.tel + ') — ' + o.prd + ' : <strong>' + o.px + ' DH</strong></span>' +
+      '<div>' +
+      '<select onchange="upd(' + j + ',this.value)" style="width:auto;margin:0;padding:4px">' +
+      '<option value="liv"' + (o.st === "liv" ? " selected" : "") + '>🚚 Livré</option>' +
+      '<option value="conf"' + (o.st === "conf" ? " selected" : "") + '>✅ Confirmé</option>' +
+      '<option value="att"' + (o.st === "att" ? " selected" : "") + '>⏳ À confirmer</option>' +
+      '<option value="ret"' + (o.st === "ret" ? " selected" : "") + '>❌ Retour</option>' +
+      '</select> ' +
+      '<button type="button" class="mini" style="background:#006233;margin:0" onclick="wa(' + j + ')">💬 WhatsApp</button> ' +
+      '<button type="button" class="mini" style="background:#dc2626;margin:0" onclick="del(' + j + ')">🗑️</button>' +
+      '</div></div>';
   }
-  document.getElementById("ordersList").innerHTML = listHtml || "<p style='font-size:13px;color:#64748b'>Aucune commande enregistrée.</p>";
-}
-function updateOrderStatus(idx, val) {
-  orders[idx].status = val;
-  localStorage.setItem("marketai_orders", JSON.stringify(orders));
-  renderOrders();
+  document.getElementById("ord-list").innerHTML = h;
 }
 
-function deleteOrder(idx) {
-  orders.splice(idx, 1);
-  localStorage.setItem("marketai_orders", JSON.stringify(orders));
-  renderOrders();
+function upd(i, v) { ords[i].st = v; localStorage.setItem("mk3", JSON.stringify(ords)); showOrds(); }
+function del(i) { ords.splice(i, 1); localStorage.setItem("mk3", JSON.stringify(ords)); showOrds(); }
+function wa(i) {
+  var o = ords[i];
+  cpTxt("السلام عليكم " + o.nom + "، شكراً على طلبكم (" + o.prd + " - " + o.px + " درهم). التوصيل لـ " + o.vil + " خلال 24/48 ساعة. واش نأكدو الإرسال؟");
+}
+function expCsv() {
+  var c = "Client,Tel,Ville,Produit,Prix,Statut\n";
+  for (var i = 0; i < ords.length; i++) c += ords[i].nom + "," + ords[i].tel + "," + ords[i].vil + "," + ords[i].prd + "," + ords[i].px + "," + ords[i].st + "\n";
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([c], { type: "text/csv" }));
+  a.download = "commandes_cod.csv";
+  a.click();
+}
+function cpTxt(t) {
+  if (navigator.clipboard) navigator.clipboard.writeText(t);
+  alert(uiLang === "ar" ? "✅ تم النسخ بنجاح !" : "✅ Texte copié !");
 }
 
-function copyWaClient(idx) {
-  var o = orders[idx];
-  var msg = "السلام عليكم " + o.client + "، شكراً على طلبكم (" + o.prod + " - " + o.price + " درهم). التوصيل غيكون لـ " + o.city + " خلال 24/48 ساعة. واش نأكدو الإرسال؟";
-  if (navigator.clipboard) navigator.clipboard.writeText(msg);
-  alert("✅ Message WhatsApp copié pour " + o.client + " !");
-}
+function run() {
+  var n = document.getElementById("p-nom").value || "Produit";
+  var px = +document.getElementById("p-px").value || 499;
+  var dm = document.getElementById("p-dim").value || "";
+  var mk = document.getElementById("p-mkt").value;
+  var pl = document.getElementById("p-plt").value;
+  var lg = document.getElementById("p-lng").value;
+  var co = +document.getElementById("p-cost").value || 210;
+  var cp = +document.getElementById("p-cpa").value || 65;
+  var ds = document.getElementById("p-desc").value || "";
+  var old = Math.round(px * 1.35);
+  var ben = px - co - cp - 35;
+  var isAr = (uiLang === "ar");
 
-function exportOrdersCsv() {
-  var csv = "Client,Telephone,Ville,Produit,Prix_DH,Statut\n";
-  for (var i = 0; i < orders.length; i++) {
-    var o = orders[i];
-    csv += '"' + o.client + '","' + o.phone + '","' + o.city + '","' + o.prod + '",' + o.price + ',"' + o.status + '"\n';
-  }
-  var blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
-  var link = document.createElement("a");
-  link.href = URL.createObjectURL(blob);
-  link.download = "suivi_commandes_maroc.csv";
-  link.click();
-}
-
-form.addEventListener("submit", function (e) {
-  e.preventDefault();
-  runGenerator();
-});
-
-function runGenerator() {
-  var data = {
-    product: document.getElementById("product").value.trim() || "Tapis Berbère Moderne",
-    price: parseFloat(document.getElementById("price").value) || 499,
-    dimensions: document.getElementById("dimensions").value.trim() || "200 x 300 cm",
-    market: document.getElementById("market").value,
-    platform: document.getElementById("platform").value,
-    language: document.getElementById("language").value,
-    cost: parseFloat(document.getElementById("cost").value) || 200,
-    cpa: parseFloat(document.getElementById("cpa").value) || 60,
-    description: document.getElementById("description").value.trim() || "Qualité supérieure, livraison rapide."
-  };
-
-  var oldPrice = Math.round(data.price * 1.35);
-  var shipCost = 35;
-  var netProfit = data.price - data.cost - data.cpa - shipCost;
-  var marginPct = data.price > 0 ? ((netProfit / data.price) * 100).toFixed(1) : "0";
-
-  var copyDarija =
-    "🔥 واش باغي تزيد لمسة فخمة لدارك بأقل ثمن؟\n" +
-    "اكتشف " + data.product + " (" + data.dimensions + ") — " + data.description + "\n\n" +
-    "✅ الثمن : " + data.price + " درهم فقط عوض " + oldPrice + " درهم!\n" +
-    "🚚 التوصيل بالمجان لجميع المدن (" + data.market + ") والخلاص حتى تشد سلعتك في يديك (COD).\n" +
-    "👇 كليكي لتحت وعمر الاستمارة دابا قبل نفاذ الكمية!";
-
-  var copyFrench =
-    "✨ Transformez votre intérieur avec " + data.product + " (" + data.dimensions + ") !\n" +
-    "💎 " + data.description + "\n\n" +
-    "🏷️ Offre Limitée : " + data.price + " DH seulement (au lieu de " + oldPrice + " DH).\n" +
-    "🚚 Livraison GRATUITE partout (" + data.market + ") + Paiement à la livraison (COD).\n" +
-    "👉 Commandez maintenant en 1 clic !";
-
-  var copyArabic =
-    "✨ جدّد ديكور منزلك بأناقة مع " + data.product + " (" + data.dimensions + ") !\n" +
-    "💎 " + data.description + "\n\n" +
-    "🏷️ السعر الخاص : " + data.price + " درهم فقط بدلاً من " + oldPrice + " درهم.\n" +
-    "🚚 توصيل مجاني إلى (" + data.market + ") والدفع عند الاستلام.\n" +
-    "👇 اطلب الآن قبل نفاد الكمية!";
-
-  var selectedAd = (data.language === "Darija") ? copyDarija :
-                   (data.language === "Français") ? copyFrench :
-                   (data.language === "Arabe") ? copyArabic :
-                   copyDarija + "\n\n────────────────────\n\n" + copyFrench;
-
-  var allCards = [
-    {
-      cat: "strategy",
-      title: "✦ 1. Stratégie Marketing & Offres Irrésistibles (" + data.market + ")",
-      text: "• Produit : " + data.product + " (" + data.dimensions + ")\n• Plateforme : " + data.platform + "\n• Audience : Femmes & hommes 25–54 ans, décoration maison.\n\n🎁 OFFRES CHOC :\n1. -" + Math.round(((oldPrice - data.price) / oldPrice) * 100) + "% immédiat (" + data.price + " DH au lieu de " + oldPrice + " DH) + Livraison Gratuite.\n2. Pack Duo : 2 pièces = -100 DH supplémentaires.\n3. Garantie Confiance : Vérification avant paiement (COD)."
-    },
-    { cat: "ads", title: "▣ 2. Texte Publicitaire (" + data.language + ")", text: selectedAd },
-    {
-      cat: "ads",
-      title: "💬 3. Scripts WhatsApp Closing (الدارجة)",
-      text: "📩 CONFIRMATION :\n\"السلام عليكم، شكراً على طلبكم (" + data.product + " - " + data.price + " درهم). التوصيل غيكون لـ " + data.market + " خلال 24/48 ساعة. واش نأكدو الإرسال؟\"\n\n📩 RELANCE :\n\"مرحبا! بقات آخر قطع من " + data.product + " بنفس الثمن الترويجي (" + data.price + " درهم + التوصيل فابور). واش نحجزو ليك قطعة؟\""
-    },
-    {
-      cat: "video",
-      title: "▷ 4. Scénario Vidéo Reels & TikTok (15s)",
-      text: "• 0–3s : Filmez la pièce vide puis déroulez " + data.product + " en transition rapide.\n• 3–8s : Zoom sur la matière (" + data.dimensions + ") et test douceur/étanchéité.\n• 8–12s : Texte : '" + data.price + " DH فقط + التوصيل فابور'.\n• 12–15s : 'كليكي لتحت وخلص حتى توصلك الأمانة للدار'."
-    },
-    {
-      cat: "social",
-      title: "◉ 5. Plan Contenu & Pub sur 30 Jours",
-      text: "• Semaine 1 : 3 Reels démonstration + pub test 100–150 DH/jour sur " + data.platform + ".\n• Semaine 2 : Partage avis clients WhatsApp + photos réelles.\n• Semaine 3 : Mise en avant Pack Duo (-100 DH).\n• Semaine 4 : Couper pubs CPA > " + (data.cpa + 25) + " DH et doubler budget sur la gagnante."
-    },
-    {
-      cat: "analytics",
-      title: "▤ 6. Calculateur Marge Nette COD",
-      text: "• Prix vente : " + data.price + " DH | Coût achat : -" + data.cost + " DH | Pub (CPA) : -" + data.cpa + " DH | Livraison : -" + shipCost + " DH\n• BÉNÉFICE NET PAR COMMANDE : " + (netProfit >= 0 ? "+" : "") + netProfit + " DH (" + marginPct + "%)\n• Objectif 10 ventes/jour = " + (netProfit * 10) + " DH net / jour !"
-    }
-  ];
-
-  output.innerHTML = "";
-  for (var k = 0; k < allCards.length; k++) {
-    var item = allCards[k];
-    if (currentTab !== "all" && item.cat !== currentTab) continue;
-
-    var card = document.createElement("div");
-    card.className = "output-card";
-    var heading = document.createElement("h3");
-    heading.textContent = item.title;
-    var paragraph = document.createElement("p");
-    paragraph.textContent = item.text;
-    var copyBtn = document.createElement("button");
-    copyBtn.type = "button";
-    copyBtn.textContent = "📋 Copier le texte";
-    (function (txt, btn) {
-      btn.addEventListener("click", function () {
-        if (navigator.clipboard) navigator.clipboard.writeText(txt);
-        btn.textContent = "✅ Copié !";
-        setTimeout(function () { btn.textContent = "📋 Copier le texte"; }, 1500);
-      });
-    })(item.text, copyBtn);
-
-    card.appendChild(heading);
-    card.appendChild(paragraph);
-    card.appendChild(copyBtn);
-    output.appendChild(card);
-  }
-}
-
-runGenerator();
+  var f = "✨ Sublimez votre intérieur avec " + n + " (" + dm + ") !\n💎 " + ds + "\n🏷️ Offre Spéciale : " + px + " DH au lieu de " + old + " DH.\n🚚 Livraison GRATUITE (" + mk + ") + Paiement à la livraison (COD).";
+  var d = "🔥 واش باغي تزيد لمسة فخمة لدارك؟\nاكتشف " + n + " (" + dm + ") — " + ds + "\n✅ الثمن : " + px + " درهم فقط عوض " + old + " درهم!\n🚚 التوصيل فابور (" + mk + ") والخلاص عند الاستلام (COD).";
