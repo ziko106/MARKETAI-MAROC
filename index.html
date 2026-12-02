@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MarketAI Maroc Pro 3.0 — Marketing IA & Suivi Commandes COD</title>
+  <title>MarketAI Maroc 3.0 — Marketing IA & Suivi Commandes COD</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -15,43 +15,43 @@
           <span class="logo">✦</span>
           <div>
             <h2>MarketAI 3.0</h2>
-            <small>Marketing &amp; CRM COD</small>
+            <small>Marketing &amp; Suivi COD</small>
           </div>
         </div>
 
         <nav>
-          <button type="button" class="nav-item active" data-tab="all">⌂ Full Campaign (All)</button>
+          <button type="button" class="nav-item active" data-tab="all">⌂ Campagne Complète (Tout)</button>
           <button type="button" class="nav-item" data-tab="crm">📦 Suivi Commandes (CRM)</button>
-          <button type="button" class="nav-item" data-tab="strategy">✦ Marketing Strategy</button>
-          <button type="button" class="nav-item" data-tab="ads">▣ Ads &amp; WhatsApp Closing</button>
-          <button type="button" class="nav-item" data-tab="video">▷ Reels &amp; TikTok Scripts</button>
-          <button type="button" class="nav-item" data-tab="social">◉ 30-Day Content Plan</button>
-          <button type="button" class="nav-item" data-tab="analytics">▤ COD Profit Calculator</button>
+          <button type="button" class="nav-item" data-tab="strategy">✦ Stratégie Marketing</button>
+          <button type="button" class="nav-item" data-tab="ads">▣ Publicités &amp; WhatsApp</button>
+          <button type="button" class="nav-item" data-tab="video">▷ Scripts Reels &amp; TikTok</button>
+          <button type="button" class="nav-item" data-tab="social">◉ Plan Contenu 30 Jours</button>
+          <button type="button" class="nav-item" data-tab="analytics">▤ Calculateur Marge COD</button>
         </nav>
       </div>
 
       <div class="sidebar-bottom">
-        <p>MarketAI Morocco Edition</p>
-        <small>Version 3.0 • Marketing + Suivi</small>
+        <p>MarketAI Édition Maroc</p>
+        <small>Version 3.0 • Français &amp; العربية</small>
       </div>
     </aside>
 
     <main class="main">
       <header class="topbar">
         <div>
-          <h1>Marketing &amp; Suivi E-Commerce Maroc</h1>
-          <p>Générez vos campagnes IA et suivez vos livraisons &amp; bénéfices COD.</p>
+          <h1>Tableau de Bord Marketing &amp; E-Commerce Maroc</h1>
+          <p>Générez vos campagnes IA en Darija/Français/Arabe et suivez vos livraisons COD.</p>
         </div>
         <div style="display:flex;gap:8px;align-items:center">
           <button type="button" class="pdf-btn" onclick="window.print()">📥 PDF</button>
-          <span class="status">● AI + CRM READY</span>
+          <span class="status">● IA + CRM PRÊTS</span>
         </div>
       </header>
 
       <!-- MODULE SUIVI COMMANDES & CLIENTS (CRM COD) -->
       <section class="form-card" id="crmSection" style="display:none">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
-          <h3>📦 Suivi des Commandes &amp; Livraisons COD</h3>
+          <h3>📦 Suivi des Commandes &amp; Livraisons (متابعة الطلبات)</h3>
           <button type="button" class="pdf-btn" style="background:#006233" onclick="exportOrdersCsv()">📊 Exporter Excel (CSV)</button>
         </div>
 
@@ -61,11 +61,11 @@
           <div class="form-grid">
             <div class="field">
               <label>Nom du Client *</label>
-              <input id="ord-client" placeholder="Ex: Salma Bennani" required>
+              <input id="ord-client" placeholder="Ex : Salma Bennani" required>
             </div>
             <div class="field">
               <label>Téléphone / WhatsApp</label>
-              <input id="ord-phone" placeholder="Ex: 0661234567">
+              <input id="ord-phone" placeholder="Ex : 0661234567">
             </div>
             <div class="field">
               <label>Ville de Livraison</label>
@@ -84,7 +84,7 @@
               <input id="ord-prod" value="Tapis Berbère Moderne Luxe">
             </div>
             <div class="field">
-              <label>Prix Vente TTC (MAD)</label>
+              <label>Prix de Vente TTC (DH)</label>
               <input id="ord-price" type="number" value="499">
             </div>
             <div class="field">
@@ -105,29 +105,29 @@
 
       <!-- MODULE GÉNÉRATEUR MARKETING IA -->
       <section class="form-card" id="mktFormSection">
-        <h3>1. Product &amp; Offer Details</h3>
+        <h3>1. Détails du Produit &amp; de l'Offre</h3>
 
         <form id="marketingForm">
           <div class="form-grid">
             <div class="field">
-              <label>Product name *</label>
-              <input id="product" placeholder="e.g. Tapis Berbère Moderne Luxe" value="Tapis Berbère Moderne Luxe" required>
+              <label>Nom du produit *</label>
+              <input id="product" placeholder="Ex : Tapis Berbère Moderne Luxe" value="Tapis Berbère Moderne Luxe" required>
             </div>
 
             <div class="field">
-              <label>Selling Price (MAD) *</label>
-              <input id="price" type="number" placeholder="e.g. 499" value="499">
+              <label>Prix de vente (DH) *</label>
+              <input id="price" type="number" placeholder="Ex : 499" value="499">
             </div>
 
             <div class="field">
-              <label>Dimensions / Specs</label>
-              <input id="dimensions" placeholder="e.g. 200 x 300 cm - Antidérapant" value="200 x 300 cm - Antidérapant">
+              <label>Dimensions / Caractéristiques</label>
+              <input id="dimensions" placeholder="Ex : 200 x 300 cm - Antidérapant" value="200 x 300 cm - Antidérapant">
             </div>
 
             <div class="field">
-              <label>Target Market</label>
+              <label>Marché Cible</label>
               <select id="market">
-                <option value="All Morocco">All Morocco (Livraison 58 villes)</option>
+                <option value="Tout le Maroc">Tout le Maroc (Livraison 58 villes)</option>
                 <option value="Casablanca & Dar Bouazza">Casablanca &amp; Dar Bouazza</option>
                 <option value="Marrakech">Marrakech</option>
                 <option value="Rabat & Témara">Rabat &amp; Témara</option>
@@ -137,52 +137,52 @@
             </div>
 
             <div class="field">
-              <label>Platform</label>
+              <label>Plateforme Publicitaire</label>
               <select id="platform">
-                <option value="Instagram + Facebook Ads">Instagram + Facebook Ads</option>
-                <option value="TikTok Ads & Organic">TikTok Ads &amp; Organic</option>
-                <option value="WhatsApp Business Catalog">WhatsApp Business Catalog</option>
-                <option value="All Platforms">All Platforms</option>
+                <option value="Instagram + Facebook">Instagram + Facebook</option>
+                <option value="TikTok">TikTok</option>
+                <option value="Catalogue WhatsApp Business">Catalogue WhatsApp Business</option>
+                <option value="Toutes les plateformes">Toutes les plateformes</option>
               </select>
             </div>
 
             <div class="field">
-              <label>Campaign Language</label>
+              <label>Langue de la Campagne</label>
               <select id="language">
                 <option value="Darija">Darija (الدارجة المغربية)</option>
-                <option value="French">Français</option>
-                <option value="Arabic">Arabe Standard (العربية)</option>
-                <option value="Darija + French">Darija + Français (Mixte)</option>
+                <option value="Français">Français</option>
+                <option value="Arabe">Arabe Standard (العربية)</option>
+                <option value="Darija + Français">Darija + Français (Mixte)</option>
               </select>
             </div>
           </div>
 
           <div class="form-grid">
             <div class="field">
-              <label>Product Cost / Sourcing (MAD) — For Profit Calc</label>
+              <label>Coût d'achat produit (DH) — Calcul marge</label>
               <input id="cost" type="number" value="210">
             </div>
             <div class="field">
-              <label>Ad Cost per Order / CPA (MAD)</label>
+              <label>Coût pub par commande / CPA (DH)</label>
               <input id="cpa" type="number" value="65">
             </div>
           </div>
 
           <div class="field">
-            <label>Key Benefits &amp; Description</label>
-            <textarea id="description" placeholder="Describe colors, material, washability, guarantee...">Tissu velours doux haute densité, ne glisse pas, lavable en machine, livraison gratuite avec paiement à la livraison.</textarea>
+            <label>Avantages clés &amp; Description</label>
+            <textarea id="description" placeholder="Décrivez les couleurs, la matière, la garantie...">Tissu velours doux haute densité, ne glisse pas, lavable en machine, livraison gratuite avec paiement à la livraison.</textarea>
           </div>
 
           <button type="submit" class="generate-btn" id="generateBtn">
-            ✦ Generate Complete Marketing &amp; Sales System
+            ✦ Générer le Plan Marketing &amp; Vente Complet
           </button>
         </form>
       </section>
 
       <section class="results" id="results">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
-          <h2>Generated Campaign &amp; Sales Assets</h2>
-          <span id="activeFilterLabel" style="font-size:12px;color:#7c5cff;font-weight:700">Showing: Full Campaign</span>
+          <h2>Campagne Marketing &amp; Scripts Générés</h2>
+          <span id="activeFilterLabel" style="font-size:12px;color:#7c5cff;font-weight:700">Affichage : Campagne Complète</span>
         </div>
         <div id="output"></div>
       </section>
