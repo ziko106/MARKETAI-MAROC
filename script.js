@@ -58,9 +58,7 @@ document.getElementById("orderForm").addEventListener("submit", function (e) {
 });
 
 function renderOrders() {
-  var total = orders.length;
-  var delivered = 0;
-  var revenue = 0;
+  var total = orders.length, delivered = 0, revenue = 0;
   var costUnit = parseFloat(document.getElementById("cost").value) || 210;
   var cpaUnit = parseFloat(document.getElementById("cpa").value) || 65;
 
@@ -100,7 +98,6 @@ function renderOrders() {
   }
   document.getElementById("ordersList").innerHTML = listHtml || "<p style='font-size:13px;color:#64748b'>Aucune commande enregistrée.</p>";
 }
-
 function updateOrderStatus(idx, val) {
   orders[idx].status = val;
   localStorage.setItem("marketai_orders", JSON.stringify(orders));
@@ -117,7 +114,7 @@ function copyWaClient(idx) {
   var o = orders[idx];
   var msg = "السلام عليكم " + o.client + "، شكراً على طلبكم (" + o.prod + " - " + o.price + " درهم). التوصيل غيكون لـ " + o.city + " خلال 24/48 ساعة. واش نأكدو الإرسال؟";
   if (navigator.clipboard) navigator.clipboard.writeText(msg);
-  alert("✅ Message WhatsApp de confirmation copié pour " + o.client + " !");
+  alert("✅ Message WhatsApp copié pour " + o.client + " !");
 }
 
 function exportOrdersCsv() {
@@ -186,24 +183,58 @@ function runGenerator() {
     {
       cat: "strategy",
       title: "✦ 1. Stratégie Marketing & Offres Irrésistibles (" + data.market + ")",
-      text:
-        "• Produit : " + data.product + " (" + data.dimensions + ")\n" +
-        "• Plateforme : " + data.platform + "\n" +
-        "• Audience cible : Femmes & hommes 25–54 ans, jeunes mariés, familles et amateurs de décoration.\n\n" +
-        "🎁 3 OFFRES IRRÉSISTIBLES POUR MULTIPLIER LES VENTES :\n" +
-        "1. Offre Choc : -" + Math.round(((oldPrice - data.price) / oldPrice) * 100) + "% immédiat (" + data.price + " DH au lieu de " + oldPrice + " DH) + Livraison Gratuite.\n" +
-        "2. Pack Duo : 2 pièces achetées = -100 DH de réduction supplémentaire.\n" +
-        "3. Garantie Confiance : Vérifiez votre commande devant le livreur avant de payer (COD)."
+      text: "• Produit : " + data.product + " (" + data.dimensions + ")\n• Plateforme : " + data.platform + "\n• Audience : Femmes & hommes 25–54 ans, décoration maison.\n\n🎁 OFFRES CHOC :\n1. -" + Math.round(((oldPrice - data.price) / oldPrice) * 100) + "% immédiat (" + data.price + " DH au lieu de " + oldPrice + " DH) + Livraison Gratuite.\n2. Pack Duo : 2 pièces = -100 DH supplémentaires.\n3. Garantie Confiance : Vérification avant paiement (COD)."
     },
+    { cat: "ads", title: "▣ 2. Texte Publicitaire (" + data.language + ")", text: selectedAd },
     {
       cat: "ads",
-      title: "▣ 2. Texte Publicitaire Haute Conversion (" + data.language + ")",
-      text: selectedAd
+      title: "💬 3. Scripts WhatsApp Closing (الدارجة)",
+      text: "📩 CONFIRMATION :\n\"السلام عليكم، شكراً على طلبكم (" + data.product + " - " + data.price + " درهم). التوصيل غيكون لـ " + data.market + " خلال 24/48 ساعة. واش نأكدو الإرسال؟\"\n\n📩 RELANCE :\n\"مرحبا! بقات آخر قطع من " + data.product + " بنفس الثمن الترويجي (" + data.price + " درهم + التوصيل فابور). واش نحجزو ليك قطعة؟\""
     },
     {
-      cat: "ads",
-      title: "💬 3. Scripts WhatsApp Closing & Confirmation COD (الدارجة)",
-      text:
-        "📩 MESSAGE 1 — CONFIRMATION IMMÉDIATE (Éviter les retours COD) :\n" +
-        "\"السلام عليكم، شكراً على طلبكم من متجرنا! توصلنا بالطلب ديالكم: " + data.product + " (" + data.price + " درهم). التوصيل غيكون خلال 24/48 ساعة لـ " + data.market + ". واش نأكدو الإرسال دابا؟\"\n\n" +
-        "📩 MESSAGE 2 — RELANCE CLIENT INDÉCIS :\n" +
+      cat: "video",
+      title: "▷ 4. Scénario Vidéo Reels & TikTok (15s)",
+      text: "• 0–3s : Filmez la pièce vide puis déroulez " + data.product + " en transition rapide.\n• 3–8s : Zoom sur la matière (" + data.dimensions + ") et test douceur/étanchéité.\n• 8–12s : Texte : '" + data.price + " DH فقط + التوصيل فابور'.\n• 12–15s : 'كليكي لتحت وخلص حتى توصلك الأمانة للدار'."
+    },
+    {
+      cat: "social",
+      title: "◉ 5. Plan Contenu & Pub sur 30 Jours",
+      text: "• Semaine 1 : 3 Reels démonstration + pub test 100–150 DH/jour sur " + data.platform + ".\n• Semaine 2 : Partage avis clients WhatsApp + photos réelles.\n• Semaine 3 : Mise en avant Pack Duo (-100 DH).\n• Semaine 4 : Couper pubs CPA > " + (data.cpa + 25) + " DH et doubler budget sur la gagnante."
+    },
+    {
+      cat: "analytics",
+      title: "▤ 6. Calculateur Marge Nette COD",
+      text: "• Prix vente : " + data.price + " DH | Coût achat : -" + data.cost + " DH | Pub (CPA) : -" + data.cpa + " DH | Livraison : -" + shipCost + " DH\n• BÉNÉFICE NET PAR COMMANDE : " + (netProfit >= 0 ? "+" : "") + netProfit + " DH (" + marginPct + "%)\n• Objectif 10 ventes/jour = " + (netProfit * 10) + " DH net / jour !"
+    }
+  ];
+
+  output.innerHTML = "";
+  for (var k = 0; k < allCards.length; k++) {
+    var item = allCards[k];
+    if (currentTab !== "all" && item.cat !== currentTab) continue;
+
+    var card = document.createElement("div");
+    card.className = "output-card";
+    var heading = document.createElement("h3");
+    heading.textContent = item.title;
+    var paragraph = document.createElement("p");
+    paragraph.textContent = item.text;
+    var copyBtn = document.createElement("button");
+    copyBtn.type = "button";
+    copyBtn.textContent = "📋 Copier le texte";
+    (function (txt, btn) {
+      btn.addEventListener("click", function () {
+        if (navigator.clipboard) navigator.clipboard.writeText(txt);
+        btn.textContent = "✅ Copié !";
+        setTimeout(function () { btn.textContent = "📋 Copier le texte"; }, 1500);
+      });
+    })(item.text, copyBtn);
+
+    card.appendChild(heading);
+    card.appendChild(paragraph);
+    card.appendChild(copyBtn);
+    output.appendChild(card);
+  }
+}
+
+runGenerator();
