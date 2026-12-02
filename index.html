@@ -188,3 +188,62 @@ function showOrds() {
 function upd(i, v) { ords[i].st = v; localStorage.setItem("mk3", JSON.stringify(ords)); showOrds(); }
 function del(i) { ords.splice(i, 1); localStorage.setItem("mk3", JSON.stringify(ords)); showOrds(); }
 function wa(i) { var o = ords[i]; cpTxt("Salam " + o.nom + ", choukran 3la talabkom (" + o.prd + " - " + o.px + " DH). Tawssil l " + o.vil + " khilal 24/48h. Wach n2akdo?"); }
+function expCsv() {
+  var c = "Client,Tel,Ville,Produit,Prix,Statut\n";
+  for (var i = 0; i < ords.length; i++) c += ords[i].nom + "," + ords[i].tel + "," + ords[i].vil + "," + ords[i].prd + "," + ords[i].px + "," + ords[i].st + "\n";
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([c], { type: "text/csv" }));
+  a.download = "commandes_cod.csv";
+  a.click();
+}
+
+function cpTxt(t) {
+  if (navigator.clipboard) navigator.clipboard.writeText(t);
+  alert(uiLang === "ar" ? "OK !" : "Copie !");
+}
+
+function run() {
+  var n = document.getElementById("p-nom").value || "Produit";
+  var px = +document.getElementById("p-px").value || 499;
+  var dm = document.getElementById("p-dim").value || "";
+  var mk = document.getElementById("p-mkt").value;
+  var pl = document.getElementById("p-plt").value;
+  var lg = document.getElementById("p-lng").value;
+  var co = +document.getElementById("p-cost").value || 210;
+  var cp = +document.getElementById("p-cpa").value || 65;
+  var ds = document.getElementById("p-desc").value || "";
+  var old = Math.round(px * 1.35);
+  var ben = px - co - cp - 35;
+  var isAr = (uiLang === "ar");
+
+  var f = "Sublimez votre interieur avec " + n + " (" + dm + ") !\n" + ds + "\nOffre Speciale : " + px + " DH au lieu de " + old + " DH.\nLivraison GRATUITE (" + mk + ") + Paiement a la livraison (COD).";
+  var d = "\u0648\u0627\u0634 \u0628\u0627\u063a\u064a \u062a\u0632\u064a\u062f \u0644\u0645\u0633\u0629 \u0641\u062e\u0645\u0629 \u0644\u062f\u0627\u0631\u0643\u061f\n\u0627\u0643\u062a\u0634\u0641 " + n + " (" + dm + ") - " + ds + "\n\u0627\u0644\u062b\u0645\u0646 : " + px + " DH \u0641\u0642\u0637 \u0639\u0648\u0636 " + old + " DH!\n\u0627\u0644\u062a\u0648\u0635\u064a\u0644 \u0641\u0627\u0628\u0648\u0631 (" + mk + ") \u0648\u0627\u0644\u062e\u0644\u0627\u0635 \u0639\u0646\u062f \u0627\u0644\u0627\u0633\u062a\u0644\u0627\u0645 (COD).";
+  var ad = (lg === "darija" || lg === "ar") ? d : f;
+
+  var items = isAr ? [
+    { c: "strat", t: "1. \u0627\u0633\u062a\u0631\u0627\u062a\u064a\u062c\u064a\u0629 \u0627\u0644\u062a\u0633\u0648\u064a\u0642 (" + mk + ")", x: "- \u0627\u0644\u0645\u0646\u0635\u0629 : " + pl + "\n- \u0627\u0644\u0639\u0631\u0636 : " + px + " DH \u0628\u062f\u0644\u0627 \u0645\u0646 " + old + " DH + \u062a\u0648\u0635\u064a\u0644 \u0645\u062c\u0627\u0646\u064a." },
+    { c: "ads", t: "2. \u0646\u0635 \u0627\u0644\u0625\u0639\u0644\u0627\u0646", x: ad },
+    { c: "ads", t: "3. \u0631\u0633\u0627\u0626\u0644 \u0648\u0627\u062a\u0633\u0627\u0628", x: "\u0627\u0644\u0633\u0644\u0627\u0645 \u0639\u0644\u064a\u0643\u0645\u060c \u062a\u0648\u0635\u0644\u0646\u0627 \u0628\u0637\u0644\u0628\u0643\u0645 (" + n + " - " + px + " DH). \u0648\u0627\u0634 \u0646\u0623\u0643\u062f\u0648 \u0627\u0644\u0625\u0631\u0633\u0627\u0644\u061f" },
+    { c: "vid", t: "4. \u0633\u064a\u0646\u0627\u0631\u064a\u0648 \u0641\u064a\u062f\u064a\u0648 (15s)", x: "0-3s: \u0635\u0648\u0631 \u0627\u0644\u063a\u0631\u0641\u0629 \u0641\u0627\u0631\u063a\u0629 \u062b\u0645 \u0627\u0641\u062a\u062d " + n + ".\n3-10s: \u0631\u0643\u0632 \u0639\u0644\u0649 \u0627\u0644\u062c\u0648\u062f\u0629 (" + dm + ").\n10-15s: " + px + " DH + \u0627\u0644\u062a\u0648\u0635\u064a\u0644 \u0641\u0627\u0628\u0648\u0631." },
+    { c: "plan", t: "5. \u062e\u0637\u0629 30 \u064a\u0648\u0645", x: "\u0627\u0644\u0623\u0633\u0628\u0648\u0639 1: 3 \u0641\u064a\u062f\u064a\u0648\u0647\u0627\u062a + \u0625\u0639\u0644\u0627\u0646 100 DH/\u064a\u0648\u0645.\n\u0627\u0644\u0623\u0633\u0628\u0648\u0639 2: \u0622\u0631\u0627\u0621 \u0627\u0644\u0632\u0628\u0646\u0627\u0621.\n\u0627\u0644\u0623\u0633\u0628\u0648\u0639 3-4: \u0645\u0636\u0627\u0639\u0641\u0629 \u0627\u0644\u0645\u064a\u0632\u0627\u0646\u064a\u0629." },
+    { c: "calc", t: "6. \u062d\u0627\u0633\u0628\u0629 \u0627\u0644\u0631\u0628\u062d (COD)", x: "\u0627\u0644\u0631\u0628\u062d \u0627\u0644\u0635\u0627\u0641\u064a \u0644\u0643\u0644 \u0637\u0644\u0628 : " + ben + " DH | 10 \u0645\u0628\u064a\u0639\u0627\u062a/\u064a\u0648\u0645 = " + (ben * 10) + " DH" }
+  ] : [
+    { c: "strat", t: "1. Strategie Marketing & Offres (" + mk + ")", x: "- Plateforme : " + pl + "\n- Offre Choc : " + px + " DH au lieu de " + old + " DH + Livraison Gratuite.\n- Pack Duo : 2 pieces achetees = -100 DH supplementaires." },
+    { c: "ads", t: "2. Texte Publicitaire (" + lg.toUpperCase() + ")", x: ad },
+    { c: "ads", t: "3. Scripts WhatsApp Closing", x: "CONFIRMATION : \"Bonjour, merci pour votre commande (" + n + " - " + px + " DH). Livraison vers " + mk + " sous 24/48h. Confirmons-nous l'envoi ?\"" },
+    { c: "vid", t: "4. Scenario Video Reels & TikTok (15s)", x: "- 0-3s : Filmez la piece vide puis deroulez " + n + ".\n- 3-10s : Zoom sur la matiere (" + dm + ").\n- 10-15s : Affichez '" + px + " DH + Livraison Gratuite'." },
+    { c: "plan", t: "5. Plan Contenu & Pub 30 Jours", x: "- Semaine 1 : 3 Reels demo + pub test 100 DH/jour sur " + pl + ".\n- Semaine 2 : Preuves sociales (avis WhatsApp).\n- Semaine 3-4 : Pack Duo (-100 DH) et scaling." },
+    { c: "calc", t: "6. Calculateur Marge Nette COD", x: "- Prix : " + px + " DH | Achat : -" + co + " DH | Pub : -" + cp + " DH | Livraison : -35 DH\n- BENEFICE NET PAR COMMANDE : " + ben + " DH (10 ventes/jour = " + (ben * 10) + " DH/jour)" }
+  ];
+
+  var h = "";
+  for (var k = 0; k < items.length; k++) {
+    if (tab !== "all" && items[k].c !== tab) continue;
+    h += '<div class="out"><strong>' + items[k].t + '</strong>\n\n' + items[k].x + '<br><button type="button" class="mini" onclick="cpTxt(this.parentNode.innerText)">' + T[uiLang].cpb + '</button></div>';
+  }
+  document.getElementById("out").innerHTML = h;
+}
+setLang("fr");
+</script>
+</body>
+</html>
