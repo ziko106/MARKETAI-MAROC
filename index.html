@@ -31,7 +31,7 @@ canvas{width:100%;max-width:440px;height:auto;border-radius:14px;box-shadow:0 14
 <body>
 <div class="app">
 <div class="top">
-<div><h1 id="t-main" style="font-size:21px;color:#f59e0b">🛋️ افرشة السعادة — النظام المتكامل للتصميم وإدارة المحل</h1><small id="t-sub" style="color:#94a3b8">استوديو الإعلانات الفاخرة، الفواتير، المخزون، واتساب السريع، الكريدي ومستشار البيع</small></div>
+<div><h1 id="t-main" style="font-size:21px;color:#f59e0b">🛋️ افرشة السعادة — النظام المتكامل للتصميم وإدارة المحل</h1><small id="t-sub" style="color:#94a3b8">استوديو الإعلانات الفاخرة، الفواتير، المخزون، حاسبة الصالون والستائر، الكريدي ومستشار البيع</small></div>
 <div style="display:flex;gap:6px">
 <button type="button" class="lb active" id="b-ar" onclick="setL('ar')">🇲🇦 العربية</button>
 <button type="button" class="lb" id="b-fr" onclick="setL('fr')">🇫🇷 Français</button>
@@ -42,7 +42,7 @@ canvas{width:100%;max-width:440px;height:auto;border-radius:14px;box-shadow:0 14
 <button type="button" class="nb active" id="t-des" onclick="go('des')">🎨 1. استوديو التصميم الفاخر</button>
 <button type="button" class="nb" id="t-rec" onclick="go('rec')">🧾 2. توصيل وفاتورة الزبون</button>
 <button type="button" class="nb" id="t-stk" onclick="go('stk')">📦 3. مراقبة المخزون (Stock)</button>
-<button type="button" class="nb" id="t-wa" onclick="go('wa')">📲 4. الرد السريع واتساب</button>
+<button type="button" class="nb" id="t-wa" onclick="go('wa')">📐 4. حاسبة قياس الصالون والستائر</button>
 <button type="button" class="nb" id="t-ag" onclick="go('ag')">🚀 5. خطة الأسبوع (فيسبوك)</button>
 <button type="button" class="nb" id="t-ai" onclick="go('ai')">🤖 6. مساعد البيع الذكي (IA)</button>
 <button type="button" class="nb" id="t-crd" onclick="go('crd')">💳 7. دفتر الكريدي والتسبيق</button>
@@ -130,11 +130,25 @@ canvas{width:100%;max-width:440px;height:auto;border-radius:14px;box-shadow:0 14
 </div>
 </div>
 
-<!-- 4. REPONDEUR WHATSAPP RAPIDE -->
+<!-- 4. CALCULATEUR SUR-MESURE SALON & RIDEAUX -->
 <div id="p-wa" style="display:none">
 <div class="box">
-<h3 style="color:#f59e0b;margin-bottom:10px">📲 الرد السريع على رسائل الزبناء في واتساب (بضغطة زر)</h3>
-<div id="wa-list"></div>
+<h3 style="color:#f59e0b;margin-bottom:10px">📐 حاسبة قياس وتكلفة الستائر والصالون المغربي (Sur-Mesure)</h3>
+<div class="g2">
+<div>
+<label>نوع التفصيل :</label>
+<select id="m-type" onchange="calcMesure()">
+<option value="rideau">🪟 ستائر (Rideaux — حساب الثوب بالطيّات x2.5)</option>
+<option value="salon">🛋️ صالون مغربي / طلامط (حساب الأمتار)</option>
+<option value="tapis">🧶 زربية / موكيت بالمتر المربع (m²)</option>
+</select>
+</div>
+<div><label>الطول / العرض الإجمالي بالمتر (m) :</label><input id="m-len" type="number" step="0.1" value="4" oninput="calcMesure()"></div>
+<div><label>ثمن المتر الواحد للثوب (DH) :</label><input id="m-px" type="number" value="65" oninput="calcMesure()"></div>
+<div><label>تكلفة الخياطة واللوازم الإجمالية (DH) :</label><input id="m-cout" type="number" value="150" oninput="calcMesure()"></div>
+</div>
+<div id="m-out" class="out"></div>
+<button type="button" class="btn2" onclick="cpId('m-out')">📲 نسخ عرض الثمن (Devis) لإرساله للزبون في واتساب</button>
 </div>
 </div>
 <!-- 5. PLAN SEMAINE -->
@@ -227,12 +241,12 @@ function setL(x){
   document.getElementById("t-des").textContent=x==="ar"?"🎨 1. استوديو التصميم الفاخر":"🎨 1. Studio Design Luxe";
   document.getElementById("t-rec").textContent=x==="ar"?"🧾 2. توصيل وفاتورة الزبون":"🧾 2. Reçu & Facture Client";
   document.getElementById("t-stk").textContent=x==="ar"?"📦 3. مراقبة المخزون (Stock)":"📦 3. Inventaire & Stock";
-  document.getElementById("t-wa").textContent=x==="ar"?"📲 4. الرد السريع واتساب":"📲 4. Réponses WhatsApp";
+  document.getElementById("t-wa").textContent=x==="ar"?"📐 4. حاسبة قياس الصالون والستائر":"📐 4. Devis Salon & Rideaux";
   document.getElementById("t-ag").textContent=x==="ar"?"🚀 5. خطة الأسبوع (فيسبوك)":"🚀 5. Plan Semaine (FB)";
   document.getElementById("t-ai").textContent=x==="ar"?"🤖 6. مساعد البيع الذكي (IA)":"🤖 6. Assistant Vente IA";
   document.getElementById("t-crd").textContent=x==="ar"?"💳 7. دفتر الكريدي والتسبيق":"💳 7. Crédits & Avances";
   document.getElementById("t-cal").textContent=x==="ar"?"📊 8. حاسبة أرباح المحل":"📊 8. Bénéfice Magasin";
-  draw(); mkRec(); showStk(); mkWa(); mkWeek(); askAi(); showCrd(); calc();
+  draw(); mkRec(); showStk(); calcMesure(); mkWeek(); askAi(); showCrd(); calc();
 }
 
 function go(p){
@@ -367,16 +381,29 @@ function showStk(){
 function chgStk(i,d){stks[i].q=Math.max(0,stks[i].q+d);localStorage.setItem("saada_stk",JSON.stringify(stks));showStk();}
 function delStk(i){stks.splice(i,1);localStorage.setItem("saada_stk",JSON.stringify(stks));showStk();}
 
-function mkWa(){
-  var shop=document.getElementById("p-shop").value||"افرشة السعادة", adr=document.getElementById("p-adr").value||"أولاد عزوز - الدار البيضاء", wa=document.getElementById("p-wa").value||"06 61 23 45 67", px=document.getElementById("p-px").value||"399";
-  var msgs=[
-    {t:"📍 الرد على : 'فين جا المحل ديالكم؟'",m:"مرحبا بيك في محل "+shop+"! العنوان ديالنا ساهل : "+adr+". مفتوحين طيلة الأسبوع من 10 صباحاً حتى 9 ليلاً. مرحبا بيك في أي وقت!"},
-    {t:"💰 الرد على : 'بشحال الثمن؟'",m:"السلام عليكم! الثمن في محل "+shop+" هو "+px+" درهم فقط (ثمن الجملة مباشرة في المحل). دوز شوف الجودة بعينيك في "+adr+"!"},
-    {t:"🛋️ الرد على : 'واش باقي متوفر؟'",m:"أهلاً وسهلاً! نعم باقين فيه قطع محدودة دابا في محل "+shop+". إلى بغيتي نخليو ليك قطعة محجوزة باسمك حتى اليوم العشية قولها ليا دابا!"}
-  ];
-  var h="";
-  for(var i=0;i<msgs.length;i++) h+='<div class="out"><strong>'+msgs[i].t+'</strong>\n'+msgs[i].m+'<br><button type="button" class="lb" style="margin-top:6px;background:#10b981;color:#0f172a" onclick="cpTxt(\''+msgs[i].m.replace(/'/g,"\\'")+'\')">📋 نسخ الرد</button></div>';
-  document.getElementById("wa-list").innerHTML=h;
+function calcMesure(){
+  var shop=document.getElementById("p-shop").value||"افرشة السعادة";
+  var wa=document.getElementById("p-wa").value||"06 61 23 45 67";
+  var tp=document.getElementById("m-type").value;
+  var len=+document.getElementById("m-len").value||1;
+  var px=+document.getElementById("m-px").value||65;
+  var cout=+document.getElementById("m-cout").value||0;
+
+  var metres=(tp==="rideau")?(len*2.5):len;
+  var totTissu=Math.round(metres*px);
+  var total=totTissu+cout;
+  var lbl=(tp==="rideau")?"ستائر (Rideaux مع الطيّات x2.5)":(tp==="salon")?"تفصيل طلامط الصالون المغربي":"زربية / موكيت بالمتر";
+
+  document.getElementById("m-out").textContent=
+    "📐 عرض ثمن تفصيل (Devis) — محل « "+shop+" »\n" +
+    "────────────────────\n" +
+    "• النوع : "+lbl+"\n" +
+    "• القياس المطلوب : "+len+" متر\n" +
+    "• كمية الثوب اللازمة : "+metres.toFixed(1)+" متر (بثمن "+px+" DH/متر)\n" +
+    "• ثمن الثوب : "+totTissu+" DH\n" +
+    "• الخياطة والفينيسيون : "+cout+" DH\n" +
+    "💰 المجموع النهائي الجاهز : "+total+" درهم\n" +
+    "📲 للتأكيد أو الحجز في المحل : "+wa;
 }
 
 function mkWeek(){
