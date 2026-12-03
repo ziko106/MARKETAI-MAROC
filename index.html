@@ -1,15 +1,18 @@
 <!DOCTYPE html>
-<html lang="fr" id="ht">
+<html lang="ar" dir="rtl" id="ht">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Studio Design & Marketing IA — Affiches & Pubs Maroc</title>
+<title>افرشة السعادة — استوديو التصميم والتسويق</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif}
 body{background:#0f172a;color:#f8fafc;padding:12px}
 .app{max-width:980px;margin:auto;background:#1e293b;border:1px solid #334155;border-radius:16px;padding:18px}
-.top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;border-bottom:1px solid #334155;padding-bottom:12px;margin-bottom:16px}
+.top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;border-bottom:1px solid #334155;padding-bottom:12px;margin-bottom:14px}
 .lb{background:#334155;color:#fff;border:none;padding:7px 14px;border-radius:8px;font-size:12.5px;font-weight:700;cursor:pointer}
 .lb.active{background:#f59e0b;color:#0f172a}
+.nav{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}
+.nb{background:#0f172a;color:#cbd5e1;border:1px solid #334155;padding:10px;border-radius:9px;font-size:13px;font-weight:700;cursor:pointer}
+.nb.active{background:#f59e0b;color:#0f172a;border-color:#f59e0b}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .box{background:#0f172a;border:1px solid #334155;border-radius:12px;padding:14px}
 label{display:block;font-size:12px;font-weight:700;color:#cbd5e1;margin-bottom:4px}
@@ -19,65 +22,100 @@ input,select{width:100%;padding:9px;background:#1e293b;color:#fff;border:1px sol
 .btn2{width:100%;background:#10b981;color:#0f172a;border:none;padding:11px;border-radius:9px;font-size:13.5px;font-weight:800;cursor:pointer;margin-top:10px}
 canvas{width:100%;max-width:420px;height:auto;border-radius:12px;border:2px solid #f59e0b;display:block;margin:auto;background:#000}
 .out{background:#1e293b;border-inline-start:4px solid #f59e0b;border-radius:8px;padding:12px;margin-top:12px;white-space:pre-line;font-size:13px;color:#e2e8f0}
-@media(max-width:768px){.grid,.g2{grid-template-columns:1fr}}
+@media(max-width:768px){.grid,.g2,.nav{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <div class="app">
 <div class="top">
-<div><h1 id="t-main" style="font-size:20px;color:#f59e0b">🎨 Studio Design &amp; Marketing IA</h1><small id="t-sub" style="color:#94a3b8">Créez vos affiches publicitaires pro + textes marketing en 3 secondes</small></div>
+<div><h1 id="t-main" style="font-size:21px;color:#f59e0b">🛋️ افرشة السعادة — استوديو التصميم والتسويق</h1><small id="t-sub" style="color:#94a3b8">صمم إعلانات احترافية بصور منتجاتك + نصوص البيع في 3 ثواني</small></div>
 <div style="display:flex;gap:6px">
-<button type="button" class="lb active" id="b-fr" onclick="setL('fr')">🇫🇷 Français</button>
-<button type="button" class="lb" id="b-ar" onclick="setL('ar')">🇲🇦 العربية</button>
+<button type="button" class="lb active" id="b-ar" onclick="setL('ar')">🇲🇦 العربية</button>
+<button type="button" class="lb" id="b-fr" onclick="setL('fr')">🇫🇷 Français</button>
 </div>
 </div>
+
+<div class="nav">
+<button type="button" class="nb active" id="t-des" onclick="go('des')">🎨 استوديو التصميم والتسويق</button>
+<button type="button" class="nb" id="t-crm" onclick="go('crm')">🧾 سجل مبيعات وحجوزات المحل</button>
+<button type="button" class="nb" id="t-cal" onclick="go('cal')">📊 حاسبة أرباح المحل</button>
+</div>
+<div id="p-des">
 <div class="grid">
 <div class="box">
-<h3 id="h-cfg" style="color:#f59e0b;margin-bottom:10px">1. Photo &amp; Infos du Produit</h3>
-<label id="l-img">📸 Photo du produit (Caméra / Galerie) :</label>
+<h3 id="h-cfg" style="color:#f59e0b;margin-bottom:10px">1. صورة ومعلومات المنتج</h3>
+<label id="l-img">📸 صورة المنتج (كاميرا / معرض الصور) :</label>
 <input type="file" accept="image/*" capture="environment" onchange="loadPhoto(event)">
 <div class="g2">
-<div><label id="l-nom">Nom du produit :</label><input id="p-nom" value="PARFUM LA BELLE" oninput="draw()"></div>
-<div><label id="l-sub">Sous-titre / Détail :</label><input id="p-sub" value="Édition Luxe • 100ml" oninput="draw()"></div>
-<div><label id="l-px">Prix Promo (DH) :</label><input id="p-px" type="number" value="399" oninput="draw()"></div>
-<div><label id="l-old">Ancien Prix Barré (DH) :</label><input id="p-old" type="number" value="550" oninput="draw()"></div>
-<div><label id="l-wa">Numéro WhatsApp :</label><input id="p-wa" value="06 61 23 45 67" oninput="draw()"></div>
-<div><label id="l-thm">Style Design Affiche :</label>
+<div><label id="l-nom">اسم المنتج :</label><input id="p-nom" value="طقم فراش فاخر" oninput="draw()"></div>
+<div><label id="l-sub">المقاس / التفاصيل :</label><input id="p-sub" value="جودة ممتازة • ثوب قطيفة" oninput="draw()"></div>
+<div><label id="l-px">ثمن العرض (درهم) :</label><input id="p-px" type="number" value="399" oninput="draw()"></div>
+<div><label id="l-old">الثمن القديم (درهم) :</label><input id="p-old" type="number" value="550" oninput="draw()"></div>
+<div><label id="l-wa">رقم واتساب المحل :</label><input id="p-wa" value="06 61 23 45 67" oninput="draw()"></div>
+<div><label id="l-thm">لون التصميم :</label>
 <select id="p-thm" onchange="draw()">
-<option value="gold">✨ Or &amp; Noir Luxe</option>
-<option value="red">🔥 Rouge Promo Choc</option>
-<option value="emerald">🇲🇦 Vert Émeraude Maroc</option>
-<option value="royal">💎 Bleu Royal &amp; Cyan</option>
+<option value="gold">✨ ذهبي وأسود فاخر</option>
+<option value="red">🔥 أحمر تخفيضات</option>
+<option value="emerald">🇲🇦 أخضر ملكي</option>
+<option value="royal">💎 أزرق ملكي</option>
 </select>
 </div>
 </div>
 <div class="g2">
-<div><label id="l-fmt">Format de l'Affiche :</label>
+<div><label id="l-fmt">حجم الملصق :</label>
 <select id="p-fmt" onchange="draw()">
-<option value="sq">Post Instagram / Facebook (1:1)</option>
-<option value="st">Story / TikTok / Reels (9:16)</option>
+<option value="sq">منشور فيسبوك / إنستغرام (1:1)</option>
+<option value="st">ستوري / تيك توك / ريلز (9:16)</option>
 </select>
 </div>
-<div><label id="l-bdg">Badge Promo :</label><input id="p-bdg" value="LIVRAISON GRATUITE COD" oninput="draw()"></div>
+<div><label id="l-adr">عنوان المحل :</label><input id="p-adr" value="أولاد عزوز - الدار البيضاء" oninput="draw()"></div>
 </div>
-<button type="button" class="btn" id="btn-gen" onclick="draw()">🎨 Générer l'Affiche &amp; le Marketing</button>
+<button type="button" class="btn" id="btn-gen" onclick="draw()">🎨 تحديث التصميم والنصوص</button>
 </div>
 
 <div class="box" style="text-align:center">
-<h3 id="h-res" style="color:#f59e0b;margin-bottom:10px">2. Votre Affiche Publicitaire Prête</h3>
+<h3 id="h-res" style="color:#f59e0b;margin-bottom:10px">2. ملصق الإعلان الجاهز للتحميل</h3>
 <canvas id="cv" width="1080" height="1080"></canvas>
-<button type="button" class="btn2" id="btn-dl" onclick="dlPoster()">📥 Télécharger l'Affiche HD (.PNG)</button>
+<button type="button" class="btn2" id="btn-dl" onclick="dlPoster()">📥 تحميل الصورة بجودة عالية (.PNG)</button>
 </div>
 </div>
 
 <div class="box" style="margin-top:16px">
-<h3 id="h-txt" style="color:#f59e0b">3. Textes Publicitaires &amp; Script Vidéo Prêts à Copier</h3>
+<h3 id="h-txt" style="color:#f59e0b">3. نصوص الإعلان وسيناريو الفيديو الجاهزة</h3>
 <div id="mkt-txt" class="out"></div>
-<button type="button" class="lb" id="btn-cp" style="margin-top:8px" onclick="cpText()">📋 Copier tout le texte marketing</button>
+<button type="button" class="lb" id="btn-cp" style="margin-top:8px" onclick="cpText()">📋 نسخ جميع النصوص</button>
+</div>
+</div>
+
+<div id="p-crm" style="display:none">
+<div class="box">
+<h3 style="color:#f59e0b;margin-bottom:10px">🧾 سجل مبيعات وحجوزات افرشة السعادة</h3>
+<div class="g2">
+<div><label>اسم الزبون :</label><input id="c-nom" placeholder="مثال : سلمى بناني"></div>
+<div><label>الهاتف / واتساب :</label><input id="c-tel" placeholder="0661234567"></div>
+<div><label>المنتج :</label><input id="c-prd" value="طقم فراش فاخر"></div>
+<div><label>المبلغ (درهم) :</label><input id="c-px" type="number" value="399"></div>
+</div>
+<button type="button" class="btn" style="background:#10b981" onclick="addSale()">+ تسجيل البيع / الحجز</button>
+<div id="sale-list"></div>
+</div>
+</div>
+
+<div id="p-cal" style="display:none">
+<div class="box">
+<h3 style="color:#f59e0b;margin-bottom:10px">📊 حاسبة أرباح المحل (بدون توصيل)</h3>
+<div class="g2">
+<div><label>ثمن البيع (درهم) :</label><input id="k-pv" type="number" value="399" oninput="calc()"></div>
+<div><label>تكلفة السلعة بالجملة (درهم) :</label><input id="k-pa" type="number" value="220" oninput="calc()"></div>
+<div><label>مصاريف الإعلان (درهم) :</label><input id="k-pb" type="number" value="25" oninput="calc()"></div>
+<div><label>عدد القطع المباعة في اليوم :</label><input id="k-qt" type="number" value="5" oninput="calc()"></div>
+</div>
+<div id="calc-out" class="out"></div>
+</div>
 </div>
 </div>
 <script>
-var L="fr", prodImg=null;
+var L="ar", prodImg=null, sales=JSON.parse(localStorage.getItem("saada_v1")||"[]");
 var TH={
   gold:{bg1:"#090d16",bg2:"#1e1b18",acc:"#f59e0b",txt:"#ffffff",sub:"#fde68a"},
   red:{bg1:"#1f0505",bg2:"#450a0a",acc:"#ef4444",txt:"#ffffff",sub:"#fecaca"},
@@ -87,25 +125,28 @@ var TH={
 
 function setL(x){
   L=x; document.getElementById("ht").setAttribute("dir",x==="ar"?"rtl":"ltr");
-  document.getElementById("b-fr").className=x==="fr"?"lb active":"lb";
   document.getElementById("b-ar").className=x==="ar"?"lb active":"lb";
-  document.getElementById("t-main").textContent=x==="ar"?"🎨 استوديو التصميم والتسويق بالذكاء الاصطناعي":"🎨 Studio Design & Marketing IA";
-  document.getElementById("t-sub").textContent=x==="ar"?"صمم إعلانات احترافية بصور منتجاتك + نصوص البيع في 3 ثواني":"Créez vos affiches publicitaires pro + textes marketing en 3 secondes";
-  document.getElementById("h-cfg").textContent=x==="ar"?"1. صورة ومعلومات المنتج":"1. Photo & Infos du Produit";
-  document.getElementById("h-res").textContent=x==="ar"?"2. تصميم الإعلان الجاهز للتحميل":"2. Votre Affiche Publicitaire Prête";
-  document.getElementById("btn-dl").textContent=x==="ar"?"📥 تحميل الصورة بجودة عالية (.PNG)":"📥 Télécharger l'Affiche HD (.PNG)";
-  document.getElementById("h-txt").textContent=x==="ar"?"3. نصوص الإعلان وسيناريو الفيديو":"3. Textes Publicitaires & Script Vidéo Prêts à Copier";
-  draw();
+  document.getElementById("b-fr").className=x==="fr"?"lb active":"lb";
+  document.getElementById("t-main").textContent=x==="ar"?"🛋️ افرشة السعادة — استوديو التصميم والتسويق":"🛋️ افرشة السعادة — Studio Design & Marketing";
+  document.getElementById("t-sub").textContent=x==="ar"?"صمم إعلانات احترافية بصور منتجاتك + نصوص البيع في 3 ثواني":"Créez vos affiches pro + textes marketing en 3 secondes";
+  document.getElementById("t-des").textContent=x==="ar"?"🎨 استوديو التصميم والتسويق":"🎨 Studio Design & Marketing";
+  document.getElementById("t-crm").textContent=x==="ar"?"🧾 سجل مبيعات وحجوزات المحل":"🧾 Ventes & Réservations";
+  document.getElementById("t-cal").textContent=x==="ar"?"📊 حاسبة أرباح المحل":"📊 Calculateur Bénéfice";
+  draw(); showSales(); calc();
+}
+
+function go(p){
+  var arr=["des","crm","cal"];
+  for(var i=0;i<arr.length;i++){
+    document.getElementById("p-"+arr[i]).style.display=arr[i]===p?"block":"none";
+    document.getElementById("t-"+arr[i]).className=arr[i]===p?"nb active":"nb";
+  }
 }
 
 function loadPhoto(e){
   var f=e.target.files[0]; if(!f)return;
   var r=new FileReader();
-  r.onload=function(ev){
-    var im=new Image();
-    im.onload=function(){prodImg=im; draw();};
-    im.src=ev.target.result;
-  };
+  r.onload=function(ev){var im=new Image();im.onload=function(){prodImg=im;draw();};im.src=ev.target.result;};
   r.readAsDataURL(f);
 }
 
@@ -116,26 +157,24 @@ function draw(){
   cv.width=W; cv.height=H;
 
   var th=TH[document.getElementById("p-thm").value]||TH.gold;
-  var nom=document.getElementById("p-nom").value.toUpperCase()||"PRODUIT";
+  var nom=document.getElementById("p-nom").value||"طقم فراش فاخر";
   var sub=document.getElementById("p-sub").value||"";
   var px=document.getElementById("p-px").value||"399";
   var old=document.getElementById("p-old").value||"550";
   var wa=document.getElementById("p-wa").value||"";
-  var bdg=document.getElementById("p-bdg").value.toUpperCase()||"";
+  var adr=document.getElementById("p-adr").value||"أولاد عزوز - الدار البيضاء";
 
   var grd=ctx.createLinearGradient(0,0,W,H);
   grd.addColorStop(0,th.bg1); grd.addColorStop(1,th.bg2);
   ctx.fillStyle=grd; ctx.fillRect(0,0,W,H);
-
-  ctx.strokeStyle=th.acc; ctx.lineWidth=14;
-  ctx.strokeRect(28,28,W-56,H-56);
+  ctx.strokeStyle=th.acc; ctx.lineWidth=14; ctx.strokeRect(28,28,W-56,H-56);
 
   ctx.fillStyle=th.acc;
-  ctx.beginPath(); ctx.roundRect(W/2-310,65,620,64,32); ctx.fill();
-  ctx.fillStyle="#0f172a"; ctx.font="bold 30px sans-serif"; ctx.textAlign="center";
-  ctx.fillText(bdg,W/2,108);
+  ctx.beginPath(); ctx.roundRect(W/2-310,60,620,66,33); ctx.fill();
+  ctx.fillStyle="#0f172a"; ctx.font="900 34px sans-serif"; ctx.textAlign="center";
+  ctx.fillText("🛋️ افرشة السعادة",W/2,105);
 
-  var imgY=(fmt==="st")?240:170, imgH=(fmt==="st")?820:480, imgW=760;
+  var imgY=(fmt==="st")?230:165, imgH=(fmt==="st")?820:470, imgW=760;
   ctx.fillStyle="rgba(255,255,255,0.06)";
   ctx.beginPath(); ctx.roundRect((W-imgW)/2,imgY,imgW,imgH,30); ctx.fill();
   if(prodImg){
@@ -144,37 +183,37 @@ function draw(){
     ctx.drawImage(prodImg,(W-dw)/2,imgY+(imgH-dh)/2,dw,dh);
   } else {
     ctx.fillStyle="#94a3b8"; ctx.font="bold 34px sans-serif";
-    ctx.fillText("📸 Importez la photo du produit",W/2,imgY+imgH/2);
+    ctx.fillText("📸 اختر صورة المنتج من هنا",W/2,imgY+imgH/2);
   }
 
-  var txtY=(fmt==="st")?1160:725;
-  ctx.fillStyle=th.txt; ctx.font="900 62px sans-serif";
+  var txtY=(fmt==="st")?1150:710;
+  ctx.fillStyle=th.txt; ctx.font="900 58px sans-serif";
   ctx.fillText(nom,W/2,txtY);
-  ctx.fillStyle=th.sub; ctx.font="600 34px sans-serif";
-  ctx.fillText(sub,W/2,txtY+52);
+  ctx.fillStyle=th.sub; ctx.font="600 32px sans-serif";
+  ctx.fillText(sub,W/2,txtY+48);
 
-  var boxY=(fmt==="st")?1300:815;
+  var boxY=(fmt==="st")?1280:795;
   ctx.fillStyle=th.acc;
-  ctx.beginPath(); ctx.roundRect(140,boxY,W-280,130,24); ctx.fill();
-  ctx.fillStyle="#0f172a"; ctx.font="900 68px sans-serif";
-  ctx.fillText(px+" DH",W/2-110,boxY+88);
+  ctx.beginPath(); ctx.roundRect(140,boxY,W-280,120,24); ctx.fill();
+  ctx.fillStyle="#0f172a"; ctx.font="900 64px sans-serif";
+  ctx.fillText(px+" DH",W/2-110,boxY+82);
   ctx.fillStyle="rgba(15,23,42,0.65)"; ctx.font="bold 38px sans-serif";
-  ctx.fillText(old+" DH",W/2+190,boxY+78);
-  ctx.fillRect(W/2+105,boxY+63,170,5);
+  ctx.fillText(old+" DH",W/2+190,boxY+74);
+  ctx.fillRect(W/2+105,boxY+58,170,5);
 
-  ctx.fillStyle=th.txt; ctx.font="bold 34px sans-serif";
-  ctx.fillText("📲 WhatsApp : "+wa,W/2,H-75);
+  ctx.fillStyle=th.txt; ctx.font="bold 30px sans-serif";
+  ctx.fillText("📍 "+adr+"  |  📲 "+wa,W/2,H-65);
 
   var pct=old>px?Math.round((old-px)/old*100):25;
   var txtOut=(L==="ar")
-    ? "🔥 عرض خاص (-"+pct+"%) على "+nom+" ("+sub+") !\n✅ الثمن : "+px+" درهم فقط عوض "+old+" درهم!\n🚚 "+bdg+"\n📲 للطلب عبر واتساب : "+wa+"\n\n🎬 سيناريو فيديو 15s :\n0-3s : أظهر الصورة أو المنتج مباشرة.\n3-10s : ركز على الجودة والتفاصيل.\n10-15s : اذكر الثمن "+px+" درهم ورقم الواتساب."
-    : "🔥 OFFRE CHOC (-"+pct+"%) sur "+nom+" ("+sub+") !\n✅ Prix Promo : "+px+" DH seulement au lieu de "+old+" DH !\n🚚 "+bdg+"\n📲 Commandez vite sur WhatsApp : "+wa+"\n\n🎬 Script Vidéo Reels / TikTok (15s) :\n• 0-3s : Montrez le produit en gros plan.\n• 3-10s : Zoom sur la matière et les finitions.\n• 10-15s : Affichez '"+px+" DH' et votre numéro WhatsApp.";
+    ? "🛋️ جديد محل « افرشة السعادة » !\n🔥 تخفيض خاص (-"+pct+"%) على "+nom+" ("+sub+") !\n✅ الثمن في المحل : "+px+" درهم فقط عوض "+old+" درهم!\n📍 العنوان : "+adr+"\n📲 للاستفسار والحجز عبر واتساب : "+wa+"\n\n🎬 سيناريو فيديو 15s :\n• 0-3s : أظهر الصورة أو المنتج مباشرة في المحل.\n• 3-10s : ركز على الجودة والتفاصيل.\n• 10-15s : اذكر الثمن "+px+" درهم والعنوان ("+adr+") ورقم الواتساب."
+    : "🛋️ Nouveauté chez « افرشة السعادة » !\n🔥 OFFRE CHOC (-"+pct+"%) sur "+nom+" ("+sub+") !\n✅ Prix en magasin : "+px+" DH seulement au lieu de "+old+" DH !\n📍 Adresse : "+adr+"\n📲 Commandez / Réservez sur WhatsApp : "+wa+"\n\n🎬 Script Vidéo Reels / TikTok (15s) :\n• 0-3s : Montrez le produit en gros plan.\n• 3-10s : Zoom sur la matière et les finitions.\n• 10-15s : Affichez '"+px+" DH', l'adresse ("+adr+") et votre WhatsApp.";
   document.getElementById("mkt-txt").textContent=txtOut;
 }
 
 function dlPoster(){
   var a=document.createElement("a");
-  a.download="affiche_pub_"+(document.getElementById("p-nom").value||"produit")+".png";
+  a.download="affiche_africhat_saada.png";
   a.href=document.getElementById("cv").toDataURL("image/png");
   a.click();
 }
@@ -183,7 +222,22 @@ function cpText(){
   if(navigator.clipboard)navigator.clipboard.writeText(t);
   alert(L==="ar"?"✅ تم نسخ النص !":"✅ Texte copié !");
 }
-draw();
+function addSale(){
+  var n=document.getElementById("c-nom").value.trim(); if(!n)return;
+  sales.unshift({n:n,t:document.getElementById("c-tel").value||"0600000000",p:document.getElementById("c-prd").value,px:+document.getElementById("c-px").value||0});
+  localStorage.setItem("saada_v1",JSON.stringify(sales)); document.getElementById("c-nom").value=""; showSales();
+}
+function showSales(){
+  var h="";
+  for(var j=0;j<sales.length;j++){var s=sales[j];h+='<div class="out" style="display:flex;justify-content:space-between;align-items:center"><span><strong>'+s.n+'</strong> ('+s.t+') — '+s.p+' : <strong>'+s.px+' DH</strong></span><button type="button" class="lb" style="background:#dc2626" onclick="delS('+j+')">حذف</button></div>';}
+  document.getElementById("sale-list").innerHTML=h;
+}
+function delS(i){sales.splice(i,1);localStorage.setItem("saada_v1",JSON.stringify(sales));showSales();}
+function calc(){
+  var pv=+document.getElementById("k-pv").value||0,pa=+document.getElementById("k-pa").value||0,pb=+document.getElementById("k-pb").value||0,qt=+document.getElementById("k-qt").value||1,net=pv-pa-pb;
+  document.getElementById("calc-out").innerHTML='<strong>💰 الربح الصافي في القطعة الواحدة : '+net+' درهم</strong>\n• الربح اليومي ('+qt+' قطع) : <strong>'+(net*qt)+' درهم / يوم</strong>\n• الربح الشهري (30 يوم) : <strong>'+(net*qt*30)+' درهم / شهر</strong>';
+}
+setL("ar");
 </script>
 </body>
 </html>
