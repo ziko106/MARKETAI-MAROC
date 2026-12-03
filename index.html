@@ -2,152 +2,188 @@
 <html lang="fr" id="ht">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MarketAI Pro — Photo, Marketing & Suivi COD</title>
+<title>Studio Design & Marketing IA — Affiches & Pubs Maroc</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif}
-body{background:#f1f5f9;color:#0f172a;padding:10px}
-.app{max-width:900px;margin:auto;background:#fff;border-radius:14px;padding:16px;box-shadow:0 4px 16px rgba(0,0,0,.06)}
-.top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;border-bottom:2px solid #e2e8f0;padding-bottom:10px;margin-bottom:12px}
-.nav{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:14px}
-.nb{background:#0f172a;color:#fff;border:none;padding:9px 6px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer}
-.nb.active{background:#7c5cff}
-.lb{background:#e2e8f0;color:#0f172a;border:none;padding:6px 12px;border-radius:7px;font-size:12px;font-weight:700;cursor:pointer}
-.lb.active{background:#7c5cff;color:#fff}
-.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
-.kpi{background:#f8fafc;border:1px solid #cbd5e1;padding:8px;border-radius:8px;text-align:center}
-label{display:block;font-size:11.5px;font-weight:700;margin-bottom:3px;color:#334155}
-input,select,textarea{width:100%;padding:8px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px;margin-bottom:8px}
-.btn{width:100%;background:#4f46e5;color:#fff;border:none;padding:11px;border-radius:9px;font-size:13.5px;font-weight:700;cursor:pointer}
-.out{background:#f8fafc;border:1px solid #e2e8f0;border-inline-start:4px solid #7c5cff;border-radius:8px;padding:12px;margin-top:10px;white-space:pre-line;font-size:13px}
-.mini{background:#0f172a;color:#fff;border:none;padding:5px 10px;border-radius:6px;font-size:11px;cursor:pointer;margin-top:6px}
-@media(max-width:650px){.nav,.g2,.kpis{grid-template-columns:1fr 1fr}}
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif}
+body{background:#0f172a;color:#f8fafc;padding:12px}
+.app{max-width:980px;margin:auto;background:#1e293b;border:1px solid #334155;border-radius:16px;padding:18px}
+.top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;border-bottom:1px solid #334155;padding-bottom:12px;margin-bottom:16px}
+.lb{background:#334155;color:#fff;border:none;padding:7px 14px;border-radius:8px;font-size:12.5px;font-weight:700;cursor:pointer}
+.lb.active{background:#f59e0b;color:#0f172a}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.box{background:#0f172a;border:1px solid #334155;border-radius:12px;padding:14px}
+label{display:block;font-size:12px;font-weight:700;color:#cbd5e1;margin-bottom:4px}
+input,select{width:100%;padding:9px;background:#1e293b;color:#fff;border:1px solid #475569;border-radius:8px;font-size:13px;margin-bottom:10px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.btn{width:100%;background:linear-gradient(135deg,#f59e0b,#d97706);color:#0f172a;border:none;padding:12px;border-radius:9px;font-size:14px;font-weight:800;cursor:pointer;margin-top:4px}
+.btn2{width:100%;background:#10b981;color:#0f172a;border:none;padding:11px;border-radius:9px;font-size:13.5px;font-weight:800;cursor:pointer;margin-top:10px}
+canvas{width:100%;max-width:420px;height:auto;border-radius:12px;border:2px solid #f59e0b;display:block;margin:auto;background:#000}
+.out{background:#1e293b;border-inline-start:4px solid #f59e0b;border-radius:8px;padding:12px;margin-top:12px;white-space:pre-line;font-size:13px;color:#e2e8f0}
+@media(max-width:768px){.grid,.g2{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <div class="app">
 <div class="top">
-<div><h1 id="t-main" style="font-size:18px;color:#4f46e5">✦ MarketAI Pro — Photo, Marketing &amp; COD</h1></div>
-<div style="display:flex;gap:5px">
+<div><h1 id="t-main" style="font-size:20px;color:#f59e0b">🎨 Studio Design &amp; Marketing IA</h1><small id="t-sub" style="color:#94a3b8">Créez vos affiches publicitaires pro + textes marketing en 3 secondes</small></div>
+<div style="display:flex;gap:6px">
 <button type="button" class="lb active" id="b-fr" onclick="setL('fr')">🇫🇷 Français</button>
 <button type="button" class="lb" id="b-ar" onclick="setL('ar')">🇲🇦 العربية</button>
-<button type="button" class="mini" style="margin:0" onclick="window.print()">📥 PDF</button>
 </div>
 </div>
-<div class="nav">
-<button type="button" class="nb active" id="t-cam" onclick="go('cam')">📸 Photo ➔ Marketing IA</button>
-<button type="button" class="nb" id="t-mkt" onclick="go('mkt')">✦ Campagne Complète</button>
-<button type="button" class="nb" id="t-crm" onclick="go('crm')">📦 Suivi Commandes</button>
-<button type="button" class="nb" id="t-cal" onclick="go('cal')">📊 Marge Nette COD</button>
+<div class="grid">
+<div class="box">
+<h3 id="h-cfg" style="color:#f59e0b;margin-bottom:10px">1. Photo &amp; Infos du Produit</h3>
+<label id="l-img">📸 Photo du produit (Caméra / Galerie) :</label>
+<input type="file" accept="image/*" capture="environment" onchange="loadPhoto(event)">
+<div class="g2">
+<div><label id="l-nom">Nom du produit :</label><input id="p-nom" value="PARFUM LA BELLE" oninput="draw()"></div>
+<div><label id="l-sub">Sous-titre / Détail :</label><input id="p-sub" value="Édition Luxe • 100ml" oninput="draw()"></div>
+<div><label id="l-px">Prix Promo (DH) :</label><input id="p-px" type="number" value="399" oninput="draw()"></div>
+<div><label id="l-old">Ancien Prix Barré (DH) :</label><input id="p-old" type="number" value="550" oninput="draw()"></div>
+<div><label id="l-wa">Numéro WhatsApp :</label><input id="p-wa" value="06 61 23 45 67" oninput="draw()"></div>
+<div><label id="l-thm">Style Design Affiche :</label>
+<select id="p-thm" onchange="draw()">
+<option value="gold">✨ Or &amp; Noir Luxe</option>
+<option value="red">🔥 Rouge Promo Choc</option>
+<option value="emerald">🇲🇦 Vert Émeraude Maroc</option>
+<option value="royal">💎 Bleu Royal &amp; Cyan</option>
+</select>
+</div>
+</div>
+<div class="g2">
+<div><label id="l-fmt">Format de l'Affiche :</label>
+<select id="p-fmt" onchange="draw()">
+<option value="sq">Post Instagram / Facebook (1:1)</option>
+<option value="st">Story / TikTok / Reels (9:16)</option>
+</select>
+</div>
+<div><label id="l-bdg">Badge Promo :</label><input id="p-bdg" value="LIVRAISON GRATUITE COD" oninput="draw()"></div>
+</div>
+<button type="button" class="btn" id="btn-gen" onclick="draw()">🎨 Générer l'Affiche &amp; le Marketing</button>
 </div>
 
-<div id="p-cam">
-<div class="g2">
-<div><label id="l-ph">1. Photo du produit (Caméra / Galerie) :</label><input type="file" accept="image/*" capture="environment" onchange="loadImg(event)"><img id="img-p" style="display:none;max-width:100%;max-height:170px;border-radius:8px;border:2px solid #7c5cff;margin-bottom:8px"></div>
-<div><label id="l-pn">2. Nom du produit :</label><input id="c-prod" placeholder="Ex : Tapis Salon / Chaussures"><label id="l-pp">3. Prix (DH) :</label><input id="c-px" type="number" value="399"><label id="l-pk">Clé API Gemini (Optionnel - Gratuit) :</label><input id="c-key" type="password" placeholder="AIzaSy... (ou laissez vide)"></div>
+<div class="box" style="text-align:center">
+<h3 id="h-res" style="color:#f59e0b;margin-bottom:10px">2. Votre Affiche Publicitaire Prête</h3>
+<canvas id="cv" width="1080" height="1080"></canvas>
+<button type="button" class="btn2" id="btn-dl" onclick="dlPoster()">📥 Télécharger l'Affiche HD (.PNG)</button>
 </div>
-<button type="button" class="btn" id="b-cam" onclick="photoAi()">📸 Analyser la Photo &amp; Créer le Marketing</button>
-<div id="out-cam"></div>
 </div>
 
-<div id="p-mkt" style="display:none">
-<div class="g2">
-<div><label>Produit :</label><input id="m-n" value="Tapis Berbere Luxe" oninput="mkt()"></div>
-<div><label>Prix Vente (DH) :</label><input id="m-p" type="number" value="499" oninput="mkt()"></div>
-<div><label>Dimensions / Détails :</label><input id="m-d" value="200 x 300 cm - Antiderapant" oninput="mkt()"></div>
-<div><label>Langue Annonce :</label><select id="m-l" onchange="mkt()"><option value="darija">Darija (الدارجة)</option><option value="fr">Français</option></select></div>
-</div>
-<button type="button" class="btn" onclick="mkt()">✦ Générer Pub, Script Vidéo &amp; WhatsApp</button>
-<div id="out-mkt"></div>
-</div>
-
-<div id="p-crm" style="display:none">
-<div class="kpis" id="kpis"></div>
-<div class="g2">
-<div><label>Client :</label><input id="o-n" placeholder="Salma Bennani"></div>
-<div><label>Téléphone :</label><input id="o-t" placeholder="0661234567"></div>
-<div><label>Ville :</label><select id="o-v"><option>Casablanca</option><option>Rabat</option><option>Marrakech</option><option>Tanger</option><option>Agadir</option></select></div>
-<div><label>Prix (DH) :</label><input id="o-p" type="number" value="499"></div>
-</div>
-<button type="button" class="btn" style="background:#006233" onclick="addO()">+ Ajouter Commande COD</button>
-<div id="out-crm"></div>
-</div>
-
-<div id="p-cal" style="display:none">
-<div class="g2">
-<div><label>Prix Vente (DH) :</label><input id="k-pv" type="number" value="499" oninput="cal()"></div>
-<div><label>Coût Achat (DH) :</label><input id="k-pa" type="number" value="210" oninput="cal()"></div>
-<div><label>Coût Pub / Vente (DH) :</label><input id="k-pb" type="number" value="65" oninput="cal()"></div>
-<div><label>Livraison COD (DH) :</label><input id="k-lv" type="number" value="35" oninput="cal()"></div>
-</div>
-<div id="out-cal"></div>
+<div class="box" style="margin-top:16px">
+<h3 id="h-txt" style="color:#f59e0b">3. Textes Publicitaires &amp; Script Vidéo Prêts à Copier</h3>
+<div id="mkt-txt" class="out"></div>
+<button type="button" class="lb" id="btn-cp" style="margin-top:8px" onclick="cpText()">📋 Copier tout le texte marketing</button>
 </div>
 </div>
 <script>
-var L="fr", b64="", mime="image/jpeg", ords=JSON.parse(localStorage.getItem("mk_s")||"[]");
+var L="fr", prodImg=null;
+var TH={
+  gold:{bg1:"#090d16",bg2:"#1e1b18",acc:"#f59e0b",txt:"#ffffff",sub:"#fde68a"},
+  red:{bg1:"#1f0505",bg2:"#450a0a",acc:"#ef4444",txt:"#ffffff",sub:"#fecaca"},
+  emerald:{bg1:"#022c22",bg2:"#064e3b",acc:"#10b981",txt:"#ffffff",sub:"#a7f3d0"},
+  royal:{bg1:"#090d16",bg2:"#172554",acc:"#38bdf8",txt:"#ffffff",sub:"#bae6fd"}
+};
+
 function setL(x){
   L=x; document.getElementById("ht").setAttribute("dir",x==="ar"?"rtl":"ltr");
   document.getElementById("b-fr").className=x==="fr"?"lb active":"lb";
   document.getElementById("b-ar").className=x==="ar"?"lb active":"lb";
-  document.getElementById("t-cam").textContent=x==="ar"?"📸 صورة المنتج ➔ تسويق":"📸 Photo ➔ Marketing IA";
-  document.getElementById("t-mkt").textContent=x==="ar"?"✦ الحملة التسويقية":"✦ Campagne Complète";
-  document.getElementById("t-crm").textContent=x==="ar"?"📦 متابعة الطلبات":"📦 Suivi Commandes";
-  document.getElementById("t-cal").textContent=x==="ar"?"📊 حاسبة الربح":"📊 Marge Nette COD";
-  document.getElementById("b-cam").textContent=x==="ar"?"📸 تحليل الصورة وإنشاء التسويق":"📸 Analyser la Photo & Créer le Marketing";
-  mkt(); showO(); cal();
+  document.getElementById("t-main").textContent=x==="ar"?"🎨 استوديو التصميم والتسويق بالذكاء الاصطناعي":"🎨 Studio Design & Marketing IA";
+  document.getElementById("t-sub").textContent=x==="ar"?"صمم إعلانات احترافية بصور منتجاتك + نصوص البيع في 3 ثواني":"Créez vos affiches publicitaires pro + textes marketing en 3 secondes";
+  document.getElementById("h-cfg").textContent=x==="ar"?"1. صورة ومعلومات المنتج":"1. Photo & Infos du Produit";
+  document.getElementById("h-res").textContent=x==="ar"?"2. تصميم الإعلان الجاهز للتحميل":"2. Votre Affiche Publicitaire Prête";
+  document.getElementById("btn-dl").textContent=x==="ar"?"📥 تحميل الصورة بجودة عالية (.PNG)":"📥 Télécharger l'Affiche HD (.PNG)";
+  document.getElementById("h-txt").textContent=x==="ar"?"3. نصوص الإعلان وسيناريو الفيديو":"3. Textes Publicitaires & Script Vidéo Prêts à Copier";
+  draw();
 }
-function go(p){
-  var arr=["cam","mkt","crm","cal"];
-  for(var i=0;i<arr.length;i++){
-    document.getElementById("p-"+arr[i]).style.display=arr[i]===p?"block":"none";
-    document.getElementById("t-"+arr[i]).className=arr[i]===p?"nb active":"nb";
+
+function loadPhoto(e){
+  var f=e.target.files[0]; if(!f)return;
+  var r=new FileReader();
+  r.onload=function(ev){
+    var im=new Image();
+    im.onload=function(){prodImg=im; draw();};
+    im.src=ev.target.result;
+  };
+  r.readAsDataURL(f);
+}
+
+function draw(){
+  var cv=document.getElementById("cv"), ctx=cv.getContext("2d");
+  var fmt=document.getElementById("p-fmt").value;
+  var W=1080, H=(fmt==="st")?1920:1080;
+  cv.width=W; cv.height=H;
+
+  var th=TH[document.getElementById("p-thm").value]||TH.gold;
+  var nom=document.getElementById("p-nom").value.toUpperCase()||"PRODUIT";
+  var sub=document.getElementById("p-sub").value||"";
+  var px=document.getElementById("p-px").value||"399";
+  var old=document.getElementById("p-old").value||"550";
+  var wa=document.getElementById("p-wa").value||"";
+  var bdg=document.getElementById("p-bdg").value.toUpperCase()||"";
+
+  var grd=ctx.createLinearGradient(0,0,W,H);
+  grd.addColorStop(0,th.bg1); grd.addColorStop(1,th.bg2);
+  ctx.fillStyle=grd; ctx.fillRect(0,0,W,H);
+
+  ctx.strokeStyle=th.acc; ctx.lineWidth=14;
+  ctx.strokeRect(28,28,W-56,H-56);
+
+  ctx.fillStyle=th.acc;
+  ctx.beginPath(); ctx.roundRect(W/2-310,65,620,64,32); ctx.fill();
+  ctx.fillStyle="#0f172a"; ctx.font="bold 30px sans-serif"; ctx.textAlign="center";
+  ctx.fillText(bdg,W/2,108);
+
+  var imgY=(fmt==="st")?240:170, imgH=(fmt==="st")?820:480, imgW=760;
+  ctx.fillStyle="rgba(255,255,255,0.06)";
+  ctx.beginPath(); ctx.roundRect((W-imgW)/2,imgY,imgW,imgH,30); ctx.fill();
+  if(prodImg){
+    var ratio=Math.min((imgW-40)/prodImg.width,(imgH-40)/prodImg.height);
+    var dw=prodImg.width*ratio, dh=prodImg.height*ratio;
+    ctx.drawImage(prodImg,(W-dw)/2,imgY+(imgH-dh)/2,dw,dh);
+  } else {
+    ctx.fillStyle="#94a3b8"; ctx.font="bold 34px sans-serif";
+    ctx.fillText("📸 Importez la photo du produit",W/2,imgY+imgH/2);
   }
+
+  var txtY=(fmt==="st")?1160:725;
+  ctx.fillStyle=th.txt; ctx.font="900 62px sans-serif";
+  ctx.fillText(nom,W/2,txtY);
+  ctx.fillStyle=th.sub; ctx.font="600 34px sans-serif";
+  ctx.fillText(sub,W/2,txtY+52);
+
+  var boxY=(fmt==="st")?1300:815;
+  ctx.fillStyle=th.acc;
+  ctx.beginPath(); ctx.roundRect(140,boxY,W-280,130,24); ctx.fill();
+  ctx.fillStyle="#0f172a"; ctx.font="900 68px sans-serif";
+  ctx.fillText(px+" DH",W/2-110,boxY+88);
+  ctx.fillStyle="rgba(15,23,42,0.65)"; ctx.font="bold 38px sans-serif";
+  ctx.fillText(old+" DH",W/2+190,boxY+78);
+  ctx.fillRect(W/2+105,boxY+63,170,5);
+
+  ctx.fillStyle=th.txt; ctx.font="bold 34px sans-serif";
+  ctx.fillText("📲 WhatsApp : "+wa,W/2,H-75);
+
+  var pct=old>px?Math.round((old-px)/old*100):25;
+  var txtOut=(L==="ar")
+    ? "🔥 عرض خاص (-"+pct+"%) على "+nom+" ("+sub+") !\n✅ الثمن : "+px+" درهم فقط عوض "+old+" درهم!\n🚚 "+bdg+"\n📲 للطلب عبر واتساب : "+wa+"\n\n🎬 سيناريو فيديو 15s :\n0-3s : أظهر الصورة أو المنتج مباشرة.\n3-10s : ركز على الجودة والتفاصيل.\n10-15s : اذكر الثمن "+px+" درهم ورقم الواتساب."
+    : "🔥 OFFRE CHOC (-"+pct+"%) sur "+nom+" ("+sub+") !\n✅ Prix Promo : "+px+" DH seulement au lieu de "+old+" DH !\n🚚 "+bdg+"\n📲 Commandez vite sur WhatsApp : "+wa+"\n\n🎬 Script Vidéo Reels / TikTok (15s) :\n• 0-3s : Montrez le produit en gros plan.\n• 3-10s : Zoom sur la matière et les finitions.\n• 10-15s : Affichez '"+px+" DH' et votre numéro WhatsApp.";
+  document.getElementById("mkt-txt").textContent=txtOut;
 }
-function loadImg(e){
-  var f=e.target.files[0]; if(!f)return; mime=f.type||"image/jpeg";
-  var r=new FileReader(); r.onload=function(ev){var im=document.getElementById("img-p");im.src=ev.target.result;im.style.display="block";b64=ev.target.result.split(",")[1];}; r.readAsDataURL(f);
+
+function dlPoster(){
+  var a=document.createElement("a");
+  a.download="affiche_pub_"+(document.getElementById("p-nom").value||"produit")+".png";
+  a.href=document.getElementById("cv").toDataURL("image/png");
+  a.click();
 }
-async function photoAi(){
-  var out=document.getElementById("out-cam"), n=document.getElementById("c-prod").value||"Produit", px=+document.getElementById("c-px").value||399, k=document.getElementById("c-key").value.trim();
-  if(!b64){out.innerHTML='<div class="out" style="border-color:#dc2626">'+(L==="ar"?"اختر صورة أولاً !":"Choisissez ou prenez une photo d'abord !")+'</div>';return;}
-  out.innerHTML='<div class="out">⏳ ...</div>';
-  if(k){
-    try{
-      var pr=L==="ar"?"حلل صورة المنتج ("+n+" - "+px+" DH) واكتب بالعربية والدارجة: 1) وصف المنتج 2) إعلان فيسبوك 3) سيناريو فيديو 15 ثانية 4) رسالة واتساب.":"Analyse la photo ("+n+" - "+px+" DH) et redige : 1) Description 2) Pub Facebook/Instagram (Francais + Darija) 3) Script video 15s 4) Message WhatsApp.";
-      var res=await fetch("https://googleapis.com"+encodeURIComponent(k),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({contents:[{parts:[{text:pr},{inline_data:{mime_type:mime,data:b64}}]}]})});
-      var d=await res.json(), txt=d.candidates&&d.candidates[0]&&d.candidates[0].content.parts[0].text;
-      if(txt){out.innerHTML='<div class="out">'+txt+'<br><button type="button" class="mini" onclick="cp(this.parentNode.innerText)">📋 Copier</button></div>';return;}
-    }catch(e){}
-  }
-  var old=Math.round(px*1.35);
-  var resTxt=L==="ar"?"📢 إعلان جاهز ("+n+") :\n🔥 اكتشف "+n+" بنفس الجودة اللي في الصورة! الثمن "+px+" DH عوض "+old+" DH + التوصيل فابور والخلاص عند الاستلام (COD).\n\n🎬 فيديو 15s : صور المنتج من نفس الزاوية وقرب الكاميرا للجودة.":"📢 Pub prete ("+n+") :\n✨ Decouvrez "+n+" (identique a la photo) ! Offre : "+px+" DH au lieu de "+old+" DH + Livraison Gratuite & COD.\n\n🎬 Video 15s : Filmez le produit sous le meme angle que la photo, zoom qualite puis prix.";
-  out.innerHTML='<div class="out">'+resTxt+'<br><button type="button" class="mini" onclick="cp(this.parentNode.innerText)">📋 Copier</button></div>';
+function cpText(){
+  var t=document.getElementById("mkt-txt").textContent;
+  if(navigator.clipboard)navigator.clipboard.writeText(t);
+  alert(L==="ar"?"✅ تم نسخ النص !":"✅ Texte copié !");
 }
-function mkt(){
-  var n=document.getElementById("m-n").value||"Produit", px=+document.getElementById("m-p").value||499, d=document.getElementById("m-d").value||"", l=document.getElementById("m-l").value, old=Math.round(px*1.35);
-  var ad=l==="darija"?"🔥 واش باغي تزيد لمسة فخمة لدارك؟ "+n+" ("+d+") بـ "+px+" DH فقط عوض "+old+" DH + التوصيل فابور والخلاص عند الاستلام (COD) !":"✨ Sublimez votre interieur avec "+n+" ("+d+") a "+px+" DH au lieu de "+old+" DH + Livraison Gratuite & COD !";
-  var wa="💬 WhatsApp : السلام عليكم، توصلنا بطلبكم ("+n+" - "+px+" DH). واش نأكدو الإرسال؟";
-  var vid="🎬 Script 15s : 0-3s Hook visuel | 3-10s Zoom qualite ("+d+") | 10-15s Prix "+px+" DH + Livraison Gratuite.";
-  document.getElementById("out-mkt").innerHTML='<div class="out">'+ad+'\n\n'+wa+'\n\n'+vid+'<br><button type="button" class="mini" onclick="cp(this.parentNode.innerText)">📋 Copier</button></div>';
-}
-function addO(){
-  var n=document.getElementById("o-n").value.trim(); if(!n)return;
-  ords.unshift({n:n,t:document.getElementById("o-t").value||"0600000000",v:document.getElementById("o-v").value,p:+document.getElementById("o-p").value||0,s:"liv"});
-  localStorage.setItem("mk_s",JSON.stringify(ords)); document.getElementById("o-n").value=""; showO();
-}
-function showO(){
-  var tot=ords.length,liv=0,ca=0; for(var i=0;i<ords.length;i++)if(ords[i].s==="liv"){liv++;ca+=ords[i].p;}
-  document.getElementById("kpis").innerHTML='<div class="kpi"><small>Commandes</small><br><strong>'+tot+'</strong></div><div class="kpi"><small>Livrees</small><br><strong style="color:#006233">'+liv+'</strong></div><div class="kpi"><small>Encaisse</small><br><strong>'+ca+' DH</strong></div><div class="kpi"><small>Taux</small><br><strong>'+(tot?Math.round(liv/tot*100):0)+'%</strong></div>';
-  var h=""; for(var j=0;j<ords.length;j++){var o=ords[j];h+='<div class="out" style="display:flex;justify-content:space-between;align-items:center"><span><strong>'+o.n+'</strong> ('+o.v+' • '+o.t+') — '+o.p+' DH</span><button type="button" class="mini" style="background:#dc2626;margin:0" onclick="delO('+j+')">X</button></div>';}
-  document.getElementById("out-crm").innerHTML=h;
-}
-function delO(i){ords.splice(i,1);localStorage.setItem("mk_s",JSON.stringify(ords));showO();}
-function cal(){
-  var pv=+document.getElementById("k-pv").value||0,pa=+document.getElementById("k-pa").value||0,pb=+document.getElementById("k-pb").value||0,lv=+document.getElementById("k-lv").value||0,net=pv-pa-pb-lv;
-  document.getElementById("out-cal").innerHTML='<div class="out"><strong>💰 Bénéfice Net / Commande : '+net+' DH</strong> (10 ventes/jour = <strong>'+(net*10)+' DH/jour</strong>)</div>';
-}
-function cp(t){if(navigator.clipboard)navigator.clipboard.writeText(t);alert("✅ Copie !");}
-setL("fr");
+draw();
 </script>
 </body>
 </html>
