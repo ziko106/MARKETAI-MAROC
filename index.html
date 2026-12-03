@@ -48,7 +48,6 @@ canvas{width:100%;max-width:440px;height:auto;border-radius:14px;box-shadow:0 14
 <button type="button" class="nb" id="t-crd" onclick="go('crd')">💳 7. دفتر الكريدي والتسبيق</button>
 <button type="button" class="nb" id="t-cal" onclick="go('cal')">📊 8. حاسبة أرباح المحل</button>
 </div>
-<!-- 1. STUDIO DESIGN LUXE -->
 <div id="p-des">
 <div class="grid">
 <div class="box">
@@ -83,7 +82,6 @@ canvas{width:100%;max-width:440px;height:auto;border-radius:14px;box-shadow:0 14
 </div>
 <button type="button" class="btn" onclick="draw()">🎨 تحديث التصميم والنصوص</button>
 </div>
-
 <div class="box" style="text-align:center">
 <h3 style="color:#f59e0b;margin-bottom:10px">2. ملصق الإعلان الاحترافي</h3>
 <canvas id="cv" width="1080" height="1080"></canvas>
@@ -97,17 +95,16 @@ canvas{width:100%;max-width:440px;height:auto;border-radius:14px;box-shadow:0 14
 </div>
 </div>
 
-<!-- 2. RECU & FACTURE CLIENT -->
 <div id="p-rec" style="display:none">
 <div class="box">
-<h3 style="color:#f59e0b;margin-bottom:10px">🧾 صانع توصيل الأداء وفاتورة الزبون (جاهز للإرسال في واتساب أو الطباعة)</h3>
+<h3 style="color:#f59e0b;margin-bottom:10px">🧾 صانع توصيل الأداء وفاتورة الزبون</h3>
 <div class="g2">
 <div><label>اسم الزبون :</label><input id="r-nom" value="سلمى بناني" oninput="mkRec()"></div>
 <div><label>هاتف الزبون :</label><input id="r-tel" value="06 62 11 22 33" oninput="mkRec()"></div>
 <div><label>المنتج المقتنى :</label><input id="r-prd" value="طقم فراش تركي ملكي 5 قطع" oninput="mkRec()"></div>
 <div><label>الثمن الإجمالي (DH) :</label><input id="r-tot" type="number" value="450" oninput="mkRec()"></div>
 <div><label>المبلغ المدفوع / التسبيق (DH) :</label><input id="r-pay" type="number" value="450" oninput="mkRec()"></div>
-<div><label>ملاحظة (ضمان / موعد الاستلام) :</label><input id="r-not" value="تم التسليم في المحل بنجاح" oninput="mkRec()"></div>
+<div><label>ملاحظة :</label><input id="r-not" value="تم التسليم في المحل بنجاح" oninput="mkRec()"></div>
 </div>
 <div id="rec-view" class="rec-box"></div>
 <div style="display:flex;gap:8px;margin-top:10px">
@@ -117,7 +114,6 @@ canvas{width:100%;max-width:440px;height:auto;border-radius:14px;box-shadow:0 14
 </div>
 </div>
 
-<!-- 3. INVENTAIRE & ALERTE STOCK -->
 <div id="p-stk" style="display:none">
 <div class="box">
 <h3 style="color:#f59e0b;margin-bottom:10px">📦 مراقبة المخزون وتنبيه نفاد السلعة (Stock)</h3>
@@ -130,7 +126,6 @@ canvas{width:100%;max-width:440px;height:auto;border-radius:14px;box-shadow:0 14
 </div>
 </div>
 
-<!-- 4. CALCULATEUR SUR-MESURE SALON & RIDEAUX -->
 <div id="p-wa" style="display:none">
 <div class="box">
 <h3 style="color:#f59e0b;margin-bottom:10px">📐 حاسبة قياس وتكلفة الستائر والصالون المغربي (Sur-Mesure)</h3>
@@ -151,7 +146,7 @@ canvas{width:100%;max-width:440px;height:auto;border-radius:14px;box-shadow:0 14
 <button type="button" class="btn2" onclick="cpId('m-out')">📲 نسخ عرض الثمن (Devis) لإرساله للزبون في واتساب</button>
 </div>
 </div>
-<!-- 5. PLAN SEMAINE -->
+
 <div id="p-ag" style="display:none">
 <div class="box">
 <h3 style="color:#f59e0b;margin-bottom:10px">🚀 خطة الأسبوع الكاملة (فيسبوك + ستاتيات واتساب + Google Maps)</h3>
@@ -166,7 +161,6 @@ canvas{width:100%;max-width:440px;height:auto;border-radius:14px;box-shadow:0 14
 </div>
 </div>
 
-<!-- 6. ASSISTANT IA -->
 <div id="p-ai" style="display:none">
 <div class="box">
 <h3 style="color:#f59e0b;margin-bottom:10px">🤖 مساعد المحل الذكي — مستشار البيع والرد على الزبناء (IA)</h3>
@@ -193,7 +187,6 @@ canvas{width:100%;max-width:440px;height:auto;border-radius:14px;box-shadow:0 14
 </div>
 </div>
 
-<!-- 7. SUIVI CREDIT & AVANCES -->
 <div id="p-crd" style="display:none">
 <div class="box">
 <h3 style="color:#f59e0b;margin-bottom:10px">💳 دفتر الكريدي والتسبيق (متابعة ديون الزبناء)</h3>
@@ -209,7 +202,6 @@ canvas{width:100%;max-width:440px;height:auto;border-radius:14px;box-shadow:0 14
 </div>
 </div>
 
-<!-- 8. CALCULATEUR BENEFICE -->
 <div id="p-cal" style="display:none">
 <div class="box">
 <h3 style="color:#f59e0b;margin-bottom:10px">📊 حاسبة أرباح المحل (بدون توصيل)</h3>
@@ -361,9 +353,7 @@ function mkRec(){
 }
 function cpRec(){
   var shop=document.getElementById("p-shop").value||"افرشة السعادة", nom=document.getElementById("r-nom").value||"", prd=document.getElementById("r-prd").value||"", tot=+document.getElementById("r-tot").value||0, pay=+document.getElementById("r-pay").value||0, rest=tot-pay;
-  var msg="🧾 *توصيل أداء - محل "+shop+"*\n👤 الزبون : "+nom+"\n🛋️ المنتج : "+prd+"\n💰 المجموع : "+tot+" DH\n✅ المؤدى : "+pay+" DH\n⏳ الباقي : "+rest+" DH\nشكراً لثقتكم بنا!";
-  if(navigator.clipboard)navigator.clipboard.writeText(msg);
-  alert("✅ تم نسخ التوصيل لإرساله للزبون في واتساب !");
+  cpTxt("🧾 *توصيل أداء - محل "+shop+"*\n👤 الزبون : "+nom+"\n🛋️ المنتج : "+prd+"\n💰 المجموع : "+tot+" DH\n✅ المؤدى : "+pay+" DH\n⏳ الباقي : "+rest+" DH\nشكراً لثقتكم بنا!");
 }
 
 function addStk(){
@@ -382,39 +372,19 @@ function chgStk(i,d){stks[i].q=Math.max(0,stks[i].q+d);localStorage.setItem("saa
 function delStk(i){stks.splice(i,1);localStorage.setItem("saada_stk",JSON.stringify(stks));showStk();}
 
 function calcMesure(){
-  var shop=document.getElementById("p-shop").value||"افرشة السعادة";
-  var wa=document.getElementById("p-wa").value||"06 61 23 45 67";
-  var tp=document.getElementById("m-type").value;
-  var len=+document.getElementById("m-len").value||1;
-  var px=+document.getElementById("m-px").value||65;
-  var cout=+document.getElementById("m-cout").value||0;
-
-  var metres=(tp==="rideau")?(len*2.5):len;
-  var totTissu=Math.round(metres*px);
-  var total=totTissu+cout;
+  var shop=document.getElementById("p-shop").value||"افرشة السعادة", wa=document.getElementById("p-wa").value||"06 61 23 45 67", tp=document.getElementById("m-type").value, len=+document.getElementById("m-len").value||1, px=+document.getElementById("m-px").value||65, cout=+document.getElementById("m-cout").value||0;
+  var metres=(tp==="rideau")?(len*2.5):len, totTissu=Math.round(metres*px), total=totTissu+cout;
   var lbl=(tp==="rideau")?"ستائر (Rideaux مع الطيّات x2.5)":(tp==="salon")?"تفصيل طلامط الصالون المغربي":"زربية / موكيت بالمتر";
-
-  document.getElementById("m-out").textContent=
-    "📐 عرض ثمن تفصيل (Devis) — محل « "+shop+" »\n" +
-    "────────────────────\n" +
-    "• النوع : "+lbl+"\n" +
-    "• القياس المطلوب : "+len+" متر\n" +
-    "• كمية الثوب اللازمة : "+metres.toFixed(1)+" متر (بثمن "+px+" DH/متر)\n" +
-    "• ثمن الثوب : "+totTissu+" DH\n" +
-    "• الخياطة والفينيسيون : "+cout+" DH\n" +
-    "💰 المجموع النهائي الجاهز : "+total+" درهم\n" +
-    "📲 للتأكيد أو الحجز في المحل : "+wa;
+  document.getElementById("m-out").textContent="📐 عرض ثمن تفصيل (Devis) — محل « "+shop+" »\n────────────────────\n• النوع : "+lbl+"\n• القياس المطلوب : "+len+" متر\n• كمية الثوب اللازمة : "+metres.toFixed(1)+" متر ("+px+" DH/متر)\n• ثمن الثوب : "+totTissu+" DH\n• الخياطة والفينيسيون : "+cout+" DH\n💰 المجموع النهائي الجاهز : "+total+" درهم\n📲 للتأكيد أو الحجز في المحل : "+wa;
 }
 
 function mkWeek(){
-  var shop=document.getElementById("p-shop").value||"افرشة السعادة", adr=document.getElementById("p-adr").value||"أولاد عزوز - الدار البيضاء", wa=document.getElementById("p-wa").value||"06 61 23 45 67";
-  var p1=document.getElementById("a-p1").value||"طقم فراش", p2=document.getElementById("a-p2").value||"زربية", p3=document.getElementById("a-p3").value||"مخاد طبية", off=document.getElementById("a-off").value||"";
+  var shop=document.getElementById("p-shop").value||"افرشة السعادة", adr=document.getElementById("p-adr").value||"أولاد عزوز - الدار البيضاء", wa=document.getElementById("p-wa").value||"06 61 23 45 67", p1=document.getElementById("a-p1").value||"", p2=document.getElementById("a-p2").value||"", p3=document.getElementById("a-p3").value||"", off=document.getElementById("a-off").value||"";
   document.getElementById("week-out").textContent="📅 برنامج النشر الأسبوعي لمحل « "+shop+" » ("+adr+") :\n\n🔹 الإثنين : \"صباح الخير جيراننا في "+adr+"! وصلات تشكيلة جديدة من "+p1+" في محل "+shop+". واتساب : "+wa+"\"\n🔹 الأربعاء : \"🔥 "+off+"! اكتشفو "+p2+" بجودة ممتازة في "+shop+" ("+adr+").\"\n🔹 الجمعة والسبت : \"🛋️ زورو محل "+shop+" في "+adr+" — "+p3+" بأثمنة الجملة!\"\n📍 Google Maps : \"محل "+shop+" في "+adr+" — بيع الأفرشة والزرابي وأغطية السرير. للاتصال : "+wa+"\"";
 }
 
 async function askAi(){
-  var out=document.getElementById("ai-out"), q=document.getElementById("ai-q").value.trim(), pr=document.getElementById("ai-preset").value, key=document.getElementById("ai-key").value.trim();
-  var shop=document.getElementById("p-shop").value||"افرشة السعادة", adr=document.getElementById("p-adr").value||"أولاد عزوز - الدار البيضاء";
+  var out=document.getElementById("ai-out"), q=document.getElementById("ai-q").value.trim(), pr=document.getElementById("ai-preset").value, key=document.getElementById("ai-key").value.trim(), shop=document.getElementById("p-shop").value||"افرشة السعادة", adr=document.getElementById("p-adr").value||"أولاد عزوز - الدار البيضاء";
   if(key && q){
     out.textContent="⏳ المساعد الذكي يفكر...";
     try{
