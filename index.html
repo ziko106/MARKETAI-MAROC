@@ -223,8 +223,7 @@ canvas{width:100%;max-width:460px;height:auto;border-radius:14px;box-shadow:0 14
 <div id="calc-out" class="out"></div>
 </div>
 </div>
-</div>
-<script>
+</div><script>
 var L="ar", prodImg=null;
 var crds=JSON.parse(localStorage.getItem("saada_crd")||"[]");
 var stks=JSON.parse(localStorage.getItem("saada_stk")||'[{"n":"طقم فراش تركي 5 قطع","q":8},{"n":"زربية صالون عصرية","q":2}]');
@@ -310,17 +309,21 @@ function draw(){
   ctx.fillStyle=th.card;
   ctx.beginPath(); ctx.roundRect((W-imgW)/2,imgY,imgW,imgH,34); ctx.fill();
   ctx.restore();
-  ctx.strokeStyle=th.acc; ctx.lineWidth=4;
-  ctx.beginPath(); ctx.roundRect((W-imgW)/2,imgY,imgW,imgH,34); ctx.stroke();
 
   if(prodImg){
-    var ratio=Math.min((imgW-48)/prodImg.width,(imgH-48)/prodImg.height);
+    ctx.save();
+    ctx.beginPath(); ctx.roundRect((W-imgW)/2,imgY,imgW,imgH,34); ctx.clip();
+    var ratio=Math.max(imgW/prodImg.width,imgH/prodImg.height);
     var dw=prodImg.width*ratio, dh=prodImg.height*ratio;
     ctx.drawImage(prodImg,(W-dw)/2,imgY+(imgH-dh)/2,dw,dh);
+    ctx.restore();
   } else {
     ctx.fillStyle="#94a3b8"; ctx.font="bold 34px sans-serif";
     ctx.fillText("📸 اختر صورة المنتج من هنا",W/2,imgY+imgH/2);
   }
+
+  ctx.strokeStyle=th.acc; ctx.lineWidth=6;
+  ctx.beginPath(); ctx.roundRect((W-imgW)/2,imgY,imgW,imgH,34); ctx.stroke();
 
   ctx.save();
   ctx.shadowColor="rgba(0,0,0,0.4)"; ctx.shadowBlur=15;
@@ -457,3 +460,4 @@ setL("ar");
 </script>
 </body>
 </html>
+
