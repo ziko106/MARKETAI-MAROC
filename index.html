@@ -29,12 +29,23 @@ canvas{width:100%;max-width:440px;height:auto;border-radius:14px;box-shadow:0 14
 </style>
 </head>
 <body>
+<div id="lock-screen" style="position:fixed;inset:0;background:#090d16;z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px">
+<div style="background:#1e293b;border:2px solid #f59e0b;border-radius:16px;padding:24px;max-width:360px;width:100%;text-align:center">
+<h2 style="color:#f59e0b;margin-bottom:8px">🔒 افرشة السعادة</h2>
+<p id="lock-msg" style="color:#cbd5e1;font-size:13.5px;margin-bottom:14px">أنشئ رمزاً سرياً (4 أرقام) لحماية أرباح المحل ودفتر الكريدي :</p>
+<input id="pin-in" type="password" inputmode="numeric" maxlength="6" placeholder="••••" style="text-align:center;font-size:22px;letter-spacing:6px">
+<button type="button" class="btn" id="lock-btn" onclick="checkPin()">🔓 حفظ والدخول للمحل</button>
+<small id="pin-err" style="color:#ef4444;display:block;margin-top:8px"></small>
+</div>
+</div>
+
 <div class="app">
 <div class="top">
 <div><h1 id="t-main" style="font-size:21px;color:#f59e0b">🛋️ افرشة السعادة — النظام المتكامل للتصميم وإدارة المحل</h1><small id="t-sub" style="color:#94a3b8">استوديو الإعلانات الفاخرة، الفواتير، المخزون، حاسبة الصالون والستائر، الكريدي ومستشار البيع</small></div>
 <div style="display:flex;gap:6px">
 <button type="button" class="lb active" id="b-ar" onclick="setL('ar')">🇲🇦 العربية</button>
 <button type="button" class="lb" id="b-fr" onclick="setL('fr')">🇫🇷 Français</button>
+<button type="button" class="lb" style="background:#dc2626" onclick="lockApp()">🔒 قفل</button>
 </div>
 </div>
 
@@ -94,7 +105,6 @@ canvas{width:100%;max-width:440px;height:auto;border-radius:14px;box-shadow:0 14
 <button type="button" class="lb" style="margin-top:8px" onclick="cpId('mkt-txt')">📋 نسخ النص</button>
 </div>
 </div>
-
 <div id="p-rec" style="display:none">
 <div class="box">
 <h3 style="color:#f59e0b;margin-bottom:10px">🧾 صانع توصيل الأداء وفاتورة الزبون</h3>
@@ -146,7 +156,6 @@ canvas{width:100%;max-width:440px;height:auto;border-radius:14px;box-shadow:0 14
 <button type="button" class="btn2" onclick="cpId('m-out')">📲 نسخ عرض الثمن (Devis) لإرساله للزبون في واتساب</button>
 </div>
 </div>
-
 <div id="p-ag" style="display:none">
 <div class="box">
 <h3 style="color:#f59e0b;margin-bottom:10px">🚀 خطة الأسبوع الكاملة (فيسبوك + ستاتيات واتساب + Google Maps)</h3>
@@ -355,7 +364,6 @@ function cpRec(){
   var shop=document.getElementById("p-shop").value||"افرشة السعادة", nom=document.getElementById("r-nom").value||"", prd=document.getElementById("r-prd").value||"", tot=+document.getElementById("r-tot").value||0, pay=+document.getElementById("r-pay").value||0, rest=tot-pay;
   cpTxt("🧾 *توصيل أداء - محل "+shop+"*\n👤 الزبون : "+nom+"\n🛋️ المنتج : "+prd+"\n💰 المجموع : "+tot+" DH\n✅ المؤدى : "+pay+" DH\n⏳ الباقي : "+rest+" DH\nشكراً لثقتكم بنا!");
 }
-
 function addStk(){
   var n=document.getElementById("s-nom").value.trim(), q=+document.getElementById("s-qty").value||0; if(!n)return;
   stks.unshift({n:n,q:q}); localStorage.setItem("saada_stk",JSON.stringify(stks)); document.getElementById("s-nom").value=""; showStk();
@@ -377,12 +385,10 @@ function calcMesure(){
   var lbl=(tp==="rideau")?"ستائر (Rideaux مع الطيّات x2.5)":(tp==="salon")?"تفصيل طلامط الصالون المغربي":"زربية / موكيت بالمتر";
   document.getElementById("m-out").textContent="📐 عرض ثمن تفصيل (Devis) — محل « "+shop+" »\n────────────────────\n• النوع : "+lbl+"\n• القياس المطلوب : "+len+" متر\n• كمية الثوب اللازمة : "+metres.toFixed(1)+" متر ("+px+" DH/متر)\n• ثمن الثوب : "+totTissu+" DH\n• الخياطة والفينيسيون : "+cout+" DH\n💰 المجموع النهائي الجاهز : "+total+" درهم\n📲 للتأكيد أو الحجز في المحل : "+wa;
 }
-
 function mkWeek(){
   var shop=document.getElementById("p-shop").value||"افرشة السعادة", adr=document.getElementById("p-adr").value||"أولاد عزوز - الدار البيضاء", wa=document.getElementById("p-wa").value||"06 61 23 45 67", p1=document.getElementById("a-p1").value||"", p2=document.getElementById("a-p2").value||"", p3=document.getElementById("a-p3").value||"", off=document.getElementById("a-off").value||"";
   document.getElementById("week-out").textContent="📅 برنامج النشر الأسبوعي لمحل « "+shop+" » ("+adr+") :\n\n🔹 الإثنين : \"صباح الخير جيراننا في "+adr+"! وصلات تشكيلة جديدة من "+p1+" في محل "+shop+". واتساب : "+wa+"\"\n🔹 الأربعاء : \"🔥 "+off+"! اكتشفو "+p2+" بجودة ممتازة في "+shop+" ("+adr+").\"\n🔹 الجمعة والسبت : \"🛋️ زورو محل "+shop+" في "+adr+" — "+p3+" بأثمنة الجملة!\"\n📍 Google Maps : \"محل "+shop+" في "+adr+" — بيع الأفرشة والزرابي وأغطية السرير. للاتصال : "+wa+"\"";
 }
-
 async function askAi(){
   var out=document.getElementById("ai-out"), q=document.getElementById("ai-q").value.trim(), pr=document.getElementById("ai-preset").value, key=document.getElementById("ai-key").value.trim(), shop=document.getElementById("p-shop").value||"افرشة السعادة", adr=document.getElementById("p-adr").value||"أولاد عزوز - الدار البيضاء";
   if(key && q){
@@ -401,7 +407,6 @@ async function askAi(){
   };
   out.textContent=rep[pr];
 }
-
 function addCrd(){
   var n=document.getElementById("cr-nom").value.trim(); if(!n)return;
   crds.unshift({n:n,t:document.getElementById("cr-tel").value||"0600000000",tot:+document.getElementById("cr-tot").value||0,adv:+document.getElementById("cr-adv").value||0});
@@ -416,7 +421,6 @@ function showCrd(){
 }
 function waCrd(i){var c=crds[i],r=c.tot-c.adv;cpTxt("السلام عليكم "+c.n+"، تذكير ودي من محل افرشة السعادة بخصوص المبلغ المتبقي ("+r+" درهم). مرحبا بكم!");}
 function delCrd(i){crds.splice(i,1);localStorage.setItem("saada_crd",JSON.stringify(crds));showCrd();}
-
 function calc(){
   var pv=+document.getElementById("k-pv").value||0,pa=+document.getElementById("k-pa").value||0,pb=+document.getElementById("k-pb").value||0,qt=+document.getElementById("k-qt").value||1,net=pv-pa-pb;
   document.getElementById("calc-out").innerHTML='<strong>💰 الربح الصافي للقطعة : '+net+' درهم</strong> | اليومي ('+qt+' قطع) : <strong>'+(net*qt)+' DH</strong> | الشهري : <strong>'+(net*qt*30)+' DH</strong>';
@@ -424,6 +428,30 @@ function calc(){
 function dlPoster(){var a=document.createElement("a");a.download="affiche_africhat_saada.png";a.href=document.getElementById("cv").toDataURL("image/png");a.click();}
 function cpId(id){cpTxt(document.getElementById(id).textContent);}
 function cpTxt(t){if(navigator.clipboard)navigator.clipboard.writeText(t);alert("✅ تم النسخ !");}
+function initLock(){
+  var saved=localStorage.getItem("saada_pin");
+  document.getElementById("lock-screen").style.display="flex";
+  document.getElementById("pin-in").value="";
+  document.getElementById("pin-err").textContent="";
+  if(saved){
+    document.getElementById("lock-msg").textContent="أدخل الرمز السري الخاص بالمحل لفتح التطبيق :";
+    document.getElementById("lock-btn").textContent="🔓 فتح التطبيق";
+  } else {
+    document.getElementById("lock-msg").textContent="مرحباً! أنشئ رمزك السري الخاص (4 أرقام) لحماية حسابات المحل :";
+    document.getElementById("lock-btn").textContent="✅ حفظ الرمز السري والدخول";
+  }
+}
+function checkPin(){
+  var val=document.getElementById("pin-in").value.trim(), saved=localStorage.getItem("saada_pin");
+  if(!saved){
+    if(val.length<4){document.getElementById("pin-err").textContent="المرجو إدخال 4 أرقام على الأقل !";return;}
+    localStorage.setItem("saada_pin",val);
+    document.getElementById("lock-screen").style.display="none";
+  } else if(val===saved){ document.getElementById("lock-screen").style.display="none"; }
+  else { document.getElementById("pin-err").textContent="❌ الرمز السري غير صحيح !"; }
+}
+function lockApp(){ initLock(); }
+initLock();
 setL("ar");
 </script>
 </body>
