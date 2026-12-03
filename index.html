@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl" id="ht">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>افرشة السعادة — نظام الوكالة والتسويق الآلي</title>
+<title>افرشة السعادة — استوديو التصميم ومساعد البيع الذكي</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif}
 body{background:#0f172a;color:#f8fafc;padding:12px}
@@ -16,7 +16,7 @@ body{background:#0f172a;color:#f8fafc;padding:12px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .box{background:#0f172a;border:1px solid #334155;border-radius:12px;padding:14px;margin-bottom:12px}
 label{display:block;font-size:12px;font-weight:700;color:#cbd5e1;margin-bottom:4px}
-input,select{width:100%;padding:9px;background:#1e293b;color:#fff;border:1px solid #475569;border-radius:8px;font-size:13px;margin-bottom:10px}
+input,select,textarea{width:100%;padding:9px;background:#1e293b;color:#fff;border:1px solid #475569;border-radius:8px;font-size:13px;margin-bottom:10px}
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
 .kpi{background:#1e293b;border:1px solid #475569;padding:10px;border-radius:8px;text-align:center}
@@ -26,13 +26,13 @@ canvas{width:100%;max-width:420px;height:auto;border-radius:12px;border:2px soli
 .out{background:#1e293b;border-inline-start:4px solid #f59e0b;border-radius:8px;padding:12px;margin-top:10px;white-space:pre-line;font-size:13px;color:#e2e8f0}
 .tag-card{background:#fff;color:#0f172a;border:3px dashed #f59e0b;border-radius:12px;padding:14px;text-align:center;margin-top:10px}
 @media(max-width:768px){.grid,.g2,.nav{grid-template-columns:1fr}}
-@media print{.nav,.lb,.btn,.btn2,input,select,label,#p-des,#p-ag,#p-crd,#p-cal{display:none!important}#p-tag{display:block!important}.tag-card{border:3px solid #000}}
+@media print{.nav,.lb,.btn,.btn2,input,select,textarea,label,#p-des,#p-ag,#p-crd,#p-cal,#p-ai{display:none!important}#p-tag{display:block!important}.tag-card{border:3px solid #000}}
 </style>
 </head>
 <body>
 <div class="app">
 <div class="top">
-<div><h1 id="t-main" style="font-size:21px;color:#f59e0b">🛋️ افرشة السعادة — نظام التسويق الآلي (300 DH/شهر)</h1><small id="t-sub" style="color:#94a3b8">توليد بوستات فيسبوك، ستاتيات واتساب، جوجل مابس وبطاقات الأسعار بضغطة زر</small></div>
+<div><h1 id="t-main" style="font-size:21px;color:#f59e0b">🛋️ افرشة السعادة — استوديو التصميم وإدارة المحل</h1><small id="t-sub" style="color:#94a3b8">تصميم إعلانات، خطة الأسبوع، بطاقات الأسعار، دفتر الكريدي ومستشار البيع بالذكاء الاصطناعي</small></div>
 <div style="display:flex;gap:6px">
 <button type="button" class="lb active" id="b-ar" onclick="setL('ar')">🇲🇦 العربية</button>
 <button type="button" class="lb" id="b-fr" onclick="setL('fr')">🇫🇷 Français</button>
@@ -41,10 +41,11 @@ canvas{width:100%;max-width:420px;height:auto;border-radius:12px;border:2px soli
 
 <div class="nav">
 <button type="button" class="nb active" id="t-des" onclick="go('des')">🎨 1. استوديو التصميم والإعلان</button>
-<button type="button" class="nb" id="t-ag" onclick="go('ag')">🚀 2. خطة الأسبوع الآلية (فيسبوك + واتساب)</button>
-<button type="button" class="nb" id="t-tag" onclick="go('tag')">🏷️ 3. بطاقات الأسعار للمحل</button>
-<button type="button" class="nb" id="t-crd" onclick="go('crd')">💳 4. دفتر الكريدي والتسبيق</button>
-<button type="button" class="nb" id="t-cal" onclick="go('cal')">📊 5. حاسبة أرباح المحل</button>
+<button type="button" class="nb" id="t-ag" onclick="go('ag')">🚀 2. خطة الأسبوع (فيسبوك + واتساب)</button>
+<button type="button" class="nb" id="t-ai" onclick="go('ai')">🤖 3. مساعد المحل الذكي (IA)</button>
+<button type="button" class="nb" id="t-tag" onclick="go('tag')">🏷️ 4. بطاقات الأسعار للمحل</button>
+<button type="button" class="nb" id="t-crd" onclick="go('crd')">💳 5. دفتر الكريدي والتسبيق</button>
+<button type="button" class="nb" id="t-cal" onclick="go('cal')">📊 6. حاسبة أرباح المحل</button>
 </div>
 <!-- 1. STUDIO DESIGN -->
 <div id="p-des">
@@ -95,25 +96,49 @@ canvas{width:100%;max-width:420px;height:auto;border-radius:12px;border:2px soli
 </div>
 </div>
 
-<!-- 2. PACK SEMAINE AUTOMATIQUE (FACEBOOK + WHATSAPP + MAPS) -->
+<!-- 2. PACK SEMAINE (SANS BOUTON 300 DH) -->
 <div id="p-ag" style="display:none">
 <div class="box">
-<h3 style="color:#f59e0b;margin-bottom:10px">🚀 خطة الأسبوع الكاملة (فيسبوك + 7 ستاتيات واتساب + Google Maps)</h3>
+<h3 style="color:#f59e0b;margin-bottom:10px">🚀 خطة الأسبوع الكاملة (فيسبوك + ستاتيات واتساب + Google Maps)</h3>
 <div class="g2">
 <div><label>المنتج 1 (الإثنين/الثلاثاء) :</label><input id="a-p1" value="طقم فراش تركي 5 قطع" oninput="mkWeek()"></div>
 <div><label>المنتج 2 (الأربعاء/الخميس) :</label><input id="a-p2" value="زربية صالون عصرية" oninput="mkWeek()"></div>
 <div><label>المنتج 3 (الجمعة/السبت) :</label><input id="a-p3" value="مخاد طبية ومانطا فاخرة" oninput="mkWeek()"></div>
 <div><label>عرض الأسبوع الخاص :</label><input id="a-off" value="تخفيض -25% على جميع الأفرشة هذا الأسبوع" oninput="mkWeek()"></div>
 </div>
-<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
-<button type="button" class="btn" style="flex:1" onclick="cpId('week-out')">📋 نسخ برنامج الأسبوع كامل</button>
-<button type="button" class="btn2" style="flex:1;margin-top:4px" onclick="cpPitch()">💼 نسخ رسالة عرض الخدمة (300 DH/شهر)</button>
-</div>
+<button type="button" class="btn" style="margin-top:8px" onclick="cpId('week-out')">📋 نسخ برنامج الأسبوع كامل</button>
 <div id="week-out" class="out"></div>
 </div>
 </div>
 
-<!-- 3. ETIQUETTES PRIX IMPRIMABLES -->
+<!-- 3. ASSISTANT IA DU COMMERCANT -->
+<div id="p-ai" style="display:none">
+<div class="box">
+<h3 style="color:#f59e0b;margin-bottom:10px">🤖 مساعد المحل الذكي — مستشار البيع والرد على الزبناء (IA)</h3>
+<div class="g2">
+<div>
+<label>اختر سؤال سريع جاهز :</label>
+<select id="ai-preset" onchange="askAi()">
+<option value="prix">💬 زبون قال لي : "الثمن غالي بزاف" — كيفاش نجاوبو بالدارجة؟</option>
+<option value="credit">💳 زبون طلب الكريدي وأنا بغيت نبيع كاش بلا ما نخسرو</option>
+<option value="wa">📲 زبون سول "بشحال؟" في واتساب وما رجعش جاوب</option>
+<option value="stock">🔥 كيفاش نبيع سلعة بقات عندي في المحل ونجيب زبناء جداد؟</option>
+</select>
+</div>
+<div>
+<label>مفتاح Gemini API (اختياري للأسئلة الحرة - مجاني) :</label>
+<input id="ai-key" type="password" placeholder="AIzaSy... (اتركه فارغاً للرد الفوري)">
+</div>
+</div>
+<label>أو اكتب سؤالك الخاص للمستشار الذكي هنا :</label>
+<textarea id="ai-q" rows="2" placeholder="مثال : عطيني فكرة عرض خاص بمناسبة رمضان أو الصيف لمحل افرشة السعادة..."></textarea>
+<button type="button" class="btn" onclick="askAi()">🤖 اسأل المساعد الذكي الآن</button>
+<div id="ai-out" class="out"></div>
+<button type="button" class="lb" style="margin-top:8px" onclick="cpId('ai-out')">📋 نسخ جواب المساعد الذكي</button>
+</div>
+</div>
+
+<!-- 4. ETIQUETTES PRIX -->
 <div id="p-tag" style="display:none">
 <div class="box">
 <h3 style="color:#f59e0b;margin-bottom:10px">🏷️ صانع بطاقات الأسعار للعرض داخل المحل (جاهزة للطباعة)</h3>
@@ -128,7 +153,7 @@ canvas{width:100%;max-width:420px;height:auto;border-radius:12px;border:2px soli
 </div>
 </div>
 
-<!-- 4. SUIVI CREDIT & AVANCES -->
+<!-- 5. SUIVI CREDIT & AVANCES -->
 <div id="p-crd" style="display:none">
 <div class="box">
 <h3 style="color:#f59e0b;margin-bottom:10px">💳 دفتر الكريدي والتسبيق (متابعة ديون الزبناء)</h3>
@@ -144,7 +169,7 @@ canvas{width:100%;max-width:420px;height:auto;border-radius:12px;border:2px soli
 </div>
 </div>
 
-<!-- 5. CALCULATEUR BENEFICE -->
+<!-- 6. CALCULATEUR BENEFICE -->
 <div id="p-cal" style="display:none">
 <div class="box">
 <h3 style="color:#f59e0b;margin-bottom:10px">📊 حاسبة أرباح المحل (بدون توصيل)</h3>
@@ -172,15 +197,16 @@ function setL(x){
   document.getElementById("b-ar").className=x==="ar"?"lb active":"lb";
   document.getElementById("b-fr").className=x==="fr"?"lb active":"lb";
   document.getElementById("t-des").textContent=x==="ar"?"🎨 1. استوديو التصميم والإعلان":"🎨 1. Studio Design & Pub";
-  document.getElementById("t-ag").textContent=x==="ar"?"🚀 2. خطة الأسبوع الآلية (فيسبوك + واتساب)":"🚀 2. Pack Semaine Auto (300 DH)";
-  document.getElementById("t-tag").textContent=x==="ar"?"🏷️ 3. بطاقات الأسعار للمحل":"🏷️ 3. Étiquettes Prix Magasin";
-  document.getElementById("t-crd").textContent=x==="ar"?"💳 4. دفتر الكريدي والتسبيق":"💳 4. Suivi Crédits & Avances";
-  document.getElementById("t-cal").textContent=x==="ar"?"📊 5. حاسبة أرباح المحل":"📊 5. Bénéfice Magasin";
-  draw(); mkWeek(); mkTag(); showCrd(); calc();
+  document.getElementById("t-ag").textContent=x==="ar"?"🚀 2. خطة الأسبوع (فيسبوك + واتساب)":"🚀 2. Plan Semaine (FB + WA)";
+  document.getElementById("t-ai").textContent=x==="ar"?"🤖 3. مساعد المحل الذكي (IA)":"🤖 3. Assistant Vente IA";
+  document.getElementById("t-tag").textContent=x==="ar"?"🏷️ 4. بطاقات الأسعار للمحل":"🏷️ 4. Étiquettes Prix Magasin";
+  document.getElementById("t-crd").textContent=x==="ar"?"💳 5. دفتر الكريدي والتسبيق":"💳 5. Suivi Crédits & Avances";
+  document.getElementById("t-cal").textContent=x==="ar"?"📊 6. حاسبة أرباح المحل":"📊 6. Bénéfice Magasin";
+  draw(); mkWeek(); askAi(); mkTag(); showCrd(); calc();
 }
 
 function go(p){
-  var arr=["des","ag","tag","crd","cal"];
+  var arr=["des","ag","ai","tag","crd","cal"];
   for(var i=0;i<arr.length;i++){
     document.getElementById("p-"+arr[i]).style.display=arr[i]===p?"block":"none";
     document.getElementById("t-"+arr[i]).className=arr[i]===p?"nb active":"nb";
@@ -252,7 +278,6 @@ function draw(){
   var pct=old>px?Math.round((old-px)/old*100):25;
   document.getElementById("mkt-txt").textContent="🛋️ جديد محل « "+shop+" » !\n🔥 تخفيض خاص (-"+pct+"%) على "+nom+" ("+sub+") !\n✅ الثمن في المحل : "+px+" درهم فقط عوض "+old+" درهم!\n📍 العنوان : "+adr+"\n📲 للاستفسار والحجز عبر واتساب : "+wa;
 }
-
 function mkWeek(){
   var shop=document.getElementById("p-shop").value||"افرشة السعادة", adr=document.getElementById("p-adr").value||"أولاد عزوز - الدار البيضاء", wa=document.getElementById("p-wa").value||"06 61 23 45 67";
   var p1=document.getElementById("a-p1").value||"طقم فراش", p2=document.getElementById("a-p2").value||"زربية", p3=document.getElementById("a-p3").value||"مخاد طبية", off=document.getElementById("a-off").value||"";
@@ -264,11 +289,33 @@ function mkWeek(){
     "📍 تحديث Google Maps الأسبوعي :\n\"محل "+shop+" في "+adr+" — أفضل جودة للأفرشة والزرابي وأغطية السرير بأثمنة مناسبة. مفتوح طيلة الأسبوع. للاتصال : "+wa+"\"";
 }
 
-function cpPitch(){
+async function askAi(){
+  var out=document.getElementById("ai-out");
+  var q=document.getElementById("ai-q").value.trim();
+  var pr=document.getElementById("ai-preset").value;
+  var key=document.getElementById("ai-key").value.trim();
   var shop=document.getElementById("p-shop").value||"افرشة السعادة";
-  var msg="السلام عليكم، صممت ليكم هاد 3 الملصقات الإشهارية الاحترافية الخاصة بمحل « "+shop+" » مع برنامج النشر في فيسبوك وستاتيات واتساب وخرائط جوجل. نقدر نتكلف ليكم بتسيير الصفحة وتصميم الإعلانات كل أسبوع بـ 300 درهم في الشهر فقط باش نجيبو ليكم زبناء جداد من المنطقة. شنو بان ليكم؟";
-  if(navigator.clipboard)navigator.clipboard.writeText(msg);
-  alert("✅ تم نسخ رسالة العرض التجاري (300 درهم/شهر) !");
+  var adr=document.getElementById("p-adr").value||"أولاد عزوز - الدار البيضاء";
+
+  if(key && q){
+    out.textContent="⏳ المساعد الذكي يفكر في أفضل جواب لمحلك...";
+    try{
+      var res=await fetch("https://googleapis.com"+encodeURIComponent(key),{
+        method:"POST",headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({contents:[{parts:[{text:"أنت مستشار تجاري خبير في التجارة بالمغرب. صاحب محل '"+shop+"' في '"+adr+"' يسألك: "+q+". أعطه جواباً عملياً بالدارجة المغربية جاهزاً للتطبيق."}]}]})
+      });
+      var d=await res.json(), txt=d.candidates&&d.candidates[0]&&d.candidates[0].content.parts[0].text;
+      if(txt){out.textContent="🤖 جواب المساعد الذكي :\n\n"+txt;return;}
+    }catch(e){}
+  }
+
+  var rep={
+    prix:"💬 الرد الذكي على الزبون اللي قال 'غالي' :\n\"مرحبا بيك في محل "+shop+"! عندك الحق تقلب على الثمن المناسب، ولكن هاد الجودة ديال الثوب والخياطة كتدوم سنين وما كتخسرش في التصبين. حنا دايرين ليك ثمن الجملة مباشرة في المحل بلا وسطاء، وإلى خديتي قطعتين نديرو معاك واجب زوين. دوز شوف الجودة بعينيك في "+adr+"!\"",
+    credit:"💳 الرد الذكي لرفض الكريدي بلباقة والحفاظ على الزبون :\n\"مرحبا بيك على الراس والعين! نظام المحل عندنا هو البيع المباشر بأثمنة الجملة داكشي علاش ما كنقدروش نديرو الكريدي، ولكن نقدر نحجز ليك السلعة بتسبيق بسيط لمدة أسبوع باش ما تطيرش ليك، ولا نعطيك موديل آخر في حدود الميزانية ديالك بنفس الأناقة!\"",
+    wa:"📲 رسالة استرجاع الزبون اللي سول ومشى في واتساب :\n\"السلام عليكم، نتمنى تكون بخير! بخصوص الموديل اللي سولتي عليه في محل "+shop+"، بقات منو قطعة وحدة دابا في المحل. واش نخليوها ليك محجوزة حتى العشية دوز تشوفها؟\"",
+    stock:"🔥 خطة تصفية السلعة وجلب زبناء الحي في 48 ساعة :\n1️⃣ دير عرض 'اشترِ طقم فراش واحصل على 2 مخاد هدية' لمدة 3 أيام فقط.\n2️⃣ صور فيديو قصير بالهاتف وأنت كتورّي الثوب بيديك وحطو في ستاتي واتساب وفيسبوك مع عبارة 'كمية محدودة في "+adr+"'.\n3️⃣ اطبع بطاقة سعر حمراء من التبويب رقم 4 وحطها في واجهة المحل."
+  };
+  out.textContent=q?("🤖 نصيحة المساعد الذكي لمحل "+shop+" :\n\n"+rep[pr]):rep[pr];
 }
 
 function mkTag(){
