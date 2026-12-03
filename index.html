@@ -2,16 +2,16 @@
 <html lang="ar" dir="rtl" id="ht">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>افرشة السعادة — استوديو التصميم ومساعد البيع الذكي</title>
+<title>افرشة السعادة — النظام المتكامل للتصميم وإدارة المحل</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif}
-body{background:#0f172a;color:#f8fafc;padding:12px}
-.app{max-width:1040px;margin:auto;background:#1e293b;border:1px solid #334155;border-radius:16px;padding:18px}
+body{background:#090d16;color:#f8fafc;padding:12px}
+.app{max-width:1080px;margin:auto;background:#1e293b;border:1px solid #334155;border-radius:16px;padding:18px}
 .top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;border-bottom:1px solid #334155;padding-bottom:12px;margin-bottom:14px}
 .lb{background:#334155;color:#fff;border:none;padding:7px 14px;border-radius:8px;font-size:12.5px;font-weight:700;cursor:pointer}
 .lb.active{background:#f59e0b;color:#0f172a}
-.nav{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}
-.nb{background:#0f172a;color:#cbd5e1;border:1px solid #334155;padding:10px 8px;border-radius:9px;font-size:12.5px;font-weight:700;cursor:pointer}
+.nav{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:16px}
+.nb{background:#0f172a;color:#cbd5e1;border:1px solid #334155;padding:10px 6px;border-radius:9px;font-size:12px;font-weight:700;cursor:pointer}
 .nb.active{background:#f59e0b;color:#0f172a;border-color:#f59e0b}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .box{background:#0f172a;border:1px solid #334155;border-radius:12px;padding:14px;margin-bottom:12px}
@@ -22,17 +22,16 @@ input,select,textarea{width:100%;padding:9px;background:#1e293b;color:#fff;borde
 .kpi{background:#1e293b;border:1px solid #475569;padding:10px;border-radius:8px;text-align:center}
 .btn{width:100%;background:linear-gradient(135deg,#f59e0b,#d97706);color:#0f172a;border:none;padding:12px;border-radius:9px;font-size:14px;font-weight:800;cursor:pointer;margin-top:4px}
 .btn2{width:100%;background:#10b981;color:#0f172a;border:none;padding:11px;border-radius:9px;font-size:13.5px;font-weight:800;cursor:pointer;margin-top:10px}
-canvas{width:100%;max-width:420px;height:auto;border-radius:12px;border:2px solid #f59e0b;display:block;margin:auto;background:#000}
+canvas{width:100%;max-width:440px;height:auto;border-radius:14px;box-shadow:0 14px 35px rgba(0,0,0,.6);display:block;margin:auto;background:#000}
 .out{background:#1e293b;border-inline-start:4px solid #f59e0b;border-radius:8px;padding:12px;margin-top:10px;white-space:pre-line;font-size:13px;color:#e2e8f0}
-.tag-card{background:#fff;color:#0f172a;border:3px dashed #f59e0b;border-radius:12px;padding:14px;text-align:center;margin-top:10px}
-@media(max-width:768px){.grid,.g2,.nav{grid-template-columns:1fr}}
-@media print{.nav,.lb,.btn,.btn2,input,select,textarea,label,#p-des,#p-ag,#p-crd,#p-cal,#p-ai{display:none!important}#p-tag{display:block!important}.tag-card{border:3px solid #000}}
+.rec-box{background:#fff;color:#0f172a;border:2px solid #f59e0b;border-radius:12px;padding:18px;margin-top:10px}
+@media(max-width:768px){.grid,.g2,.nav{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
 <div class="app">
 <div class="top">
-<div><h1 id="t-main" style="font-size:21px;color:#f59e0b">🛋️ افرشة السعادة — استوديو التصميم وإدارة المحل</h1><small id="t-sub" style="color:#94a3b8">تصميم إعلانات، خطة الأسبوع، بطاقات الأسعار، دفتر الكريدي ومستشار البيع بالذكاء الاصطناعي</small></div>
+<div><h1 id="t-main" style="font-size:21px;color:#f59e0b">🛋️ افرشة السعادة — النظام المتكامل للتصميم وإدارة المحل</h1><small id="t-sub" style="color:#94a3b8">استوديو الإعلانات الفاخرة، الفواتير، المخزون، واتساب السريع، الكريدي ومستشار البيع</small></div>
 <div style="display:flex;gap:6px">
 <button type="button" class="lb active" id="b-ar" onclick="setL('ar')">🇲🇦 العربية</button>
 <button type="button" class="lb" id="b-fr" onclick="setL('fr')">🇫🇷 Français</button>
@@ -40,14 +39,16 @@ canvas{width:100%;max-width:420px;height:auto;border-radius:12px;border:2px soli
 </div>
 
 <div class="nav">
-<button type="button" class="nb active" id="t-des" onclick="go('des')">🎨 1. استوديو التصميم والإعلان</button>
-<button type="button" class="nb" id="t-ag" onclick="go('ag')">🚀 2. خطة الأسبوع (فيسبوك + واتساب)</button>
-<button type="button" class="nb" id="t-ai" onclick="go('ai')">🤖 3. مساعد المحل الذكي (IA)</button>
-<button type="button" class="nb" id="t-tag" onclick="go('tag')">🏷️ 4. بطاقات الأسعار للمحل</button>
-<button type="button" class="nb" id="t-crd" onclick="go('crd')">💳 5. دفتر الكريدي والتسبيق</button>
-<button type="button" class="nb" id="t-cal" onclick="go('cal')">📊 6. حاسبة أرباح المحل</button>
+<button type="button" class="nb active" id="t-des" onclick="go('des')">🎨 1. استوديو التصميم الفاخر</button>
+<button type="button" class="nb" id="t-rec" onclick="go('rec')">🧾 2. توصيل وفاتورة الزبون</button>
+<button type="button" class="nb" id="t-stk" onclick="go('stk')">📦 3. مراقبة المخزون (Stock)</button>
+<button type="button" class="nb" id="t-wa" onclick="go('wa')">📲 4. الرد السريع واتساب</button>
+<button type="button" class="nb" id="t-ag" onclick="go('ag')">🚀 5. خطة الأسبوع (فيسبوك)</button>
+<button type="button" class="nb" id="t-ai" onclick="go('ai')">🤖 6. مساعد البيع الذكي (IA)</button>
+<button type="button" class="nb" id="t-crd" onclick="go('crd')">💳 7. دفتر الكريدي والتسبيق</button>
+<button type="button" class="nb" id="t-cal" onclick="go('cal')">📊 8. حاسبة أرباح المحل</button>
 </div>
-<!-- 1. STUDIO DESIGN -->
+<!-- 1. STUDIO DESIGN LUXE -->
 <div id="p-des">
 <div class="grid">
 <div class="box">
@@ -57,17 +58,17 @@ canvas{width:100%;max-width:420px;height:auto;border-radius:12px;border:2px soli
 <div class="g2">
 <div><label>اسم المحل :</label><input id="p-shop" value="افرشة السعادة" oninput="draw()"></div>
 <div><label>عنوان المحل :</label><input id="p-adr" value="أولاد عزوز - الدار البيضاء" oninput="draw()"></div>
-<div><label>اسم المنتج :</label><input id="p-nom" value="طقم فراش فاخر" oninput="draw()"></div>
-<div><label>المقاس / التفاصيل :</label><input id="p-sub" value="جودة ممتازة • ثوب قطيفة" oninput="draw()"></div>
+<div><label>اسم المنتج :</label><input id="p-nom" value="طقم فراش تركي ملكي" oninput="draw()"></div>
+<div><label>المقاس / التفاصيل :</label><input id="p-sub" value="5 قطع • قطن 100% عالي الجودة" oninput="draw()"></div>
 <div><label>ثمن العرض (درهم) :</label><input id="p-px" type="number" value="399" oninput="draw()"></div>
 <div><label>الثمن القديم (درهم) :</label><input id="p-old" type="number" value="550" oninput="draw()"></div>
 <div><label>رقم واتساب المحل :</label><input id="p-wa" value="06 61 23 45 67" oninput="draw()"></div>
-<div><label>لون التصميم :</label>
+<div><label>ستايل التصميم الفاخر :</label>
 <select id="p-thm" onchange="draw()">
-<option value="gold">✨ ذهبي وأسود فاخر</option>
-<option value="red">🔥 أحمر تخفيضات</option>
-<option value="emerald">🇲🇦 أخضر ملكي</option>
-<option value="royal">💎 أزرق ملكي</option>
+<option value="gold">👑 ملكي ذهبي وأسود VIP</option>
+<option value="luxe">🤍 أبيض كريمي وذهبي (مودرن)</option>
+<option value="emerald">🇲🇦 أخضر زمردي ملكي</option>
+<option value="red">🔥 أحمر تخفيضات كبرى</option>
 </select>
 </div>
 </div>
@@ -78,13 +79,13 @@ canvas{width:100%;max-width:420px;height:auto;border-radius:12px;border:2px soli
 <option value="st">ستوري / تيك توك / ريلز (9:16)</option>
 </select>
 </div>
-<div><label>شارة العرض :</label><input id="p-bdg" value="مرحبا بكم في المحل" oninput="draw()"></div>
+<div><label>شارة العرض :</label><input id="p-bdg" value="تشكيلة جديدة • كمية محدودة" oninput="draw()"></div>
 </div>
 <button type="button" class="btn" onclick="draw()">🎨 تحديث التصميم والنصوص</button>
 </div>
 
 <div class="box" style="text-align:center">
-<h3 style="color:#f59e0b;margin-bottom:10px">2. ملصق الإعلان الجاهز للتحميل</h3>
+<h3 style="color:#f59e0b;margin-bottom:10px">2. ملصق الإعلان الاحترافي</h3>
 <canvas id="cv" width="1080" height="1080"></canvas>
 <button type="button" class="btn2" onclick="dlPoster()">📥 تحميل الصورة بجودة عالية (.PNG)</button>
 </div>
@@ -96,7 +97,47 @@ canvas{width:100%;max-width:420px;height:auto;border-radius:12px;border:2px soli
 </div>
 </div>
 
-<!-- 2. PACK SEMAINE (SANS BOUTON 300 DH) -->
+<!-- 2. RECU & FACTURE CLIENT -->
+<div id="p-rec" style="display:none">
+<div class="box">
+<h3 style="color:#f59e0b;margin-bottom:10px">🧾 صانع توصيل الأداء وفاتورة الزبون (جاهز للإرسال في واتساب أو الطباعة)</h3>
+<div class="g2">
+<div><label>اسم الزبون :</label><input id="r-nom" value="سلمى بناني" oninput="mkRec()"></div>
+<div><label>هاتف الزبون :</label><input id="r-tel" value="06 62 11 22 33" oninput="mkRec()"></div>
+<div><label>المنتج المقتنى :</label><input id="r-prd" value="طقم فراش تركي ملكي 5 قطع" oninput="mkRec()"></div>
+<div><label>الثمن الإجمالي (DH) :</label><input id="r-tot" type="number" value="450" oninput="mkRec()"></div>
+<div><label>المبلغ المدفوع / التسبيق (DH) :</label><input id="r-pay" type="number" value="450" oninput="mkRec()"></div>
+<div><label>ملاحظة (ضمان / موعد الاستلام) :</label><input id="r-not" value="تم التسليم في المحل بنجاح" oninput="mkRec()"></div>
+</div>
+<div id="rec-view" class="rec-box"></div>
+<div style="display:flex;gap:8px;margin-top:10px">
+<button type="button" class="btn2" style="flex:1;margin:0" onclick="cpRec()">📲 نسخ التوصيل لإرساله في واتساب</button>
+<button type="button" class="btn" style="flex:1;margin:0" onclick="window.print()">🖨️ طباعة التوصيل (PDF)</button>
+</div>
+</div>
+</div>
+
+<!-- 3. INVENTAIRE & ALERTE STOCK -->
+<div id="p-stk" style="display:none">
+<div class="box">
+<h3 style="color:#f59e0b;margin-bottom:10px">📦 مراقبة المخزون وتنبيه نفاد السلعة (Stock)</h3>
+<div class="g2">
+<div><label>اسم السلعة في المحل :</label><input id="s-nom" placeholder="مثال : طقم فراش قطيفة"></div>
+<div><label>الكمية المتوفرة حالياً :</label><input id="s-qty" type="number" value="5"></div>
+</div>
+<button type="button" class="btn" onclick="addStk()">+ إضافة سلعة للمخزون</button>
+<div id="stk-list"></div>
+</div>
+</div>
+
+<!-- 4. REPONDEUR WHATSAPP RAPIDE -->
+<div id="p-wa" style="display:none">
+<div class="box">
+<h3 style="color:#f59e0b;margin-bottom:10px">📲 الرد السريع على رسائل الزبناء في واتساب (بضغطة زر)</h3>
+<div id="wa-list"></div>
+</div>
+</div>
+<!-- 5. PLAN SEMAINE -->
 <div id="p-ag" style="display:none">
 <div class="box">
 <h3 style="color:#f59e0b;margin-bottom:10px">🚀 خطة الأسبوع الكاملة (فيسبوك + ستاتيات واتساب + Google Maps)</h3>
@@ -111,7 +152,7 @@ canvas{width:100%;max-width:420px;height:auto;border-radius:12px;border:2px soli
 </div>
 </div>
 
-<!-- 3. ASSISTANT IA DU COMMERCANT -->
+<!-- 6. ASSISTANT IA -->
 <div id="p-ai" style="display:none">
 <div class="box">
 <h3 style="color:#f59e0b;margin-bottom:10px">🤖 مساعد المحل الذكي — مستشار البيع والرد على الزبناء (IA)</h3>
@@ -131,29 +172,14 @@ canvas{width:100%;max-width:420px;height:auto;border-radius:12px;border:2px soli
 </div>
 </div>
 <label>أو اكتب سؤالك الخاص للمستشار الذكي هنا :</label>
-<textarea id="ai-q" rows="2" placeholder="مثال : عطيني فكرة عرض خاص بمناسبة رمضان أو الصيف لمحل افرشة السعادة..."></textarea>
+<textarea id="ai-q" rows="2" placeholder="مثال : عطيني فكرة عرض خاص لمحل افرشة السعادة..."></textarea>
 <button type="button" class="btn" onclick="askAi()">🤖 اسأل المساعد الذكي الآن</button>
 <div id="ai-out" class="out"></div>
 <button type="button" class="lb" style="margin-top:8px" onclick="cpId('ai-out')">📋 نسخ جواب المساعد الذكي</button>
 </div>
 </div>
 
-<!-- 4. ETIQUETTES PRIX -->
-<div id="p-tag" style="display:none">
-<div class="box">
-<h3 style="color:#f59e0b;margin-bottom:10px">🏷️ صانع بطاقات الأسعار للعرض داخل المحل (جاهزة للطباعة)</h3>
-<div class="g2">
-<div><label>اسم السلعة :</label><input id="tg-nom" value="طقم فراش تركي 5 قطع" oninput="mkTag()"></div>
-<div><label>المقاس / النوع :</label><input id="tg-dim" value="240x260 سم • قطن 100%" oninput="mkTag()"></div>
-<div><label>الثمن القديم (مشطوب) :</label><input id="tg-old" type="number" value="550" oninput="mkTag()"></div>
-<div><label>الثمن النهائي في المحل (DH) :</label><input id="tg-px" type="number" value="399" oninput="mkTag()"></div>
-</div>
-<div id="tag-box" class="tag-card"></div>
-<button type="button" class="btn2" onclick="window.print()">🖨️ طباعة بطاقة السعر الآن (Imprimer)</button>
-</div>
-</div>
-
-<!-- 5. SUIVI CREDIT & AVANCES -->
+<!-- 7. SUIVI CREDIT & AVANCES -->
 <div id="p-crd" style="display:none">
 <div class="box">
 <h3 style="color:#f59e0b;margin-bottom:10px">💳 دفتر الكريدي والتسبيق (متابعة ديون الزبناء)</h3>
@@ -169,7 +195,7 @@ canvas{width:100%;max-width:420px;height:auto;border-radius:12px;border:2px soli
 </div>
 </div>
 
-<!-- 6. CALCULATEUR BENEFICE -->
+<!-- 8. CALCULATEUR BENEFICE -->
 <div id="p-cal" style="display:none">
 <div class="box">
 <h3 style="color:#f59e0b;margin-bottom:10px">📊 حاسبة أرباح المحل (بدون توصيل)</h3>
@@ -184,29 +210,33 @@ canvas{width:100%;max-width:420px;height:auto;border-radius:12px;border:2px soli
 </div>
 </div>
 <script>
-var L="ar", prodImg=null, crds=JSON.parse(localStorage.getItem("saada_crd")||"[]");
+var L="ar", prodImg=null;
+var crds=JSON.parse(localStorage.getItem("saada_crd")||"[]");
+var stks=JSON.parse(localStorage.getItem("saada_stk")||'[{"n":"طقم فراش تركي 5 قطع","q":8},{"n":"زربية صالون عصرية","q":2}]');
 var TH={
-  gold:{bg1:"#090d16",bg2:"#1e1b18",acc:"#f59e0b",txt:"#ffffff",sub:"#fde68a"},
-  red:{bg1:"#1f0505",bg2:"#450a0a",acc:"#ef4444",txt:"#ffffff",sub:"#fecaca"},
-  emerald:{bg1:"#022c22",bg2:"#064e3b",acc:"#10b981",txt:"#ffffff",sub:"#a7f3d0"},
-  royal:{bg1:"#090d16",bg2:"#172554",acc:"#38bdf8",txt:"#ffffff",sub:"#bae6fd"}
+  gold:{bg1:"#060913",bg2:"#1c1917",acc:"#f59e0b",acc2:"#fde68a",card:"rgba(255,255,255,0.06)",txt:"#ffffff",sub:"#fde68a",btnTxt:"#090d16"},
+  luxe:{bg1:"#ffffff",bg2:"#f1f5f9",acc:"#b45309",acc2:"#d97706",card:"#ffffff",txt:"#0f172a",sub:"#92400e",btnTxt:"#ffffff"},
+  emerald:{bg1:"#022c22",bg2:"#064e3b",acc:"#10b981",acc2:"#6ee7b7",card:"rgba(255,255,255,0.07)",txt:"#ffffff",sub:"#a7f3d0",btnTxt:"#022c22"},
+  red:{bg1:"#1a0303",bg2:"#450a0a",acc:"#ef4444",acc2:"#fca5a5",card:"rgba(255,255,255,0.07)",txt:"#ffffff",sub:"#fecaca",btnTxt:"#ffffff"}
 };
 
 function setL(x){
   L=x; document.getElementById("ht").setAttribute("dir",x==="ar"?"rtl":"ltr");
   document.getElementById("b-ar").className=x==="ar"?"lb active":"lb";
   document.getElementById("b-fr").className=x==="fr"?"lb active":"lb";
-  document.getElementById("t-des").textContent=x==="ar"?"🎨 1. استوديو التصميم والإعلان":"🎨 1. Studio Design & Pub";
-  document.getElementById("t-ag").textContent=x==="ar"?"🚀 2. خطة الأسبوع (فيسبوك + واتساب)":"🚀 2. Plan Semaine (FB + WA)";
-  document.getElementById("t-ai").textContent=x==="ar"?"🤖 3. مساعد المحل الذكي (IA)":"🤖 3. Assistant Vente IA";
-  document.getElementById("t-tag").textContent=x==="ar"?"🏷️ 4. بطاقات الأسعار للمحل":"🏷️ 4. Étiquettes Prix Magasin";
-  document.getElementById("t-crd").textContent=x==="ar"?"💳 5. دفتر الكريدي والتسبيق":"💳 5. Suivi Crédits & Avances";
-  document.getElementById("t-cal").textContent=x==="ar"?"📊 6. حاسبة أرباح المحل":"📊 6. Bénéfice Magasin";
-  draw(); mkWeek(); askAi(); mkTag(); showCrd(); calc();
+  document.getElementById("t-des").textContent=x==="ar"?"🎨 1. استوديو التصميم الفاخر":"🎨 1. Studio Design Luxe";
+  document.getElementById("t-rec").textContent=x==="ar"?"🧾 2. توصيل وفاتورة الزبون":"🧾 2. Reçu & Facture Client";
+  document.getElementById("t-stk").textContent=x==="ar"?"📦 3. مراقبة المخزون (Stock)":"📦 3. Inventaire & Stock";
+  document.getElementById("t-wa").textContent=x==="ar"?"📲 4. الرد السريع واتساب":"📲 4. Réponses WhatsApp";
+  document.getElementById("t-ag").textContent=x==="ar"?"🚀 5. خطة الأسبوع (فيسبوك)":"🚀 5. Plan Semaine (FB)";
+  document.getElementById("t-ai").textContent=x==="ar"?"🤖 6. مساعد البيع الذكي (IA)":"🤖 6. Assistant Vente IA";
+  document.getElementById("t-crd").textContent=x==="ar"?"💳 7. دفتر الكريدي والتسبيق":"💳 7. Crédits & Avances";
+  document.getElementById("t-cal").textContent=x==="ar"?"📊 8. حاسبة أرباح المحل":"📊 8. Bénéfice Magasin";
+  draw(); mkRec(); showStk(); mkWa(); mkWeek(); askAi(); showCrd(); calc();
 }
 
 function go(p){
-  var arr=["des","ag","ai","tag","crd","cal"];
+  var arr=["des","rec","stk","wa","ag","ai","crd","cal"];
   for(var i=0;i<arr.length;i++){
     document.getElementById("p-"+arr[i]).style.display=arr[i]===p?"block":"none";
     document.getElementById("t-"+arr[i]).className=arr[i]===p?"nb active":"nb";
@@ -229,27 +259,46 @@ function draw(){
   var th=TH[document.getElementById("p-thm").value]||TH.gold;
   var shop=document.getElementById("p-shop").value||"افرشة السعادة";
   var adr=document.getElementById("p-adr").value||"أولاد عزوز - الدار البيضاء";
-  var nom=document.getElementById("p-nom").value||"طقم فراش فاخر";
+  var nom=document.getElementById("p-nom").value||"طقم فراش تركي ملكي";
   var sub=document.getElementById("p-sub").value||"";
-  var px=document.getElementById("p-px").value||"399";
-  var old=document.getElementById("p-old").value||"550";
+  var px=+document.getElementById("p-px").value||399;
+  var old=+document.getElementById("p-old").value||550;
   var wa=document.getElementById("p-wa").value||"";
+  var bdg=document.getElementById("p-bdg").value||"";
+  var pct=old>px?Math.round((old-px)/old*100):25;
 
   var grd=ctx.createLinearGradient(0,0,W,H);
   grd.addColorStop(0,th.bg1); grd.addColorStop(1,th.bg2);
   ctx.fillStyle=grd; ctx.fillRect(0,0,W,H);
-  ctx.strokeStyle=th.acc; ctx.lineWidth=14; ctx.strokeRect(28,28,W-56,H-56);
 
-  ctx.fillStyle=th.acc;
-  ctx.beginPath(); ctx.roundRect(W/2-310,60,620,66,33); ctx.fill();
-  ctx.fillStyle="#0f172a"; ctx.font="900 34px sans-serif"; ctx.textAlign="center";
-  ctx.fillText("🛋️ "+shop,W/2,105);
+  ctx.fillStyle=th.acc; ctx.globalAlpha=0.14;
+  ctx.beginPath(); ctx.arc(W/2,H*0.42,380,0,Math.PI*2); ctx.fill();
+  ctx.globalAlpha=1;
 
-  var imgY=(fmt==="st")?230:165, imgH=(fmt==="st")?820:470, imgW=760;
-  ctx.fillStyle="rgba(255,255,255,0.06)";
-  ctx.beginPath(); ctx.roundRect((W-imgW)/2,imgY,imgW,imgH,30); ctx.fill();
+  ctx.strokeStyle=th.acc; ctx.lineWidth=10; ctx.strokeRect(26,26,W-52,H-52);
+  ctx.strokeStyle=th.acc2; ctx.lineWidth=2; ctx.strokeRect(42,42,W-84,H-84);
+
+  var bGrd=ctx.createLinearGradient(W/2-280,58,W/2+280,124);
+  bGrd.addColorStop(0,th.acc); bGrd.addColorStop(1,th.acc2);
+  ctx.fillStyle=bGrd;
+  ctx.beginPath(); ctx.roundRect(W/2-280,58,560,66,33); ctx.fill();
+  ctx.fillStyle=th.btnTxt; ctx.font="900 35px sans-serif"; ctx.textAlign="center";
+  ctx.fillText("👑 "+shop,W/2,103);
+
+  ctx.fillStyle=th.sub; ctx.font="bold 26px sans-serif";
+  ctx.fillText("✦ "+bdg+" ✦",W/2,162);
+
+  var imgY=(fmt==="st")?215:190, imgH=(fmt==="st")?820:440, imgW=820;
+  ctx.save();
+  ctx.shadowColor="rgba(0,0,0,0.45)"; ctx.shadowBlur=30; ctx.shadowOffsetY=12;
+  ctx.fillStyle=th.card;
+  ctx.beginPath(); ctx.roundRect((W-imgW)/2,imgY,imgW,imgH,34); ctx.fill();
+  ctx.restore();
+  ctx.strokeStyle=th.acc; ctx.lineWidth=4;
+  ctx.beginPath(); ctx.roundRect((W-imgW)/2,imgY,imgW,imgH,34); ctx.stroke();
+
   if(prodImg){
-    var ratio=Math.min((imgW-40)/prodImg.width,(imgH-40)/prodImg.height);
+    var ratio=Math.min((imgW-48)/prodImg.width,(imgH-48)/prodImg.height);
     var dw=prodImg.width*ratio, dh=prodImg.height*ratio;
     ctx.drawImage(prodImg,(W-dw)/2,imgY+(imgH-dh)/2,dw,dh);
   } else {
@@ -257,70 +306,103 @@ function draw(){
     ctx.fillText("📸 اختر صورة المنتج من هنا",W/2,imgY+imgH/2);
   }
 
-  var txtY=(fmt==="st")?1150:710;
+  ctx.save();
+  ctx.shadowColor="rgba(0,0,0,0.4)"; ctx.shadowBlur=15;
+  ctx.fillStyle="#dc2626";
+  ctx.beginPath(); ctx.arc((W+imgW)/2-30,imgY+30,68,0,Math.PI*2); ctx.fill();
+  ctx.restore();
+  ctx.strokeStyle="#ffffff"; ctx.lineWidth=5; ctx.stroke();
+  ctx.fillStyle="#ffffff"; ctx.font="900 36px sans-serif";
+  ctx.fillText("-"+pct+"%",(W+imgW)/2-30,imgY+43);
+
+  var txtY=(fmt==="st")?1130:700;
   ctx.fillStyle=th.txt; ctx.font="900 58px sans-serif";
   ctx.fillText(nom,W/2,txtY);
-  ctx.fillStyle=th.sub; ctx.font="600 32px sans-serif";
-  ctx.fillText(sub,W/2,txtY+48);
+  ctx.fillStyle=th.sub; ctx.font="600 31px sans-serif";
+  ctx.fillText(sub,W/2,txtY+46);
 
-  var boxY=(fmt==="st")?1280:795;
-  ctx.fillStyle=th.acc;
-  ctx.beginPath(); ctx.roundRect(140,boxY,W-280,120,24); ctx.fill();
-  ctx.fillStyle="#0f172a"; ctx.font="900 64px sans-serif";
-  ctx.fillText(px+" DH",W/2-110,boxY+82);
-  ctx.fillStyle="rgba(15,23,42,0.65)"; ctx.font="bold 38px sans-serif";
-  ctx.fillText(old+" DH",W/2+190,boxY+74);
-  ctx.fillRect(W/2+105,boxY+58,170,5);
+  var boxY=(fmt==="st")?1250:780;
+  ctx.fillStyle=bGrd;
+  ctx.beginPath(); ctx.roundRect(130,boxY,W-260,115,26); ctx.fill();
+  ctx.fillStyle=th.btnTxt; ctx.font="900 66px sans-serif";
+  ctx.fillText(px+" DH",W/2-120,boxY+80);
+  ctx.globalAlpha=0.72; ctx.font="bold 36px sans-serif";
+  ctx.fillText(old+" DH",W/2+190,boxY+70);
+  ctx.fillRect(W/2+105,boxY+55,170,5);
+  ctx.globalAlpha=1;
 
-  ctx.fillStyle=th.txt; ctx.font="bold 30px sans-serif";
-  ctx.fillText("📍 "+adr+"  |  📲 "+wa,W/2,H-65);
+  ctx.fillStyle=th.card;
+  ctx.beginPath(); ctx.roundRect(65,H-118,W-130,64,20); ctx.fill();
+  ctx.strokeStyle=th.acc; ctx.lineWidth=2; ctx.stroke();
+  ctx.fillStyle=th.txt; ctx.font="bold 28px sans-serif";
+  ctx.fillText("📍 "+adr+"   |   📲 "+wa,W/2,H-76);
 
-  var pct=old>px?Math.round((old-px)/old*100):25;
   document.getElementById("mkt-txt").textContent="🛋️ جديد محل « "+shop+" » !\n🔥 تخفيض خاص (-"+pct+"%) على "+nom+" ("+sub+") !\n✅ الثمن في المحل : "+px+" درهم فقط عوض "+old+" درهم!\n📍 العنوان : "+adr+"\n📲 للاستفسار والحجز عبر واتساب : "+wa;
 }
+function mkRec(){
+  var shop=document.getElementById("p-shop").value||"افرشة السعادة", adr=document.getElementById("p-adr").value||"أولاد عزوز - الدار البيضاء", wa=document.getElementById("p-wa").value||"06 61 23 45 67";
+  var nom=document.getElementById("r-nom").value||"", tel=document.getElementById("r-tel").value||"", prd=document.getElementById("r-prd").value||"", tot=+document.getElementById("r-tot").value||0, pay=+document.getElementById("r-pay").value||0, not=document.getElementById("r-not").value||"", rest=tot-pay;
+  var dt=new Date().toLocaleDateString("fr-MA");
+  document.getElementById("rec-view").innerHTML='<div style="display:flex;justify-content:space-between;border-bottom:2px solid #f59e0b;padding-bottom:8px;margin-bottom:10px"><strong>🛋️ '+shop+'</strong><span>التاريخ : '+dt+'</span></div><p><strong>الزبون :</strong> '+nom+' ('+tel+')</p><p><strong>السلعة :</strong> '+prd+'</p><p><strong>الثمن الإجمالي :</strong> '+tot+' DH | <strong>المدفوع :</strong> '+pay+' DH | <strong style="color:'+(rest>0?'#dc2626':'#16a34a')+'">الباقي : '+rest+' DH</strong></p><p style="margin-top:6px;color:#475569"><em>'+not+'</em></p><div style="margin-top:10px;padding-top:8px;border-top:1px dashed #cbd5e1;font-size:12px">📍 '+adr+' • 📲 '+wa+'</div>';
+}
+function cpRec(){
+  var shop=document.getElementById("p-shop").value||"افرشة السعادة", nom=document.getElementById("r-nom").value||"", prd=document.getElementById("r-prd").value||"", tot=+document.getElementById("r-tot").value||0, pay=+document.getElementById("r-pay").value||0, rest=tot-pay;
+  var msg="🧾 *توصيل أداء - محل "+shop+"*\n👤 الزبون : "+nom+"\n🛋️ المنتج : "+prd+"\n💰 المجموع : "+tot+" DH\n✅ المؤدى : "+pay+" DH\n⏳ الباقي : "+rest+" DH\nشكراً لثقتكم بنا!";
+  if(navigator.clipboard)navigator.clipboard.writeText(msg);
+  alert("✅ تم نسخ التوصيل لإرساله للزبون في واتساب !");
+}
+
+function addStk(){
+  var n=document.getElementById("s-nom").value.trim(), q=+document.getElementById("s-qty").value||0; if(!n)return;
+  stks.unshift({n:n,q:q}); localStorage.setItem("saada_stk",JSON.stringify(stks)); document.getElementById("s-nom").value=""; showStk();
+}
+function showStk(){
+  var h="";
+  for(var i=0;i<stks.length;i++){
+    var s=stks[i], low=(s.q<=2);
+    h+='<div class="out" style="display:flex;justify-content:space-between;align-items:center;border-color:'+(low?'#ef4444':'#10b981')+'"><span><strong>'+s.n+'</strong> — الكمية : <strong style="color:'+(low?'#ef4444':'#10b981')+'">'+s.q+' قطع</strong> '+(low?'⚠️ (قرب يسالي!)':'✅')+'</span><div><button type="button" class="lb" onclick="chgStk('+i+',1)">+1</button> <button type="button" class="lb" onclick="chgStk('+i+',-1)">-1</button> <button type="button" class="lb" style="background:#dc2626" onclick="delStk('+i+')">X</button></div></div>';
+  }
+  document.getElementById("stk-list").innerHTML=h;
+}
+function chgStk(i,d){stks[i].q=Math.max(0,stks[i].q+d);localStorage.setItem("saada_stk",JSON.stringify(stks));showStk();}
+function delStk(i){stks.splice(i,1);localStorage.setItem("saada_stk",JSON.stringify(stks));showStk();}
+
+function mkWa(){
+  var shop=document.getElementById("p-shop").value||"افرشة السعادة", adr=document.getElementById("p-adr").value||"أولاد عزوز - الدار البيضاء", wa=document.getElementById("p-wa").value||"06 61 23 45 67", px=document.getElementById("p-px").value||"399";
+  var msgs=[
+    {t:"📍 الرد على : 'فين جا المحل ديالكم؟'",m:"مرحبا بيك في محل "+shop+"! العنوان ديالنا ساهل : "+adr+". مفتوحين طيلة الأسبوع من 10 صباحاً حتى 9 ليلاً. مرحبا بيك في أي وقت!"},
+    {t:"💰 الرد على : 'بشحال الثمن؟'",m:"السلام عليكم! الثمن في محل "+shop+" هو "+px+" درهم فقط (ثمن الجملة مباشرة في المحل). دوز شوف الجودة بعينيك في "+adr+"!"},
+    {t:"🛋️ الرد على : 'واش باقي متوفر؟'",m:"أهلاً وسهلاً! نعم باقين فيه قطع محدودة دابا في محل "+shop+". إلى بغيتي نخليو ليك قطعة محجوزة باسمك حتى اليوم العشية قولها ليا دابا!"}
+  ];
+  var h="";
+  for(var i=0;i<msgs.length;i++) h+='<div class="out"><strong>'+msgs[i].t+'</strong>\n'+msgs[i].m+'<br><button type="button" class="lb" style="margin-top:6px;background:#10b981;color:#0f172a" onclick="cpTxt(\''+msgs[i].m.replace(/'/g,"\\'")+'\')">📋 نسخ الرد</button></div>';
+  document.getElementById("wa-list").innerHTML=h;
+}
+
 function mkWeek(){
   var shop=document.getElementById("p-shop").value||"افرشة السعادة", adr=document.getElementById("p-adr").value||"أولاد عزوز - الدار البيضاء", wa=document.getElementById("p-wa").value||"06 61 23 45 67";
   var p1=document.getElementById("a-p1").value||"طقم فراش", p2=document.getElementById("a-p2").value||"زربية", p3=document.getElementById("a-p3").value||"مخاد طبية", off=document.getElementById("a-off").value||"";
-  document.getElementById("week-out").textContent=
-    "📅 برنامج النشر الأسبوعي الجاهز لمحل « "+shop+" » ("+adr+") :\n\n" +
-    "🔹 الإثنين (منشور فيسبوك + ستاتي واتساب) :\n\"صباح الخير جيراننا في "+adr+"! وصلات تشكيلة جديدة من "+p1+" في محل "+shop+" بأثمنة جد مناسبة. مرحبا بكم أو تواصلو معانا : "+wa+"\"\n\n" +
-    "🔹 الأربعاء (عرض منتصف الأسبوع) :\n\"🔥 "+off+"! اكتشفو "+p2+" بجودة ممتازة في محل "+shop+" ("+adr+"). كمية محدودة!\"\n\n" +
-    "🔹 الجمعة والسبت (الويكاند) :\n\"🛋️ بغيتي تجدد الصالون أو بيت النعاس؟ زورو محل "+shop+" في "+adr+" — "+p3+" بأثمنة الجملة! واتساب : "+wa+"\"\n\n" +
-    "📍 تحديث Google Maps الأسبوعي :\n\"محل "+shop+" في "+adr+" — أفضل جودة للأفرشة والزرابي وأغطية السرير بأثمنة مناسبة. مفتوح طيلة الأسبوع. للاتصال : "+wa+"\"";
+  document.getElementById("week-out").textContent="📅 برنامج النشر الأسبوعي لمحل « "+shop+" » ("+adr+") :\n\n🔹 الإثنين : \"صباح الخير جيراننا في "+adr+"! وصلات تشكيلة جديدة من "+p1+" في محل "+shop+". واتساب : "+wa+"\"\n🔹 الأربعاء : \"🔥 "+off+"! اكتشفو "+p2+" بجودة ممتازة في "+shop+" ("+adr+").\"\n🔹 الجمعة والسبت : \"🛋️ زورو محل "+shop+" في "+adr+" — "+p3+" بأثمنة الجملة!\"\n📍 Google Maps : \"محل "+shop+" في "+adr+" — بيع الأفرشة والزرابي وأغطية السرير. للاتصال : "+wa+"\"";
 }
 
 async function askAi(){
-  var out=document.getElementById("ai-out");
-  var q=document.getElementById("ai-q").value.trim();
-  var pr=document.getElementById("ai-preset").value;
-  var key=document.getElementById("ai-key").value.trim();
-  var shop=document.getElementById("p-shop").value||"افرشة السعادة";
-  var adr=document.getElementById("p-adr").value||"أولاد عزوز - الدار البيضاء";
-
+  var out=document.getElementById("ai-out"), q=document.getElementById("ai-q").value.trim(), pr=document.getElementById("ai-preset").value, key=document.getElementById("ai-key").value.trim();
+  var shop=document.getElementById("p-shop").value||"افرشة السعادة", adr=document.getElementById("p-adr").value||"أولاد عزوز - الدار البيضاء";
   if(key && q){
-    out.textContent="⏳ المساعد الذكي يفكر في أفضل جواب لمحلك...";
+    out.textContent="⏳ المساعد الذكي يفكر...";
     try{
-      var res=await fetch("https://googleapis.com"+encodeURIComponent(key),{
-        method:"POST",headers:{"Content-Type":"application/json"},
-        body:JSON.stringify({contents:[{parts:[{text:"أنت مستشار تجاري خبير في التجارة بالمغرب. صاحب محل '"+shop+"' في '"+adr+"' يسألك: "+q+". أعطه جواباً عملياً بالدارجة المغربية جاهزاً للتطبيق."}]}]})
-      });
+      var res=await fetch("https://googleapis.com"+encodeURIComponent(key),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({contents:[{parts:[{text:"أنت مستشار تجاري بالمغرب. صاحب محل '"+shop+"' في '"+adr+"' يسألك: "+q+". أجبه بالدارجة المغربية."}]}]})});
       var d=await res.json(), txt=d.candidates&&d.candidates[0]&&d.candidates[0].content.parts[0].text;
       if(txt){out.textContent="🤖 جواب المساعد الذكي :\n\n"+txt;return;}
     }catch(e){}
   }
-
   var rep={
-    prix:"💬 الرد الذكي على الزبون اللي قال 'غالي' :\n\"مرحبا بيك في محل "+shop+"! عندك الحق تقلب على الثمن المناسب، ولكن هاد الجودة ديال الثوب والخياطة كتدوم سنين وما كتخسرش في التصبين. حنا دايرين ليك ثمن الجملة مباشرة في المحل بلا وسطاء، وإلى خديتي قطعتين نديرو معاك واجب زوين. دوز شوف الجودة بعينيك في "+adr+"!\"",
-    credit:"💳 الرد الذكي لرفض الكريدي بلباقة والحفاظ على الزبون :\n\"مرحبا بيك على الراس والعين! نظام المحل عندنا هو البيع المباشر بأثمنة الجملة داكشي علاش ما كنقدروش نديرو الكريدي، ولكن نقدر نحجز ليك السلعة بتسبيق بسيط لمدة أسبوع باش ما تطيرش ليك، ولا نعطيك موديل آخر في حدود الميزانية ديالك بنفس الأناقة!\"",
-    wa:"📲 رسالة استرجاع الزبون اللي سول ومشى في واتساب :\n\"السلام عليكم، نتمنى تكون بخير! بخصوص الموديل اللي سولتي عليه في محل "+shop+"، بقات منو قطعة وحدة دابا في المحل. واش نخليوها ليك محجوزة حتى العشية دوز تشوفها؟\"",
-    stock:"🔥 خطة تصفية السلعة وجلب زبناء الحي في 48 ساعة :\n1️⃣ دير عرض 'اشترِ طقم فراش واحصل على 2 مخاد هدية' لمدة 3 أيام فقط.\n2️⃣ صور فيديو قصير بالهاتف وأنت كتورّي الثوب بيديك وحطو في ستاتي واتساب وفيسبوك مع عبارة 'كمية محدودة في "+adr+"'.\n3️⃣ اطبع بطاقة سعر حمراء من التبويب رقم 4 وحطها في واجهة المحل."
+    prix:"💬 الرد الذكي على 'غالي' :\n\"مرحبا بيك في محل "+shop+"! هاد الجودة ديال الثوب والخياطة كتدوم سنين وما كتخسرش في التصبين. حنا دايرين ليك ثمن الجملة مباشرة في المحل بلا وسطاء، دوز شوف الجودة بعينيك في "+adr+"!\"",
+    credit:"💳 الرد لرفض الكريدي بلباقة :\n\"مرحبا بيك على الراس والعين! نظام المحل هو البيع المباشر بأثمنة الجملة داكشي علاش ما كنديروش الكريدي، ولكن نقدر نحجز ليك السلعة بتسبيق بسيط لمدة أسبوع!\"",
+    wa:"📲 استرجاع زبون واتساب :\n\"السلام عليكم! بخصوص الموديل اللي سولتي عليه في محل "+shop+"، بقات منو قطعة وحدة دابا في المحل. واش نخليوها ليك محجوزة حتى العشية؟\"",
+    stock:"🔥 خطة تصفية السلعة في 48 ساعة :\n1️⃣ دير عرض 'اشترِ طقم فراش واحصل على 2 مخاد هدية'.\n2️⃣ صور فيديو قصير بالهاتف وحطو في ستاتي واتساب وفيسبوك مع العنوان ("+adr+")."
   };
-  out.textContent=q?("🤖 نصيحة المساعد الذكي لمحل "+shop+" :\n\n"+rep[pr]):rep[pr];
-}
-
-function mkTag(){
-  var shop=document.getElementById("p-shop").value||"افرشة السعادة", n=document.getElementById("tg-nom").value||"منتج", d=document.getElementById("tg-dim").value||"", o=document.getElementById("tg-old").value||"550", p=document.getElementById("tg-px").value||"399", wa=document.getElementById("p-wa").value||"";
-  document.getElementById("tag-box").innerHTML='<div style="font-weight:900;font-size:18px;color:#b45309">🛋️ '+shop+'</div><h2 style="font-size:26px;margin:8px 0">'+n+'</h2><p style="color:#475569;font-size:15px">'+d+'</p><div dir="ltr" style="margin:12px 0"><span style="text-decoration:line-through;color:#dc2626;font-size:20px;margin-right:12px">'+o+' DH</span><span style="background:#f59e0b;padding:6px 18px;border-radius:10px;font-size:32px;font-weight:900">'+p+' DH</span></div><small>📲 واتساب المحل : '+wa+'</small>';
+  out.textContent=rep[pr];
 }
 
 function addCrd(){
@@ -328,33 +410,23 @@ function addCrd(){
   crds.unshift({n:n,t:document.getElementById("cr-tel").value||"0600000000",tot:+document.getElementById("cr-tot").value||0,adv:+document.getElementById("cr-adv").value||0});
   localStorage.setItem("saada_crd",JSON.stringify(crds)); document.getElementById("cr-nom").value=""; showCrd();
 }
-
 function showCrd(){
   var restAll=0; for(var i=0;i<crds.length;i++)restAll+=(crds[i].tot-crds[i].adv);
-  document.getElementById("crd-kpis").innerHTML='<div class="kpi"><small>عدد الزبناء</small><br><strong>'+crds.length+'</strong></div><div class="kpi"><small>مجموع الباقي (الكريدي)</small><br><strong style="color:#f59e0b">'+restAll+' DH</strong></div><div class="kpi"><small>المحل</small><br><strong>افرشة السعادة</strong></div>';
+  document.getElementById("crd-kpis").innerHTML='<div class="kpi"><small>عدد الزبناء</small><br><strong>'+crds.length+'</strong></div><div class="kpi"><small>مجموع الباقي</small><br><strong style="color:#f59e0b">'+restAll+' DH</strong></div><div class="kpi"><small>المحل</small><br><strong>افرشة السعادة</strong></div>';
   var h="";
-  for(var j=0;j<crds.length;j++){
-    var c=crds[j], r=c.tot-c.adv;
-    h+='<div class="out" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px"><span><strong>'+c.n+'</strong> ('+c.t+') — المجموع: '+c.tot+' DH | التسبيق: '+c.adv+' DH | <strong style="color:#f59e0b">الباقي: '+r+' DH</strong></span><div><button type="button" class="lb" style="background:#10b981;color:#0f172a" onclick="waCrd('+j+')">💬 تذكير واتساب</button> <button type="button" class="lb" style="background:#dc2626" onclick="delCrd('+j+')">خالص ✓</button></div></div>';
-  }
+  for(var j=0;j<crds.length;j++){var c=crds[j],r=c.tot-c.adv;h+='<div class="out" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap"><span><strong>'+c.n+'</strong> ('+c.t+') — الباقي: <strong style="color:#f59e0b">'+r+' DH</strong></span><div><button type="button" class="lb" style="background:#10b981;color:#0f172a" onclick="waCrd('+j+')">💬 تذكير</button> <button type="button" class="lb" style="background:#dc2626" onclick="delCrd('+j+')">خالص ✓</button></div></div>';}
   document.getElementById("crd-list").innerHTML=h;
 }
-
-function waCrd(i){
-  var c=crds[i], r=c.tot-c.adv;
-  var msg="السلام عليكم "+c.n+"، نتمنى تكونو بخير. تذكير ودي من محل افرشة السعادة بخصوص المبلغ المتبقي ("+r+" درهم). مرحبا بكم في أي وقت!";
-  if(navigator.clipboard)navigator.clipboard.writeText(msg);
-  alert("✅ تم نسخ رسالة التذكير للزبون "+c.n+" !");
-}
+function waCrd(i){var c=crds[i],r=c.tot-c.adv;cpTxt("السلام عليكم "+c.n+"، تذكير ودي من محل افرشة السعادة بخصوص المبلغ المتبقي ("+r+" درهم). مرحبا بكم!");}
 function delCrd(i){crds.splice(i,1);localStorage.setItem("saada_crd",JSON.stringify(crds));showCrd();}
 
 function calc(){
   var pv=+document.getElementById("k-pv").value||0,pa=+document.getElementById("k-pa").value||0,pb=+document.getElementById("k-pb").value||0,qt=+document.getElementById("k-qt").value||1,net=pv-pa-pb;
-  document.getElementById("calc-out").innerHTML='<strong>💰 الربح الصافي في القطعة الواحدة : '+net+' درهم</strong>\n• الربح اليومي ('+qt+' قطع) : <strong>'+(net*qt)+' درهم / يوم</strong>\n• الربح الشهري (30 يوم) : <strong>'+(net*qt*30)+' درهم / شهر</strong>';
+  document.getElementById("calc-out").innerHTML='<strong>💰 الربح الصافي للقطعة : '+net+' درهم</strong> | اليومي ('+qt+' قطع) : <strong>'+(net*qt)+' DH</strong> | الشهري : <strong>'+(net*qt*30)+' DH</strong>';
 }
-
 function dlPoster(){var a=document.createElement("a");a.download="affiche_africhat_saada.png";a.href=document.getElementById("cv").toDataURL("image/png");a.click();}
-function cpId(id){var t=document.getElementById(id).textContent;if(navigator.clipboard)navigator.clipboard.writeText(t);alert("✅ تم النسخ !");}
+function cpId(id){cpTxt(document.getElementById(id).textContent);}
+function cpTxt(t){if(navigator.clipboard)navigator.clipboard.writeText(t);alert("✅ تم النسخ !");}
 setL("ar");
 </script>
 </body>
