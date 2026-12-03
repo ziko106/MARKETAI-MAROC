@@ -1,112 +1,153 @@
 <!DOCTYPE html>
-<html lang="fr" id="htmlTag">
+<html lang="fr" id="ht">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MarketAI 3.0 — Marketing IA, Photo & Suivi COD</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MarketAI Pro — Photo, Marketing & Suivi COD</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif}
+body{background:#f1f5f9;color:#0f172a;padding:10px}
+.app{max-width:900px;margin:auto;background:#fff;border-radius:14px;padding:16px;box-shadow:0 4px 16px rgba(0,0,0,.06)}
+.top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;border-bottom:2px solid #e2e8f0;padding-bottom:10px;margin-bottom:12px}
+.nav{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:14px}
+.nb{background:#0f172a;color:#fff;border:none;padding:9px 6px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer}
+.nb.active{background:#7c5cff}
+.lb{background:#e2e8f0;color:#0f172a;border:none;padding:6px 12px;border-radius:7px;font-size:12px;font-weight:700;cursor:pointer}
+.lb.active{background:#7c5cff;color:#fff}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.kpi{background:#f8fafc;border:1px solid #cbd5e1;padding:8px;border-radius:8px;text-align:center}
+label{display:block;font-size:11.5px;font-weight:700;margin-bottom:3px;color:#334155}
+input,select,textarea{width:100%;padding:8px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px;margin-bottom:8px}
+.btn{width:100%;background:#4f46e5;color:#fff;border:none;padding:11px;border-radius:9px;font-size:13.5px;font-weight:700;cursor:pointer}
+.out{background:#f8fafc;border:1px solid #e2e8f0;border-inline-start:4px solid #7c5cff;border-radius:8px;padding:12px;margin-top:10px;white-space:pre-line;font-size:13px}
+.mini{background:#0f172a;color:#fff;border:none;padding:5px 10px;border-radius:6px;font-size:11px;cursor:pointer;margin-top:6px}
+@media(max-width:650px){.nav,.g2,.kpis{grid-template-columns:1fr 1fr}}
+</style>
 </head>
 <body>
-  <div class="app">
-    <aside class="side">
-      <div>
-        <div class="brand">
-          <span class="logo">✦</span>
-          <div>
-            <h3>MarketAI 3.0</h3>
-            <small id="sub-brand" style="color:#94a3b8">Marketing, Photo &amp; COD</small>
-          </div>
-        </div>
-        <button type="button" class="nb active" id="n-all" data-t="all" onclick="setTab(this)">⌂ Campagne Complète</button>
-        <button type="button" class="nb" id="n-cam" data-t="cam" onclick="setTab(this)">📸 Photo ➔ Marketing IA</button>
-        <button type="button" class="nb" id="n-crm" data-t="crm" onclick="setTab(this)">📦 Suivi Commandes (CRM)</button>
-        <button type="button" class="nb" id="n-strat" data-t="strat" onclick="setTab(this)">✦ Stratégie Marketing</button>
-        <button type="button" class="nb" id="n-ads" data-t="ads" onclick="setTab(this)">▣ Publicités &amp; WhatsApp</button>
-        <button type="button" class="nb" id="n-vid" data-t="vid" onclick="setTab(this)">▷ Scripts Reels &amp; TikTok</button>
-        <button type="button" class="nb" id="n-plan" data-t="plan" onclick="setTab(this)">◉ Plan Contenu 30 Jours</button>
-        <button type="button" class="nb" id="n-calc" data-t="calc" onclick="setTab(this)">▤ Calculateur Marge COD</button>
-      </div>
-      <small style="color:#94a3b8;border-top:1px solid #1e293b;padding-top:10px">المغرب • Français &amp; العربية</small>
-    </aside>
+<div class="app">
+<div class="top">
+<div><h1 id="t-main" style="font-size:18px;color:#4f46e5">✦ MarketAI Pro — Photo, Marketing &amp; COD</h1></div>
+<div style="display:flex;gap:5px">
+<button type="button" class="lb active" id="b-fr" onclick="setL('fr')">🇫🇷 Français</button>
+<button type="button" class="lb" id="b-ar" onclick="setL('ar')">🇲🇦 العربية</button>
+<button type="button" class="mini" style="margin:0" onclick="window.print()">📥 PDF</button>
+</div>
+</div>
+<div class="nav">
+<button type="button" class="nb active" id="t-cam" onclick="go('cam')">📸 Photo ➔ Marketing IA</button>
+<button type="button" class="nb" id="t-mkt" onclick="go('mkt')">✦ Campagne Complète</button>
+<button type="button" class="nb" id="t-crm" onclick="go('crm')">📦 Suivi Commandes</button>
+<button type="button" class="nb" id="t-cal" onclick="go('cal')">📊 Marge Nette COD</button>
+</div>
 
-    <main class="main">
-      <div class="top">
-        <div>
-          <h1 id="main-title" style="font-size:20px">Tableau de Bord Marketing &amp; E-Commerce</h1>
-          <small id="main-sub" style="color:#64748b">Générez vos campagnes par photo ou texte et suivez vos livraisons COD.</small>
-        </div>
-        <div style="display:flex;gap:6px;align-items:center">
-          <button type="button" class="lbtn active" id="btn-fr" onclick="setLang('fr')">🇫🇷 Français</button>
-          <button type="button" class="lbtn" id="btn-ar" onclick="setLang('ar')">🇲🇦 العربية</button>
-          <button type="button" class="mini" style="margin:0" onclick="window.print()">📥 PDF</button>
-        </div>
-      </div>
+<div id="p-cam">
+<div class="g2">
+<div><label id="l-ph">1. Photo du produit (Caméra / Galerie) :</label><input type="file" accept="image/*" capture="environment" onchange="loadImg(event)"><img id="img-p" style="display:none;max-width:100%;max-height:170px;border-radius:8px;border:2px solid #7c5cff;margin-bottom:8px"></div>
+<div><label id="l-pn">2. Nom du produit :</label><input id="c-prod" placeholder="Ex : Tapis Salon / Chaussures"><label id="l-pp">3. Prix (DH) :</label><input id="c-px" type="number" value="399"><label id="l-pk">Clé API Gemini (Optionnel - Gratuit) :</label><input id="c-key" type="password" placeholder="AIzaSy... (ou laissez vide)"></div>
+</div>
+<button type="button" class="btn" id="b-cam" onclick="photoAi()">📸 Analyser la Photo &amp; Créer le Marketing</button>
+<div id="out-cam"></div>
+</div>
 
-      <!-- ONGLET PHOTO -> MARKETING IA -->
-      <div class="card" id="box-cam" style="display:none">
-        <h3 id="cam-title" style="margin-bottom:10px">📸 Scanner un Produit par Photo (Caméra / Galerie)</h3>
-        <div class="g2">
-          <div>
-            <label id="l-camfile">1. Prendre une photo ou choisir une image :</label>
-            <input type="file" id="cam-input" accept="image/*" capture="environment" onchange="previewCam(event)">
-            <img id="cam-preview" style="display:none;max-width:100%;max-height:190px;border-radius:10px;border:2px solid #7c5cff;margin-bottom:10px">
-          </div>
-          <div>
-            <label id="l-camname">2. Nom rapide du produit :</label>
-            <input id="cam-name" placeholder="Ex : Tapis Salon / Chaussures / Parfum">
-            <label id="l-camprice">3. Prix de vente (DH) :</label>
-            <input id="cam-price" type="number" value="399">
-            <label id="l-camkey">Clé API Gemini (Optionnel - Gratuit sur ://google.com) :</label>
-            <input id="cam-key" type="password" placeholder="AIzaSy... (Laissez vide pour mode auto)">
-          </div>
-        </div>
-        <button type="button" class="btn" id="btn-camgen" onclick="runPhotoAi()">📸 Analyser la Photo &amp; Créer Tout le Marketing</button>
-        <div id="cam-out" style="margin-top:14px"></div>
-      </div>
+<div id="p-mkt" style="display:none">
+<div class="g2">
+<div><label>Produit :</label><input id="m-n" value="Tapis Berbere Luxe" oninput="mkt()"></div>
+<div><label>Prix Vente (DH) :</label><input id="m-p" type="number" value="499" oninput="mkt()"></div>
+<div><label>Dimensions / Détails :</label><input id="m-d" value="200 x 300 cm - Antiderapant" oninput="mkt()"></div>
+<div><label>Langue Annonce :</label><select id="m-l" onchange="mkt()"><option value="darija">Darija (الدارجة)</option><option value="fr">Français</option></select></div>
+</div>
+<button type="button" class="btn" onclick="mkt()">✦ Générer Pub, Script Vidéo &amp; WhatsApp</button>
+<div id="out-mkt"></div>
+</div>
 
-      <!-- ONGLET SUIVI COMMANDES CRM -->
-      <div class="card" id="box-crm" style="display:none">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
-          <h3 id="crm-title">📦 Suivi des Commandes &amp; Livraisons</h3>
-          <button type="button" class="mini" id="btn-csv" style="background:#006233;margin:0" onclick="expCsv()">📊 Exporter Excel (CSV)</button>
-        </div>
-        <div class="kpis" id="kpis"></div>
-        <div class="g2">
-          <div><label id="l-cnom">Nom du Client :</label><input id="c-nom" placeholder="Salma Bennani"></div>
-          <div><label id="l-ctel">Téléphone / WhatsApp :</label><input id="c-tel" placeholder="0661234567"></div>
-          <div><label id="l-cvil">Ville :</label><select id="c-vil"><option>Casablanca</option><option>Rabat</option><option>Marrakech</option><option>Tanger</option><option>Agadir</option><option>Fès</option></select></div>
-          <div><label id="l-cprd">Produit :</label><input id="c-prd" value="Tapis Berbère Moderne Luxe"></div>
-          <div><label id="l-cpx">Prix TTC (DH) :</label><input id="c-px" type="number" value="499"></div>
-          <div><label id="l-cst">Statut :</label><select id="c-st"><option value="liv">🚚 Livré</option><option value="conf">✅ Confirmé</option><option value="att">⏳ À confirmer</option><option value="ret">❌ Retour</option></select></div>
-        </div>
-        <button type="button" class="btn" id="btn-add" style="background:#006233" onclick="addOrd()">+ Ajouter la commande au suivi</button>
-        <div id="ord-list" style="margin-top:14px"></div>
-      </div>
+<div id="p-crm" style="display:none">
+<div class="kpis" id="kpis"></div>
+<div class="g2">
+<div><label>Client :</label><input id="o-n" placeholder="Salma Bennani"></div>
+<div><label>Téléphone :</label><input id="o-t" placeholder="0661234567"></div>
+<div><label>Ville :</label><select id="o-v"><option>Casablanca</option><option>Rabat</option><option>Marrakech</option><option>Tanger</option><option>Agadir</option></select></div>
+<div><label>Prix (DH) :</label><input id="o-p" type="number" value="499"></div>
+</div>
+<button type="button" class="btn" style="background:#006233" onclick="addO()">+ Ajouter Commande COD</button>
+<div id="out-crm"></div>
+</div>
 
-      <!-- FORMULAIRE MARKETING TEXTE -->
-      <div class="card" id="box-form">
-        <h3 id="form-title" style="margin-bottom:12px">1. Détails du Produit &amp; de l'Offre</h3>
-        <div class="g2">
-          <div><label id="l-pnom">Nom du produit :</label><input id="p-nom" value="Tapis Berbère Moderne Luxe" oninput="run()"></div>
-          <div><label id="l-ppx">Prix de vente (DH) :</label><input id="p-px" type="number" value="499" oninput="run()"></div>
-          <div><label id="l-pdim">Dimensions / Détails :</label><input id="p-dim" value="200 x 300 cm - Antidérapant" oninput="run()"></div>
-          <div><label id="l-pmkt">Marché Cible :</label><select id="p-mkt" onchange="run()"><option>Tout le Maroc (58 villes)</option><option>Casablanca &amp; Dar Bouazza</option><option>Marrakech</option><option>Rabat &amp; Témara</option><option>Tanger &amp; Nord</option><option>Agadir &amp; Sud</option></select></div>
-          <div><label id="l-pplt">Plateforme :</label><select id="p-plt" onchange="run()"><option>Instagram + Facebook</option><option>TikTok</option><option>WhatsApp Business</option></select></div>
-          <div><label id="l-plng">Langue de l'Annonce :</label><select id="p-lng" onchange="run()"><option value="fr">Français</option><option value="darija">Darija (الدارجة المغربية)</option><option value="ar">Arabe Standard (العربية)</option></select></div>
-          <div><label id="l-pcost">Coût d'achat produit (DH) :</label><input id="p-cost" type="number" value="210" oninput="run()"></div>
-          <div><label id="l-pcpa">Coût pub / commande CPA (DH) :</label><input id="p-cpa" type="number" value="65" oninput="run()"></div>
-        </div>
-        <label id="l-pdesc">Avantages clés :</label>
-        <textarea id="p-desc" rows="2" oninput="run()">Tissu velours doux haute densité, ne glisse pas, lavable en machine, livraison gratuite avec paiement à la livraison.</textarea>
-        <button type="button" class="btn" id="btn-gen" onclick="run()">✦ Générer le Plan Marketing &amp; Vente Complet</button>
-      </div>
-
-      <div class="card" id="box-res">
-        <h3 id="res-title" style="margin-bottom:10px">Résultats &amp; Scripts Générés</h3>
-        <div id="out"></div>
-      </div>
-    </main>
-  </div>
-  <script src="script.js"></script>
+<div id="p-cal" style="display:none">
+<div class="g2">
+<div><label>Prix Vente (DH) :</label><input id="k-pv" type="number" value="499" oninput="cal()"></div>
+<div><label>Coût Achat (DH) :</label><input id="k-pa" type="number" value="210" oninput="cal()"></div>
+<div><label>Coût Pub / Vente (DH) :</label><input id="k-pb" type="number" value="65" oninput="cal()"></div>
+<div><label>Livraison COD (DH) :</label><input id="k-lv" type="number" value="35" oninput="cal()"></div>
+</div>
+<div id="out-cal"></div>
+</div>
+</div>
+<script>
+var L="fr", b64="", mime="image/jpeg", ords=JSON.parse(localStorage.getItem("mk_s")||"[]");
+function setL(x){
+  L=x; document.getElementById("ht").setAttribute("dir",x==="ar"?"rtl":"ltr");
+  document.getElementById("b-fr").className=x==="fr"?"lb active":"lb";
+  document.getElementById("b-ar").className=x==="ar"?"lb active":"lb";
+  document.getElementById("t-cam").textContent=x==="ar"?"📸 صورة المنتج ➔ تسويق":"📸 Photo ➔ Marketing IA";
+  document.getElementById("t-mkt").textContent=x==="ar"?"✦ الحملة التسويقية":"✦ Campagne Complète";
+  document.getElementById("t-crm").textContent=x==="ar"?"📦 متابعة الطلبات":"📦 Suivi Commandes";
+  document.getElementById("t-cal").textContent=x==="ar"?"📊 حاسبة الربح":"📊 Marge Nette COD";
+  document.getElementById("b-cam").textContent=x==="ar"?"📸 تحليل الصورة وإنشاء التسويق":"📸 Analyser la Photo & Créer le Marketing";
+  mkt(); showO(); cal();
+}
+function go(p){
+  var arr=["cam","mkt","crm","cal"];
+  for(var i=0;i<arr.length;i++){
+    document.getElementById("p-"+arr[i]).style.display=arr[i]===p?"block":"none";
+    document.getElementById("t-"+arr[i]).className=arr[i]===p?"nb active":"nb";
+  }
+}
+function loadImg(e){
+  var f=e.target.files[0]; if(!f)return; mime=f.type||"image/jpeg";
+  var r=new FileReader(); r.onload=function(ev){var im=document.getElementById("img-p");im.src=ev.target.result;im.style.display="block";b64=ev.target.result.split(",")[1];}; r.readAsDataURL(f);
+}
+async function photoAi(){
+  var out=document.getElementById("out-cam"), n=document.getElementById("c-prod").value||"Produit", px=+document.getElementById("c-px").value||399, k=document.getElementById("c-key").value.trim();
+  if(!b64){out.innerHTML='<div class="out" style="border-color:#dc2626">'+(L==="ar"?"اختر صورة أولاً !":"Choisissez ou prenez une photo d'abord !")+'</div>';return;}
+  out.innerHTML='<div class="out">⏳ ...</div>';
+  if(k){
+    try{
+      var pr=L==="ar"?"حلل صورة المنتج ("+n+" - "+px+" DH) واكتب بالعربية والدارجة: 1) وصف المنتج 2) إعلان فيسبوك 3) سيناريو فيديو 15 ثانية 4) رسالة واتساب.":"Analyse la photo ("+n+" - "+px+" DH) et redige : 1) Description 2) Pub Facebook/Instagram (Francais + Darija) 3) Script video 15s 4) Message WhatsApp.";
+      var res=await fetch("https://googleapis.com"+encodeURIComponent(k),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({contents:[{parts:[{text:pr},{inline_data:{mime_type:mime,data:b64}}]}]})});
+      var d=await res.json(), txt=d.candidates&&d.candidates[0]&&d.candidates[0].content.parts[0].text;
+      if(txt){out.innerHTML='<div class="out">'+txt+'<br><button type="button" class="mini" onclick="cp(this.parentNode.innerText)">📋 Copier</button></div>';return;}
+    }catch(e){}
+  }
+  var old=Math.round(px*1.35);
+  var resTxt=L==="ar"?"📢 إعلان جاهز ("+n+") :\n🔥 اكتشف "+n+" بنفس الجودة اللي في الصورة! الثمن "+px+" DH عوض "+old+" DH + التوصيل فابور والخلاص عند الاستلام (COD).\n\n🎬 فيديو 15s : صور المنتج من نفس الزاوية وقرب الكاميرا للجودة.":"📢 Pub prete ("+n+") :\n✨ Decouvrez "+n+" (identique a la photo) ! Offre : "+px+" DH au lieu de "+old+" DH + Livraison Gratuite & COD.\n\n🎬 Video 15s : Filmez le produit sous le meme angle que la photo, zoom qualite puis prix.";
+  out.innerHTML='<div class="out">'+resTxt+'<br><button type="button" class="mini" onclick="cp(this.parentNode.innerText)">📋 Copier</button></div>';
+}
+function mkt(){
+  var n=document.getElementById("m-n").value||"Produit", px=+document.getElementById("m-p").value||499, d=document.getElementById("m-d").value||"", l=document.getElementById("m-l").value, old=Math.round(px*1.35);
+  var ad=l==="darija"?"🔥 واش باغي تزيد لمسة فخمة لدارك؟ "+n+" ("+d+") بـ "+px+" DH فقط عوض "+old+" DH + التوصيل فابور والخلاص عند الاستلام (COD) !":"✨ Sublimez votre interieur avec "+n+" ("+d+") a "+px+" DH au lieu de "+old+" DH + Livraison Gratuite & COD !";
+  var wa="💬 WhatsApp : السلام عليكم، توصلنا بطلبكم ("+n+" - "+px+" DH). واش نأكدو الإرسال؟";
+  var vid="🎬 Script 15s : 0-3s Hook visuel | 3-10s Zoom qualite ("+d+") | 10-15s Prix "+px+" DH + Livraison Gratuite.";
+  document.getElementById("out-mkt").innerHTML='<div class="out">'+ad+'\n\n'+wa+'\n\n'+vid+'<br><button type="button" class="mini" onclick="cp(this.parentNode.innerText)">📋 Copier</button></div>';
+}
+function addO(){
+  var n=document.getElementById("o-n").value.trim(); if(!n)return;
+  ords.unshift({n:n,t:document.getElementById("o-t").value||"0600000000",v:document.getElementById("o-v").value,p:+document.getElementById("o-p").value||0,s:"liv"});
+  localStorage.setItem("mk_s",JSON.stringify(ords)); document.getElementById("o-n").value=""; showO();
+}
+function showO(){
+  var tot=ords.length,liv=0,ca=0; for(var i=0;i<ords.length;i++)if(ords[i].s==="liv"){liv++;ca+=ords[i].p;}
+  document.getElementById("kpis").innerHTML='<div class="kpi"><small>Commandes</small><br><strong>'+tot+'</strong></div><div class="kpi"><small>Livrees</small><br><strong style="color:#006233">'+liv+'</strong></div><div class="kpi"><small>Encaisse</small><br><strong>'+ca+' DH</strong></div><div class="kpi"><small>Taux</small><br><strong>'+(tot?Math.round(liv/tot*100):0)+'%</strong></div>';
+  var h=""; for(var j=0;j<ords.length;j++){var o=ords[j];h+='<div class="out" style="display:flex;justify-content:space-between;align-items:center"><span><strong>'+o.n+'</strong> ('+o.v+' • '+o.t+') — '+o.p+' DH</span><button type="button" class="mini" style="background:#dc2626;margin:0" onclick="delO('+j+')">X</button></div>';}
+  document.getElementById("out-crm").innerHTML=h;
+}
+function delO(i){ords.splice(i,1);localStorage.setItem("mk_s",JSON.stringify(ords));showO();}
+function cal(){
+  var pv=+document.getElementById("k-pv").value||0,pa=+document.getElementById("k-pa").value||0,pb=+document.getElementById("k-pb").value||0,lv=+document.getElementById("k-lv").value||0,net=pv-pa-pb-lv;
+  document.getElementById("out-cal").innerHTML='<div class="out"><strong>💰 Bénéfice Net / Commande : '+net+' DH</strong> (10 ventes/jour = <strong>'+(net*10)+' DH/jour</strong>)</div>';
+}
+function cp(t){if(navigator.clipboard)navigator.clipboard.writeText(t);alert("✅ Copie !");}
+setL("fr");
+</script>
 </body>
 </html>
