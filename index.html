@@ -5,27 +5,27 @@
 <title>افرشة السعادة — النظام المتكامل للتصميم وإدارة المحل</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif}
-body{background:#090d16;color:#f8fafc;padding:12px}
-.app{max-width:1080px;margin:auto;background:#1e293b;border:1px solid #334155;border-radius:16px;padding:18px}
+body{background:#090d16;color:#f8fafc;padding:10px}
+.app{max-width:1080px;margin:auto;background:#1e293b;border:1px solid #334155;border-radius:16px;padding:16px}
 .top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;border-bottom:1px solid #334155;padding-bottom:12px;margin-bottom:14px}
-.lb{background:#334155;color:#fff;border:none;padding:7px 14px;border-radius:8px;font-size:12.5px;font-weight:700;cursor:pointer}
+.lb{background:#334155;color:#fff;border:none;padding:8px 14px;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer}
 .lb.active{background:#f59e0b;color:#0f172a}
 .nav{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:16px}
-.nb{background:#0f172a;color:#cbd5e1;border:1px solid #334155;padding:10px 6px;border-radius:9px;font-size:12px;font-weight:700;cursor:pointer}
+.nb{background:#0f172a;color:#cbd5e1;border:1px solid #334155;padding:11px 6px;border-radius:9px;font-size:12.5px;font-weight:700;cursor:pointer}
 .nb.active{background:#f59e0b;color:#0f172a;border-color:#f59e0b}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .box{background:#0f172a;border:1px solid #334155;border-radius:12px;padding:14px;margin-bottom:12px}
-label{display:block;font-size:12px;font-weight:700;color:#cbd5e1;margin-bottom:4px}
-input,select,textarea{width:100%;padding:9px;background:#1e293b;color:#fff;border:1px solid #475569;border-radius:8px;font-size:13px;margin-bottom:10px}
-.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+label{display:block;font-size:12.5px;font-weight:700;color:#cbd5e1;margin-bottom:4px}
+input,select,textarea{width:100%;padding:10px;background:#1e293b;color:#fff;border:1px solid #475569;border-radius:8px;font-size:14px;margin-bottom:10px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
 .kpi{background:#1e293b;border:1px solid #475569;padding:10px;border-radius:8px;text-align:center}
-.btn{width:100%;background:linear-gradient(135deg,#f59e0b,#d97706);color:#0f172a;border:none;padding:12px;border-radius:9px;font-size:14px;font-weight:800;cursor:pointer;margin-top:4px}
-.btn2{width:100%;background:#10b981;color:#0f172a;border:none;padding:11px;border-radius:9px;font-size:13.5px;font-weight:800;cursor:pointer;margin-top:10px}
-canvas{width:100%;max-width:440px;height:auto;border-radius:14px;box-shadow:0 14px 35px rgba(0,0,0,.6);display:block;margin:auto;background:#000}
-.out{background:#1e293b;border-inline-start:4px solid #f59e0b;border-radius:8px;padding:12px;margin-top:10px;white-space:pre-line;font-size:13px;color:#e2e8f0}
+.btn{width:100%;background:linear-gradient(135deg,#f59e0b,#d97706);color:#0f172a;border:none;padding:13px;border-radius:9px;font-size:14.5px;font-weight:800;cursor:pointer;margin-top:4px}
+.btn2{width:100%;background:#10b981;color:#0f172a;border:none;padding:12px;border-radius:9px;font-size:14px;font-weight:800;cursor:pointer;margin-top:10px}
+canvas{width:100%;max-width:460px;height:auto;border-radius:14px;box-shadow:0 14px 35px rgba(0,0,0,.6);display:block;margin:auto;background:#000}
+.out{background:#1e293b;border-inline-start:4px solid #f59e0b;border-radius:8px;padding:12px;margin-top:10px;white-space:pre-line;font-size:13.5px;color:#e2e8f0}
 .rec-box{background:#fff;color:#0f172a;border:2px solid #f59e0b;border-radius:12px;padding:18px;margin-top:10px}
-@media(max-width:768px){.grid,.g2,.nav{grid-template-columns:1fr 1fr}}
+@media(max-width:768px){.grid,.g2{grid-template-columns:1fr}.nav{grid-template-columns:1fr 1fr}canvas{max-width:100%}}
 </style>
 </head>
 <body>
@@ -41,7 +41,7 @@ canvas{width:100%;max-width:440px;height:auto;border-radius:14px;box-shadow:0 14
 
 <div class="app">
 <div class="top">
-<div><h1 id="t-main" style="font-size:21px;color:#f59e0b">🛋️ افرشة السعادة — النظام المتكامل للتصميم وإدارة المحل</h1><small id="t-sub" style="color:#94a3b8">استوديو الإعلانات الفاخرة، الفواتير، المخزون، حاسبة الصالون والستائر، الكريدي ومستشار البيع</small></div>
+<div><h1 id="t-main" style="font-size:20px;color:#f59e0b">🛋️ افرشة السعادة — النظام المتكامل للتصميم وإدارة المحل</h1><small id="t-sub" style="color:#94a3b8">استوديو الإعلانات الفاخرة، الفواتير، المخزون، حاسبة الصالون والستائر، الكريدي ومستشار البيع</small></div>
 <div style="display:flex;gap:6px">
 <button type="button" class="lb active" id="b-ar" onclick="setL('ar')">🇲🇦 العربية</button>
 <button type="button" class="lb" id="b-fr" onclick="setL('fr')">🇫🇷 Français</button>
@@ -64,7 +64,7 @@ canvas{width:100%;max-width:440px;height:auto;border-radius:14px;box-shadow:0 14
 <div class="box">
 <h3 style="color:#f59e0b;margin-bottom:10px">1. صورة ومعلومات المنتج</h3>
 <label>📸 صورة المنتج (كاميرا / معرض الصور) :</label>
-<input type="file" accept="image/*" capture="environment" onchange="loadPhoto(event)">
+<input type="file" accept="image/*" onchange="loadPhoto(event)">
 <div class="g2">
 <div><label>اسم المحل :</label><input id="p-shop" value="افرشة السعادة" oninput="draw()"></div>
 <div><label>عنوان المحل :</label><input id="p-adr" value="أولاد عزوز - الدار البيضاء" oninput="draw()"></div>
@@ -260,9 +260,10 @@ function go(p){
 
 function loadPhoto(e){
   var f=e.target.files[0]; if(!f)return;
-  var r=new FileReader();
-  r.onload=function(ev){var im=new Image();im.onload=function(){prodImg=im;draw();};im.src=ev.target.result;};
-  r.readAsDataURL(f);
+  var url=URL.createObjectURL(f);
+  var im=new Image();
+  im.onload=function(){prodImg=im; draw();};
+  im.src=url;
 }
 
 function draw(){
