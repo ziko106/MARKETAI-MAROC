@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl" id="ht">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>افرشة السعادة — استوديو التصميم وإدارة المحل</title>
+<title>افرشة السعادة — نظام الوكالة والتسويق الآلي</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif}
 body{background:#0f172a;color:#f8fafc;padding:12px}
@@ -26,13 +26,13 @@ canvas{width:100%;max-width:420px;height:auto;border-radius:12px;border:2px soli
 .out{background:#1e293b;border-inline-start:4px solid #f59e0b;border-radius:8px;padding:12px;margin-top:10px;white-space:pre-line;font-size:13px;color:#e2e8f0}
 .tag-card{background:#fff;color:#0f172a;border:3px dashed #f59e0b;border-radius:12px;padding:14px;text-align:center;margin-top:10px}
 @media(max-width:768px){.grid,.g2,.nav{grid-template-columns:1fr}}
-@media print{.nav,.lb,.btn,.btn2,input,select,label,#p-des,#p-crd,#p-loc,#p-cal{display:none!important}#p-tag{display:block!important}.tag-card{border:3px solid #000}}
+@media print{.nav,.lb,.btn,.btn2,input,select,label,#p-des,#p-ag,#p-crd,#p-cal{display:none!important}#p-tag{display:block!important}.tag-card{border:3px solid #000}}
 </style>
 </head>
 <body>
 <div class="app">
 <div class="top">
-<div><h1 id="t-main" style="font-size:21px;color:#f59e0b">🛋️ افرشة السعادة — استوديو التصميم وإدارة المحل</h1><small id="t-sub" style="color:#94a3b8">تصميم إعلانات، بطاقات الأسعار، متابعة الكريدي وجلب زبناء الحي</small></div>
+<div><h1 id="t-main" style="font-size:21px;color:#f59e0b">🛋️ افرشة السعادة — نظام التسويق الآلي (300 DH/شهر)</h1><small id="t-sub" style="color:#94a3b8">توليد بوستات فيسبوك، ستاتيات واتساب، جوجل مابس وبطاقات الأسعار بضغطة زر</small></div>
 <div style="display:flex;gap:6px">
 <button type="button" class="lb active" id="b-ar" onclick="setL('ar')">🇲🇦 العربية</button>
 <button type="button" class="lb" id="b-fr" onclick="setL('fr')">🇫🇷 Français</button>
@@ -41,9 +41,9 @@ canvas{width:100%;max-width:420px;height:auto;border-radius:12px;border:2px soli
 
 <div class="nav">
 <button type="button" class="nb active" id="t-des" onclick="go('des')">🎨 1. استوديو التصميم والإعلان</button>
-<button type="button" class="nb" id="t-tag" onclick="go('tag')">🏷️ 2. بطاقات الأسعار للمحل</button>
-<button type="button" class="nb" id="t-crd" onclick="go('crd')">💳 3. دفتر الكريدي والتسبيق</button>
-<button type="button" class="nb" id="t-loc" onclick="go('loc')">📍 4. ستاتيات واتساب وجوجل مابس</button>
+<button type="button" class="nb" id="t-ag" onclick="go('ag')">🚀 2. خطة الأسبوع الآلية (فيسبوك + واتساب)</button>
+<button type="button" class="nb" id="t-tag" onclick="go('tag')">🏷️ 3. بطاقات الأسعار للمحل</button>
+<button type="button" class="nb" id="t-crd" onclick="go('crd')">💳 4. دفتر الكريدي والتسبيق</button>
 <button type="button" class="nb" id="t-cal" onclick="go('cal')">📊 5. حاسبة أرباح المحل</button>
 </div>
 <!-- 1. STUDIO DESIGN -->
@@ -54,6 +54,8 @@ canvas{width:100%;max-width:420px;height:auto;border-radius:12px;border:2px soli
 <label>📸 صورة المنتج (كاميرا / معرض الصور) :</label>
 <input type="file" accept="image/*" capture="environment" onchange="loadPhoto(event)">
 <div class="g2">
+<div><label>اسم المحل :</label><input id="p-shop" value="افرشة السعادة" oninput="draw()"></div>
+<div><label>عنوان المحل :</label><input id="p-adr" value="أولاد عزوز - الدار البيضاء" oninput="draw()"></div>
 <div><label>اسم المنتج :</label><input id="p-nom" value="طقم فراش فاخر" oninput="draw()"></div>
 <div><label>المقاس / التفاصيل :</label><input id="p-sub" value="جودة ممتازة • ثوب قطيفة" oninput="draw()"></div>
 <div><label>ثمن العرض (درهم) :</label><input id="p-px" type="number" value="399" oninput="draw()"></div>
@@ -75,7 +77,7 @@ canvas{width:100%;max-width:420px;height:auto;border-radius:12px;border:2px soli
 <option value="st">ستوري / تيك توك / ريلز (9:16)</option>
 </select>
 </div>
-<div><label>عنوان المحل :</label><input id="p-adr" value="أولاد عزوز - الدار البيضاء" oninput="draw()"></div>
+<div><label>شارة العرض :</label><input id="p-bdg" value="مرحبا بكم في المحل" oninput="draw()"></div>
 </div>
 <button type="button" class="btn" onclick="draw()">🎨 تحديث التصميم والنصوص</button>
 </div>
@@ -87,13 +89,31 @@ canvas{width:100%;max-width:420px;height:auto;border-radius:12px;border:2px soli
 </div>
 </div>
 <div class="box">
-<h3 style="color:#f59e0b">3. نصوص الإعلان وسيناريو الفيديو الجاهزة</h3>
+<h3 style="color:#f59e0b">3. نص الإعلان الفوري للمنتج</h3>
 <div id="mkt-txt" class="out"></div>
-<button type="button" class="lb" style="margin-top:8px" onclick="cpId('mkt-txt')">📋 نسخ جميع النصوص</button>
+<button type="button" class="lb" style="margin-top:8px" onclick="cpId('mkt-txt')">📋 نسخ النص</button>
 </div>
 </div>
 
-<!-- 2. ETIQUETTES PRIX IMPRIMABLES -->
+<!-- 2. PACK SEMAINE AUTOMATIQUE (FACEBOOK + WHATSAPP + MAPS) -->
+<div id="p-ag" style="display:none">
+<div class="box">
+<h3 style="color:#f59e0b;margin-bottom:10px">🚀 خطة الأسبوع الكاملة (فيسبوك + 7 ستاتيات واتساب + Google Maps)</h3>
+<div class="g2">
+<div><label>المنتج 1 (الإثنين/الثلاثاء) :</label><input id="a-p1" value="طقم فراش تركي 5 قطع" oninput="mkWeek()"></div>
+<div><label>المنتج 2 (الأربعاء/الخميس) :</label><input id="a-p2" value="زربية صالون عصرية" oninput="mkWeek()"></div>
+<div><label>المنتج 3 (الجمعة/السبت) :</label><input id="a-p3" value="مخاد طبية ومانطا فاخرة" oninput="mkWeek()"></div>
+<div><label>عرض الأسبوع الخاص :</label><input id="a-off" value="تخفيض -25% على جميع الأفرشة هذا الأسبوع" oninput="mkWeek()"></div>
+</div>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+<button type="button" class="btn" style="flex:1" onclick="cpId('week-out')">📋 نسخ برنامج الأسبوع كامل</button>
+<button type="button" class="btn2" style="flex:1;margin-top:4px" onclick="cpPitch()">💼 نسخ رسالة عرض الخدمة (300 DH/شهر)</button>
+</div>
+<div id="week-out" class="out"></div>
+</div>
+</div>
+
+<!-- 3. ETIQUETTES PRIX IMPRIMABLES -->
 <div id="p-tag" style="display:none">
 <div class="box">
 <h3 style="color:#f59e0b;margin-bottom:10px">🏷️ صانع بطاقات الأسعار للعرض داخل المحل (جاهزة للطباعة)</h3>
@@ -108,7 +128,7 @@ canvas{width:100%;max-width:420px;height:auto;border-radius:12px;border:2px soli
 </div>
 </div>
 
-<!-- 3. SUIVI CREDIT & AVANCES -->
+<!-- 4. SUIVI CREDIT & AVANCES -->
 <div id="p-crd" style="display:none">
 <div class="box">
 <h3 style="color:#f59e0b;margin-bottom:10px">💳 دفتر الكريدي والتسبيق (متابعة ديون الزبناء)</h3>
@@ -116,20 +136,11 @@ canvas{width:100%;max-width:420px;height:auto;border-radius:12px;border:2px soli
 <div class="g2">
 <div><label>اسم الزبون :</label><input id="cr-nom" placeholder="مثال : خديجة المنصوري"></div>
 <div><label>رقم الواتساب :</label><input id="cr-tel" placeholder="0661234567"></div>
-<div><label>المنتج + الثمن الإجمالي (DH) :</label><input id="cr-tot" type="number" value="600"></div>
+<div><label>الثمن الإجمالي (DH) :</label><input id="cr-tot" type="number" value="600"></div>
 <div><label>التسبيق المدفوع (DH) :</label><input id="cr-adv" type="number" value="200"></div>
 </div>
 <button type="button" class="btn" style="background:#10b981" onclick="addCrd()">+ تسجيل معاملة كريدي / تسبيق</button>
 <div id="crd-list"></div>
-</div>
-</div>
-
-<!-- 4. BOOST QUARTIER WHATSAPP & GOOGLE MAPS -->
-<div id="p-loc" style="display:none">
-<div class="box">
-<h3 style="color:#f59e0b;margin-bottom:10px">📍 ستاتيات واتساب يومية + وصف Google Maps لجلب زبناء الحي</h3>
-<div id="loc-out" class="out"></div>
-<button type="button" class="btn" style="margin-top:10px" onclick="cpId('loc-out')">📋 نسخ الستاتيات ووصف جوجل مابس</button>
 </div>
 </div>
 
@@ -161,15 +172,15 @@ function setL(x){
   document.getElementById("b-ar").className=x==="ar"?"lb active":"lb";
   document.getElementById("b-fr").className=x==="fr"?"lb active":"lb";
   document.getElementById("t-des").textContent=x==="ar"?"🎨 1. استوديو التصميم والإعلان":"🎨 1. Studio Design & Pub";
-  document.getElementById("t-tag").textContent=x==="ar"?"🏷️ 2. بطاقات الأسعار للمحل":"🏷️ 2. Étiquettes Prix Magasin";
-  document.getElementById("t-crd").textContent=x==="ar"?"💳 3. دفتر الكريدي والتسبيق":"💳 3. Suivi Crédits & Avances";
-  document.getElementById("t-loc").textContent=x==="ar"?"📍 4. ستاتيات واتساب وجوجل مابس":"📍 4. Statuts WhatsApp & Maps";
+  document.getElementById("t-ag").textContent=x==="ar"?"🚀 2. خطة الأسبوع الآلية (فيسبوك + واتساب)":"🚀 2. Pack Semaine Auto (300 DH)";
+  document.getElementById("t-tag").textContent=x==="ar"?"🏷️ 3. بطاقات الأسعار للمحل":"🏷️ 3. Étiquettes Prix Magasin";
+  document.getElementById("t-crd").textContent=x==="ar"?"💳 4. دفتر الكريدي والتسبيق":"💳 4. Suivi Crédits & Avances";
   document.getElementById("t-cal").textContent=x==="ar"?"📊 5. حاسبة أرباح المحل":"📊 5. Bénéfice Magasin";
-  draw(); mkTag(); showCrd(); mkLoc(); calc();
+  draw(); mkWeek(); mkTag(); showCrd(); calc();
 }
 
 function go(p){
-  var arr=["des","tag","crd","loc","cal"];
+  var arr=["des","ag","tag","crd","cal"];
   for(var i=0;i<arr.length;i++){
     document.getElementById("p-"+arr[i]).style.display=arr[i]===p?"block":"none";
     document.getElementById("t-"+arr[i]).className=arr[i]===p?"nb active":"nb";
@@ -190,12 +201,13 @@ function draw(){
   cv.width=W; cv.height=H;
 
   var th=TH[document.getElementById("p-thm").value]||TH.gold;
+  var shop=document.getElementById("p-shop").value||"افرشة السعادة";
+  var adr=document.getElementById("p-adr").value||"أولاد عزوز - الدار البيضاء";
   var nom=document.getElementById("p-nom").value||"طقم فراش فاخر";
   var sub=document.getElementById("p-sub").value||"";
   var px=document.getElementById("p-px").value||"399";
   var old=document.getElementById("p-old").value||"550";
   var wa=document.getElementById("p-wa").value||"";
-  var adr=document.getElementById("p-adr").value||"أولاد عزوز - الدار البيضاء";
 
   var grd=ctx.createLinearGradient(0,0,W,H);
   grd.addColorStop(0,th.bg1); grd.addColorStop(1,th.bg2);
@@ -205,7 +217,7 @@ function draw(){
   ctx.fillStyle=th.acc;
   ctx.beginPath(); ctx.roundRect(W/2-310,60,620,66,33); ctx.fill();
   ctx.fillStyle="#0f172a"; ctx.font="900 34px sans-serif"; ctx.textAlign="center";
-  ctx.fillText("🛋️ افرشة السعادة",W/2,105);
+  ctx.fillText("🛋️ "+shop,W/2,105);
 
   var imgY=(fmt==="st")?230:165, imgH=(fmt==="st")?820:470, imgW=760;
   ctx.fillStyle="rgba(255,255,255,0.06)";
@@ -238,14 +250,30 @@ function draw(){
   ctx.fillText("📍 "+adr+"  |  📲 "+wa,W/2,H-65);
 
   var pct=old>px?Math.round((old-px)/old*100):25;
-  document.getElementById("mkt-txt").textContent=(L==="ar")
-    ? "🛋️ جديد محل « افرشة السعادة » !\n🔥 تخفيض خاص (-"+pct+"%) على "+nom+" ("+sub+") !\n✅ الثمن في المحل : "+px+" درهم فقط عوض "+old+" درهم!\n📍 العنوان : "+adr+"\n📲 للاستفسار والحجز عبر واتساب : "+wa+"\n\n🎬 سيناريو فيديو 15s :\n• 0-3s : أظهر المنتج مباشرة في المحل.\n• 3-10s : ركز على جودة الثوب والتفاصيل.\n• 10-15s : اذكر الثمن "+px+" درهم والعنوان ("+adr+") ورقم الواتساب."
-    : "🛋️ Nouveauté chez « افرشة السعادة » !\n🔥 OFFRE CHOC (-"+pct+"%) sur "+nom+" ("+sub+") !\n✅ Prix en magasin : "+px+" DH seulement au lieu de "+old+" DH !\n📍 Adresse : "+adr+"\n📲 Infos & Réservation WhatsApp : "+wa;
+  document.getElementById("mkt-txt").textContent="🛋️ جديد محل « "+shop+" » !\n🔥 تخفيض خاص (-"+pct+"%) على "+nom+" ("+sub+") !\n✅ الثمن في المحل : "+px+" درهم فقط عوض "+old+" درهم!\n📍 العنوان : "+adr+"\n📲 للاستفسار والحجز عبر واتساب : "+wa;
+}
+
+function mkWeek(){
+  var shop=document.getElementById("p-shop").value||"افرشة السعادة", adr=document.getElementById("p-adr").value||"أولاد عزوز - الدار البيضاء", wa=document.getElementById("p-wa").value||"06 61 23 45 67";
+  var p1=document.getElementById("a-p1").value||"طقم فراش", p2=document.getElementById("a-p2").value||"زربية", p3=document.getElementById("a-p3").value||"مخاد طبية", off=document.getElementById("a-off").value||"";
+  document.getElementById("week-out").textContent=
+    "📅 برنامج النشر الأسبوعي الجاهز لمحل « "+shop+" » ("+adr+") :\n\n" +
+    "🔹 الإثنين (منشور فيسبوك + ستاتي واتساب) :\n\"صباح الخير جيراننا في "+adr+"! وصلات تشكيلة جديدة من "+p1+" في محل "+shop+" بأثمنة جد مناسبة. مرحبا بكم أو تواصلو معانا : "+wa+"\"\n\n" +
+    "🔹 الأربعاء (عرض منتصف الأسبوع) :\n\"🔥 "+off+"! اكتشفو "+p2+" بجودة ممتازة في محل "+shop+" ("+adr+"). كمية محدودة!\"\n\n" +
+    "🔹 الجمعة والسبت (الويكاند) :\n\"🛋️ بغيتي تجدد الصالون أو بيت النعاس؟ زورو محل "+shop+" في "+adr+" — "+p3+" بأثمنة الجملة! واتساب : "+wa+"\"\n\n" +
+    "📍 تحديث Google Maps الأسبوعي :\n\"محل "+shop+" في "+adr+" — أفضل جودة للأفرشة والزرابي وأغطية السرير بأثمنة مناسبة. مفتوح طيلة الأسبوع. للاتصال : "+wa+"\"";
+}
+
+function cpPitch(){
+  var shop=document.getElementById("p-shop").value||"افرشة السعادة";
+  var msg="السلام عليكم، صممت ليكم هاد 3 الملصقات الإشهارية الاحترافية الخاصة بمحل « "+shop+" » مع برنامج النشر في فيسبوك وستاتيات واتساب وخرائط جوجل. نقدر نتكلف ليكم بتسيير الصفحة وتصميم الإعلانات كل أسبوع بـ 300 درهم في الشهر فقط باش نجيبو ليكم زبناء جداد من المنطقة. شنو بان ليكم؟";
+  if(navigator.clipboard)navigator.clipboard.writeText(msg);
+  alert("✅ تم نسخ رسالة العرض التجاري (300 درهم/شهر) !");
 }
 
 function mkTag(){
-  var n=document.getElementById("tg-nom").value||"منتج", d=document.getElementById("tg-dim").value||"", o=document.getElementById("tg-old").value||"550", p=document.getElementById("tg-px").value||"399", wa=document.getElementById("p-wa").value||"";
-  document.getElementById("tag-box").innerHTML='<div style="font-weight:900;font-size:18px;color:#b45309">🛋️ افرشة السعادة</div><h2 style="font-size:26px;margin:8px 0">'+n+'</h2><p style="color:#475569;font-size:15px">'+d+'</p><div style="margin:12px 0"><span style="text-decoration:line-through;color:#dc2626;font-size:20px;margin-inline-end:12px">'+o+' DH</span><span style="background:#f59e0b;padding:6px 18px;border-radius:10px;font-size:32px;font-weight:900">'+p+' DH</span></div><small>📲 واتساب المحل : '+wa+'</small>';
+  var shop=document.getElementById("p-shop").value||"افرشة السعادة", n=document.getElementById("tg-nom").value||"منتج", d=document.getElementById("tg-dim").value||"", o=document.getElementById("tg-old").value||"550", p=document.getElementById("tg-px").value||"399", wa=document.getElementById("p-wa").value||"";
+  document.getElementById("tag-box").innerHTML='<div style="font-weight:900;font-size:18px;color:#b45309">🛋️ '+shop+'</div><h2 style="font-size:26px;margin:8px 0">'+n+'</h2><p style="color:#475569;font-size:15px">'+d+'</p><div dir="ltr" style="margin:12px 0"><span style="text-decoration:line-through;color:#dc2626;font-size:20px;margin-right:12px">'+o+' DH</span><span style="background:#f59e0b;padding:6px 18px;border-radius:10px;font-size:32px;font-weight:900">'+p+' DH</span></div><small>📲 واتساب المحل : '+wa+'</small>';
 }
 
 function addCrd(){
@@ -272,11 +300,6 @@ function waCrd(i){
   alert("✅ تم نسخ رسالة التذكير للزبون "+c.n+" !");
 }
 function delCrd(i){crds.splice(i,1);localStorage.setItem("saada_crd",JSON.stringify(crds));showCrd();}
-
-function mkLoc(){
-  var adr=document.getElementById("p-adr").value||"أولاد عزوز - الدار البيضاء", wa=document.getElementById("p-wa").value||"06 61 23 45 67", px=document.getElementById("p-px").value||"399";
-  document.getElementById("loc-out").textContent="📱 3 ستاتيات واتساب جاهزة للنشر يومياً (Status WhatsApp) :\n\n1️⃣ الصباح : \"صباح الخير جيراننا في "+adr+" ☀️ وصلات سلعة جديدة ممتازة في محل افرشة السعادة بأثمنة جد مناسبة ابتداءً من "+px+" درهم! مرحبا بكم.\"\n\n2️⃣ العشية : \"🔥 هميزة اليوم فقط في محل افرشة السعادة ("+adr+")! كمية محدودة، تواصلو معانا في واتساب باش نحجزو ليكم : "+wa+"\"\n\n3️⃣ الويكاند : \"🛋️ بغيتي تجدد الصالون أو بيت النعاس؟ زورو محل افرشة السعادة في "+adr+"، أثمنة الجملة للتقسيط!\"\n\n────────────────────\n📍 وصف احترافي لصفحة Google Maps (باش يطلع المحل الأول في البحث) :\n\"محل افرشة السعادة — بيع جميع أنواع الأفرشة، الزرابي، أغطية السرير والستائر بجودة عالية وأثمنة جد مناسبة في "+adr+". للاستفسار : "+wa+"\"";
-}
 
 function calc(){
   var pv=+document.getElementById("k-pv").value||0,pa=+document.getElementById("k-pa").value||0,pb=+document.getElementById("k-pb").value||0,qt=+document.getElementById("k-qt").value||1,net=pv-pa-pb;
