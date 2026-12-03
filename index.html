@@ -42,7 +42,7 @@ canvas{width:100%;max-width:440px;height:auto;border-radius:14px;box-shadow:0 14
 <button type="button" class="nb active" id="t-des" onclick="go('des')">🎨 1. استوديو التصميم الفاخر</button>
 <button type="button" class="nb" id="t-rec" onclick="go('rec')">🧾 2. توصيل وفاتورة الزبون</button>
 <button type="button" class="nb" id="t-stk" onclick="go('stk')">📦 3. مراقبة المخزون (Stock)</button>
-<button type="button" class="nb" id="t-wa" onclick="go('wa')">📐 4. حاسبة قياس الصالون والستائر</button>
+<button type="button" class="nb" id="t-mes" onclick="go('mes')">📐 4. حاسبة قياس الصالون والستائر</button>
 <button type="button" class="nb" id="t-ag" onclick="go('ag')">🚀 5. خطة الأسبوع (فيسبوك)</button>
 <button type="button" class="nb" id="t-ai" onclick="go('ai')">🤖 6. مساعد البيع الذكي (IA)</button>
 <button type="button" class="nb" id="t-crd" onclick="go('crd')">💳 7. دفتر الكريدي والتسبيق</button>
@@ -126,7 +126,7 @@ canvas{width:100%;max-width:440px;height:auto;border-radius:14px;box-shadow:0 14
 </div>
 </div>
 
-<div id="p-wa" style="display:none">
+<div id="p-mes" style="display:none">
 <div class="box">
 <h3 style="color:#f59e0b;margin-bottom:10px">📐 حاسبة قياس وتكلفة الستائر والصالون المغربي (Sur-Mesure)</h3>
 <div class="g2">
@@ -233,7 +233,7 @@ function setL(x){
   document.getElementById("t-des").textContent=x==="ar"?"🎨 1. استوديو التصميم الفاخر":"🎨 1. Studio Design Luxe";
   document.getElementById("t-rec").textContent=x==="ar"?"🧾 2. توصيل وفاتورة الزبون":"🧾 2. Reçu & Facture Client";
   document.getElementById("t-stk").textContent=x==="ar"?"📦 3. مراقبة المخزون (Stock)":"📦 3. Inventaire & Stock";
-  document.getElementById("t-wa").textContent=x==="ar"?"📐 4. حاسبة قياس الصالون والستائر":"📐 4. Devis Salon & Rideaux";
+  document.getElementById("t-mes").textContent=x==="ar"?"📐 4. حاسبة قياس الصالون والستائر":"📐 4. Devis Salon & Rideaux";
   document.getElementById("t-ag").textContent=x==="ar"?"🚀 5. خطة الأسبوع (فيسبوك)":"🚀 5. Plan Semaine (FB)";
   document.getElementById("t-ai").textContent=x==="ar"?"🤖 6. مساعد البيع الذكي (IA)":"🤖 6. Assistant Vente IA";
   document.getElementById("t-crd").textContent=x==="ar"?"💳 7. دفتر الكريدي والتسبيق":"💳 7. Crédits & Avances";
@@ -242,7 +242,7 @@ function setL(x){
 }
 
 function go(p){
-  var arr=["des","rec","stk","wa","ag","ai","crd","cal"];
+  var arr=["des","rec","stk","mes","ag","ai","crd","cal"];
   for(var i=0;i<arr.length;i++){
     document.getElementById("p-"+arr[i]).style.display=arr[i]===p?"block":"none";
     document.getElementById("t-"+arr[i]).className=arr[i]===p?"nb active":"nb";
